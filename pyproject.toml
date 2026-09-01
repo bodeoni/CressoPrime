@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cress-primer"
+version = "0.1.0"
+description = "CLI-first pipeline for designing PCR primers from circular and linear nucleotide sequences"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cress_primer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

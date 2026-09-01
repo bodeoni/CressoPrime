@@ -1,0 +1,10 @@
+.venv/
+.claude/
+ARCHITECTURE.md
+IMPLEMENTATION_PLAN.md
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
