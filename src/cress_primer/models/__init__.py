@@ -1,10 +1,14 @@
+from cress_primer.models.alignment import Alignment
 from cress_primer.models.amplicons import Amplicon
 from cress_primer.models.anchors import Anchor, AnchorStatus, RotationDecision
 from cress_primer.models.coordinates import (
+    AlignmentCoordinateMap,
     CircularInterval,
     Coordinate,
     CoordinateSpace,
     LinearInterval,
+    RotationCoordinateMap,
+    alignment_to_original,
     original_to_rotated,
     rotate_position,
     rotated_to_original,
@@ -20,14 +24,18 @@ from cress_primer.models.sequence import (
 )
 
 __all__ = [
+    "Alignment",
+    "AlignmentCoordinateMap",
     "Amplicon",
     "Anchor",
     "AnchorStatus",
     "RotationDecision",
+    "RotationCoordinateMap",
     "CircularInterval",
     "Coordinate",
     "CoordinateSpace",
     "LinearInterval",
+    "alignment_to_original",
     "original_to_rotated",
     "rotate_position",
     "rotated_to_original",

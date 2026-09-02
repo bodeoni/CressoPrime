@@ -34,15 +34,19 @@ class Anchor:
 class RotationDecision:
     """The Stage 01 outcome for one sequence, regardless of which rotation mode produced it."""
 
+    # "anchor" | "reference" | "repeat-trim" (matches RotationMode.value), or one of
+    # _NO_OFFSET_MODES below where no rotation was computed/applied.
     sequence_id: str
-    mode: str  # "anchor" | "reference" | "repeat_trim" | "rotated_passthrough"
+    mode: str
     retained: bool
     offset: int | None = None
     expected_position: int | None = None
     evidence: dict[str, Any] = field(default_factory=dict)
 
+    _NO_OFFSET_MODES = frozenset({"rotated_passthrough", "not_applicable"})
+
     def __post_init__(self) -> None:
-        if self.retained and self.offset is None and self.mode != "rotated_passthrough":
+        if self.retained and self.offset is None and self.mode not in self._NO_OFFSET_MODES:
             raise ValueError(
                 f"retained RotationDecision for mode {self.mode!r} must record an offset"
             )

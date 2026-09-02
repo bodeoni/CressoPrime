@@ -8,6 +8,7 @@ from cress_primer.config import (
     RepeatTrimConfig,
     RotationConfig,
     RotationMode,
+    RotationQCConfig,
 )
 from cress_primer.models.sequence import Topology
 
@@ -18,11 +19,22 @@ def test_defaults_match_architecture_spec():
     assert config.rotated_input is False
     assert config.rotation.mode == RotationMode.ANCHOR
     assert config.rotation.anchor.nonanucleotide == DEFAULT_NONANUCLEOTIDE == "TAATATTAC"
+    assert config.rotation_qc.prefix_length == 20
+    assert config.rotation_qc.high_exclusion_fraction_threshold == 0.20
     assert config.conservation.similarity_threshold == 0.95
     assert config.primer.min_length == 18
     assert config.primer.max_length == 22
     assert config.primer.fixed_length is None
     assert config.primer.allow_degenerate is False
+
+
+def test_rotation_qc_validation():
+    with pytest.raises(ValueError):
+        RotationQCConfig(prefix_length=0)
+    with pytest.raises(ValueError):
+        RotationQCConfig(high_exclusion_fraction_threshold=1.5)
+    with pytest.raises(ValueError):
+        RotationQCConfig(high_exclusion_fraction_threshold=-0.1)
 
 
 def test_fixed_primer_length_overrides_range():
@@ -55,6 +67,25 @@ def test_repeat_trim_mode_with_repeat_length_is_fine():
         mode=RotationMode.REPEAT_TRIM, repeat_trim=RepeatTrimConfig(repeat_length=45)
     )
     assert config.repeat_trim.repeat_length == 45
+
+
+def test_anchor_expected_position_defaults_to_zero_and_is_validated():
+    assert AnchorConfig().expected_position == 0
+    with pytest.raises(ValueError):
+        AnchorConfig(expected_position=-1)
+
+
+def test_nonanucleotide_is_normalized_to_uppercase():
+    assert AnchorConfig(nonanucleotide="taatattac").nonanucleotide == "TAATATTAC"
+
+
+def test_nonanucleotide_allows_iupac_degenerate_codes():
+    assert AnchorConfig(nonanucleotide="TAATAYTAC").nonanucleotide == "TAATAYTAC"
+
+
+def test_nonanucleotide_rejects_non_iupac_characters():
+    with pytest.raises(ValueError):
+        AnchorConfig(nonanucleotide="TAAT-XTAC")
 
 
 def test_custom_nonanucleotide():

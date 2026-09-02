@@ -6,6 +6,7 @@ from enum import Enum
 
 import yaml
 
+from cress_primer.iupac import IUPAC_NUCLEOTIDE_CHARS
 from cress_primer.models.sequence import Topology
 
 DEFAULT_NONANUCLEOTIDE = "TAATATTAC"
@@ -13,7 +14,6 @@ DEFAULT_NONANUCLEOTIDE = "TAATATTAC"
 
 class RotationMode(str, Enum):
     ANCHOR = "anchor"
-    REFERENCE = "reference"
     REPEAT_TRIM = "repeat-trim"
 
 
@@ -21,24 +21,22 @@ class RotationMode(str, Enum):
 class AnchorConfig:
     nonanucleotide: str = DEFAULT_NONANUCLEOTIDE
     search_length: int | None = None  # None = search the entire sequence
+    expected_position: int = 0  # where a resolved anchor is rotated to
 
     def __post_init__(self) -> None:
         if not self.nonanucleotide:
             raise ValueError("nonanucleotide must be non-empty")
+        normalized = self.nonanucleotide.upper()
+        invalid = set(normalized) - IUPAC_NUCLEOTIDE_CHARS
+        if invalid:
+            raise ValueError(
+                f"nonanucleotide contains invalid IUPAC nucleotide characters: {sorted(invalid)}"
+            )
+        object.__setattr__(self, "nonanucleotide", normalized)
         if self.search_length is not None and self.search_length <= 0:
             raise ValueError(f"search_length must be > 0, got {self.search_length}")
-
-
-@dataclass(frozen=True)
-class ReferenceConfig:
-    reference_id: str | None = None  # None -> default-selection rule (e.g. longest sequence)
-    min_alignment_score: float = 0.75  # fraction in [0, 1]
-
-    def __post_init__(self) -> None:
-        if not (0.0 <= self.min_alignment_score <= 1.0):
-            raise ValueError(
-                f"min_alignment_score must be in [0, 1], got {self.min_alignment_score}"
-            )
+        if self.expected_position < 0:
+            raise ValueError(f"expected_position must be >= 0, got {self.expected_position}")
 
 
 @dataclass(frozen=True)
@@ -59,7 +57,6 @@ class RepeatTrimConfig:
 class RotationConfig:
     mode: RotationMode = RotationMode.ANCHOR
     anchor: AnchorConfig = field(default_factory=AnchorConfig)
-    reference: ReferenceConfig = field(default_factory=ReferenceConfig)
     repeat_trim: RepeatTrimConfig = field(default_factory=RepeatTrimConfig)
 
     def __post_init__(self) -> None:
@@ -153,10 +150,26 @@ class PairingConfig:
 
 
 @dataclass(frozen=True)
+class RotationQCConfig:
+    prefix_length: int = 20
+    high_exclusion_fraction_threshold: float = 0.20  # fraction in [0, 1]
+
+    def __post_init__(self) -> None:
+        if self.prefix_length <= 0:
+            raise ValueError(f"prefix_length must be > 0, got {self.prefix_length}")
+        if not (0.0 <= self.high_exclusion_fraction_threshold <= 1.0):
+            raise ValueError(
+                "high_exclusion_fraction_threshold must be in [0, 1], got "
+                f"{self.high_exclusion_fraction_threshold}"
+            )
+
+
+@dataclass(frozen=True)
 class AnalysisConfig:
     topology: Topology = Topology.CIRCULAR
     rotated_input: bool = False
     rotation: RotationConfig = field(default_factory=RotationConfig)
+    rotation_qc: RotationQCConfig = field(default_factory=RotationQCConfig)
     conservation: ConservationConfig = field(default_factory=ConservationConfig)
     primer: PrimerConfig = field(default_factory=PrimerConfig)
     pairing: PairingConfig = field(default_factory=PairingConfig)
@@ -182,11 +195,11 @@ class AnalysisConfig:
                 rot["mode"] = RotationMode(rot["mode"])
             if "anchor" in rot:
                 rot["anchor"] = AnchorConfig(**rot["anchor"])
-            if "reference" in rot:
-                rot["reference"] = ReferenceConfig(**rot["reference"])
             if "repeat_trim" in rot:
                 rot["repeat_trim"] = RepeatTrimConfig(**rot["repeat_trim"])
             data["rotation"] = RotationConfig(**rot)
+        if "rotation_qc" in data:
+            data["rotation_qc"] = RotationQCConfig(**data["rotation_qc"])
         if "conservation" in data:
             data["conservation"] = ConservationConfig(**data["conservation"])
         if "primer" in data:
