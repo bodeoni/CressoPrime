@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700" font-family="sans-serif">
+<circle cx="350.0" cy="350.0" r="260" fill="none" stroke="#999" stroke-width="2"/>
+<path d="M 350.00 90.00 A 260.00 260.00 0 0 1 364.52 90.41" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_1</title></path>
+<path d="M 487.35 129.24 A 260.00 260.00 0 0 1 496.12 134.94" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_2</title></path>
+<path d="M 533.28 165.59 A 260.00 260.00 0 0 1 565.79 204.96" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_3</title></path>
+<path d="M 579.26 227.36 A 260.00 260.00 0 0 1 584.01 236.69" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_4</title></path>
+<path d="M 592.99 257.49 A 260.00 260.00 0 0 1 598.12 272.31" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_5</title></path>
+<path d="M 546.94 519.74 A 260.00 260.00 0 0 1 531.42 536.25" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_6</title></path>
+<path d="M 509.97 554.96 A 260.00 260.00 0 0 1 501.60 561.23" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_7</title></path>
+<path d="M 113.40 457.79 A 260.00 260.00 0 0 1 108.17 445.49" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_8</title></path>
+<path d="M 100.12 421.84 A 260.00 260.00 0 0 1 97.16 410.60" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_9</title></path>
+<path d="M 95.16 401.52 A 260.00 260.00 0 0 1 92.68 387.21" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_10</title></path>
+<path d="M 92.59 386.64 A 260.00 260.00 0 0 1 91.16 374.52" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_11</title></path>
+<path d="M 91.36 323.46 A 260.00 260.00 0 0 1 92.80 311.93" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_12</title></path>
+<path d="M 119.38 229.93 A 260.00 260.00 0 0 1 125.56 218.74" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_13</title></path>
+<path d="M 129.47 212.28 A 260.00 260.00 0 0 1 136.84 201.13" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_14</title></path>
+<path d="M 148.39 185.82 A 260.00 260.00 0 0 1 158.27 174.39" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_15</title></path>
+<path d="M 159.05 173.54 A 260.00 260.00 0 0 1 175.57 157.19" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_16</title></path>
+<path d="M 178.61 154.49 A 260.00 260.00 0 0 1 200.53 137.26" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_17</title></path>
+<path d="M 237.08 115.80 A 260.00 260.00 0 0 1 247.66 110.99" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_18</title></path>
+<path d="M 248.19 110.76 A 260.00 260.00 0 0 1 260.62 105.85" fill="none" stroke="#5b8def" stroke-width="14" opacity="0.7"><title>region_19</title></path>
+<line x1="350.0" y1="80.0" x2="350.00" y2="90.00" stroke="#333333" stroke-width="2"/>
+<text x="350.0" y="75.0" text-anchor="middle" font-size="12">origin</text>
+<line x1="533.24" y1="187.37" x2="559.42" y2="164.14" stroke="#2e9e5b" stroke-width="3"><title>pair 1 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 1 reverse</title></line>
+<path d="M 507.06 210.60 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 1: 661 bp</title></path>
+<text x="569.89" y="154.84" font-size="11" text-anchor="middle">1</text>
+<line x1="532.51" y1="186.55" x2="558.58" y2="163.20" stroke="#2e9e5b" stroke-width="3"><title>pair 2 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 2 reverse</title></line>
+<path d="M 506.44 209.90 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 2: 663 bp</title></path>
+<text x="569.01" y="153.86" font-size="11" text-anchor="middle">2</text>
+<line x1="532.14" y1="186.14" x2="558.16" y2="162.74" stroke="#2e9e5b" stroke-width="3"><title>pair 3 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 3 reverse</title></line>
+<path d="M 506.12 209.55 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 3: 664 bp</title></path>
+<text x="568.57" y="153.37" font-size="11" text-anchor="middle">3</text>
+<line x1="531.78" y1="185.74" x2="557.75" y2="162.27" stroke="#2e9e5b" stroke-width="3"><title>pair 4 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 4 reverse</title></line>
+<path d="M 505.81 209.20 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 4: 665 bp</title></path>
+<text x="568.13" y="152.89" font-size="11" text-anchor="middle">4</text>
+<line x1="531.41" y1="185.33" x2="557.33" y2="161.81" stroke="#2e9e5b" stroke-width="3"><title>pair 5 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 5 reverse</title></line>
+<path d="M 505.49 208.86 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 5: 666 bp</title></path>
+<text x="567.69" y="152.40" font-size="11" text-anchor="middle">5</text>
+<line x1="194.34" y1="160.80" x2="172.11" y2="133.77" stroke="#2e9e5b" stroke-width="3"><title>pair 6 forward</title></line>
+<line x1="538.59" y1="193.60" x2="565.53" y2="171.26" stroke="#d1495b" stroke-width="3"><title>pair 6 reverse</title></line>
+<path d="M 216.58 187.83 A 210.00 210.00 0 0 1 511.65 215.95" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 6: 701 bp (wraps origin)</title></path>
+<text x="163.21" y="122.96" font-size="11" text-anchor="middle">6</text>
+<line x1="194.34" y1="160.80" x2="172.11" y2="133.77" stroke="#2e9e5b" stroke-width="3"><title>pair 7 forward</title></line>
+<line x1="538.94" y1="194.03" x2="565.93" y2="171.74" stroke="#d1495b" stroke-width="3"><title>pair 7 reverse</title></line>
+<path d="M 216.58 187.83 A 210.00 210.00 0 0 1 511.95 216.31" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 7: 702 bp (wraps origin)</title></path>
+<text x="163.21" y="122.96" font-size="11" text-anchor="middle">7</text>
+<line x1="531.04" y1="184.93" x2="556.90" y2="161.34" stroke="#2e9e5b" stroke-width="3"><title>pair 8 forward</title></line>
+<line x1="529.00" y1="517.29" x2="554.57" y2="541.18" stroke="#d1495b" stroke-width="3"><title>pair 8 reverse</title></line>
+<path d="M 505.18 208.51 A 210.00 210.00 0 0 1 503.43 493.39" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 8: 667 bp</title></path>
+<text x="567.25" y="151.91" font-size="11" text-anchor="middle">8</text>
+<line x1="194.34" y1="160.80" x2="172.11" y2="133.77" stroke="#2e9e5b" stroke-width="3"><title>pair 9 forward</title></line>
+<line x1="539.63" y1="194.87" x2="566.72" y2="172.71" stroke="#d1495b" stroke-width="3"><title>pair 9 reverse</title></line>
+<path d="M 216.58 187.83 A 210.00 210.00 0 0 1 512.54 217.03" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 9: 704 bp (wraps origin)</title></path>
+<text x="163.21" y="122.96" font-size="11" text-anchor="middle">9</text>
+<line x1="193.92" y1="161.15" x2="171.62" y2="134.17" stroke="#2e9e5b" stroke-width="3"><title>pair 10 forward</title></line>
+<line x1="538.59" y1="193.60" x2="565.53" y2="171.26" stroke="#d1495b" stroke-width="3"><title>pair 10 reverse</title></line>
+<path d="M 216.22 188.13 A 210.00 210.00 0 0 1 511.65 215.95" fill="none" stroke="#9b59b6" stroke-width="4"><title>pair 10: 702 bp (wraps origin)</title></path>
+<text x="162.70" y="123.38" font-size="11" text-anchor="middle">10</text>
+</svg>

@@ -14,6 +14,8 @@ from cress_primer.models.coordinates import (
     rotated_to_original,
     unrotate_position,
 )
+from cress_primer.models.conservation import ConservedRegion
+from cress_primer.models.evaluation import PrimerEvaluation
 from cress_primer.models.exclusions import ExclusionRecord
 from cress_primer.models.primers import PrimerCandidate, PrimerPair
 from cress_primer.models.sequence import (
@@ -40,6 +42,8 @@ __all__ = [
     "rotate_position",
     "rotated_to_original",
     "unrotate_position",
+    "ConservedRegion",
+    "PrimerEvaluation",
     "ExclusionRecord",
     "PrimerCandidate",
     "PrimerPair",

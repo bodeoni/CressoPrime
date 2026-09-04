@@ -64,8 +64,15 @@ class RotationQCStage(Stage):
             reverse=True,
         )
         unique_variants = len(variants)
-        status = _classify(unique_variants, sequence_count, variants)
-        recommend_review = status != "consistent"
+        max_hamming_distance = config.rotation_qc.max_variant_hamming_distance
+        if unique_variants > 1:
+            majority_sequence = variants[0]["sequence"]
+            for variant in variants[1:]:
+                variant["hamming_distance_from_majority"] = _hamming_distance(
+                    majority_sequence, variant["sequence"]
+                )
+        status = _classify(unique_variants, sequence_count, variants, max_hamming_distance)
+        recommend_review = status not in ("consistent", "minor_variant")
 
         excluded_count = len(exclusions)
         total_examined = sequence_count + excluded_count
@@ -80,6 +87,7 @@ class RotationQCStage(Stage):
             "sequence_count": sequence_count,
             "excluded_count": excluded_count,
             "unique_variants": unique_variants,
+            "max_variant_hamming_distance": max_hamming_distance,
             "variants": variants,
             "status": status,
             "recommend_review": recommend_review,
@@ -117,16 +125,41 @@ class RotationQCStage(Stage):
         )
 
 
-def _classify(unique_variants: int, sequence_count: int, variants: list[dict[str, Any]]) -> str:
+def _hamming_distance(a: str, b: str) -> int:
+    """Mismatch count between two equal-length prefixes.
+
+    Prefixes of different lengths (only possible if a retained sequence is
+    shorter than `prefix_length`) are never within tolerance -- returning the
+    longer length guarantees that regardless of how `max_hamming_distance` is
+    configured.
+    """
+    if len(a) != len(b):
+        return max(len(a), len(b))
+    return sum(1 for x, y in zip(a, b) if x != y)
+
+
+def _classify(
+    unique_variants: int,
+    sequence_count: int,
+    variants: list[dict[str, Any]],
+    max_hamming_distance: int,
+) -> str:
     """Deterministic classification given only a variant-size breakdown.
 
     - exactly one variant -> `consistent`.
     - every sequence has a distinct prefix (no grouping structure at all)
       -> `ambiguous`.
-    - otherwise: a single variant holding a strict majority (> 50%) of
-      retained sequences -> `minority_variant` (there's a dominant pattern;
-      everything else is worth reviewing as a minority); no variant reaching
-      a strict majority (including an exact 50/50 split) -> `multiple_major_variants`.
+    - a single variant holding a strict majority (> 50%) of retained
+      sequences, where every other variant is within `max_hamming_distance`
+      mismatched bases of that majority prefix -> `minor_variant` (the
+      minority is plausibly the same biological start with a small real
+      substitution/indel footprint, not a rotation-frame problem -- doesn't
+      need a human review halt, but is still fully reported).
+    - same majority-holder shape, but at least one other variant exceeds
+      `max_hamming_distance` -> `minority_variant` (worth a human's judgment,
+      per ARCHITECTURE.md Stage 02 / the exclude-don't-guess §2.7 policy).
+    - no variant reaching a strict majority (including an exact 50/50 split)
+      -> `multiple_major_variants`.
 
     `anchor_not_found` is deliberately not produced here — that's Stage 01's
     own per-sequence status for *excluded* sequences, surfaced via the
@@ -136,7 +169,12 @@ def _classify(unique_variants: int, sequence_count: int, variants: list[dict[str
         return "consistent"
     if unique_variants == sequence_count:
         return "ambiguous"
-    return "minority_variant" if variants[0]["fraction"] > 0.5 else "multiple_major_variants"
+    if variants[0]["fraction"] <= 0.5:
+        return "multiple_major_variants"
+    all_within_tolerance = all(
+        variant["hamming_distance_from_majority"] <= max_hamming_distance for variant in variants[1:]
+    )
+    return "minor_variant" if all_within_tolerance else "minority_variant"
 
 
 def _corroborate_anchor_positions(rotation_report: dict[str, Any]) -> dict[str, int | None]:
@@ -171,7 +209,9 @@ def _render_summary(report: dict[str, Any]) -> str:
     ]
     for i, variant in enumerate(report["variants"], start=1):
         plural = "" if variant["count"] == 1 else "s"
-        lines.append(f"Variant {i}: {variant['count']} sequence{plural}")
+        distance = variant.get("hamming_distance_from_majority")
+        distance_note = f", {distance} base(s) from majority" if distance is not None else ""
+        lines.append(f"Variant {i}: {variant['count']} sequence{plural}{distance_note}")
     lines.append("")
     lines.append(
         f"Status: {'REVIEW' if report['recommend_review'] else 'OK'} ({report['status']})"

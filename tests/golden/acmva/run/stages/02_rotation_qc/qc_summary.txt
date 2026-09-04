@@ -1,0 +1,9 @@
+116 sequences examined (0 excluded in Stage 01, see exclusions report)
+N = 20
+
+Unique start variants: 2
+
+Variant 1: 115 sequences
+Variant 2: 1 sequence, 7 base(s) from majority
+
+Status: REVIEW (minority_variant)

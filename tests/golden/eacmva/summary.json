@@ -1,0 +1,30 @@
+{
+  "stage_statuses": {
+    "00_validate": "completed",
+    "01_anchor_and_rotation": "completed",
+    "02_rotation_qc": "completed",
+    "03_alignment": "completed",
+    "04_coordinate_mapping": "completed",
+    "05_conservation": "completed",
+    "06_candidate_generation": "completed",
+    "candidate_selection": "completed",
+    "07_candidate_evaluation": "completed",
+    "08_pairing": "completed",
+    "09_product_prediction": "completed",
+    "ranking": "completed",
+    "10_visualization_and_report": "completed"
+  },
+  "input_sequence_count": 14,
+  "validation_retained_count": 14,
+  "rotation_retained_count": 14,
+  "rotation_excluded_count": 0,
+  "exclusion_reasons": {},
+  "rotation_qc_status": "consistent",
+  "rotation_qc_unique_variants": 1,
+  "conserved_region_count": 19,
+  "candidate_count": 1872,
+  "pair_count": 233,
+  "pairs_with_full_coverage": 233,
+  "pairs_with_partial_coverage": 0,
+  "top_pair_score": 0.7747777777777779
+}

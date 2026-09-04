@@ -62,8 +62,10 @@ def test_consistent_when_all_sequences_share_one_prefix(tmp_path):
 
 
 def test_minority_variant_when_one_variant_holds_strict_majority(tmp_path):
+    # minority differs from majority in 3 of the first 20 bases -- past the
+    # default max_variant_hamming_distance=2 tolerance, so still a real review case.
     majority = [(f"seq{i}", "A" * 20 + "G" * 30) for i in range(15)]
-    minority = [("odd", "T" + "A" * 19 + "G" * 30)]
+    minority = [("odd", "T" * 3 + "A" * 17 + "G" * 30)]
     inputs = stage01_artifacts(tmp_path, majority + minority)
     context = make_context(tmp_path)
 
@@ -76,6 +78,38 @@ def test_minority_variant_when_one_variant_holds_strict_majority(tmp_path):
     assert report["unique_variants"] == 2
     assert report["variants"][0]["count"] == 15
     assert report["variants"][1]["count"] == 1
+    assert report["variants"][1]["hamming_distance_from_majority"] == 3
+
+
+def test_minor_variant_within_hamming_tolerance_does_not_require_review(tmp_path):
+    # minority differs from majority in exactly 2 of the first 20 bases --
+    # within the default max_variant_hamming_distance=2 tolerance.
+    majority = [(f"seq{i}", "A" * 20 + "G" * 30) for i in range(15)]
+    minority = [("odd", "T" * 2 + "A" * 18 + "G" * 30)]
+    inputs = stage01_artifacts(tmp_path, majority + minority)
+    context = make_context(tmp_path)
+
+    result = RotationQCStage().run(context, inputs)
+
+    assert result.status == StageStatus.COMPLETED
+    report = json.loads(result.outputs["variant_report"].read_text())
+    assert report["status"] == "minor_variant"
+    assert report["recommend_review"] is False
+    assert report["variants"][1]["hamming_distance_from_majority"] == 2
+
+
+def test_custom_hamming_tolerance_is_respected(tmp_path):
+    majority = [(f"seq{i}", "A" * 20 + "G" * 30) for i in range(15)]
+    minority = [("odd", "T" + "A" * 19 + "G" * 30)]  # 1 base off
+    inputs = stage01_artifacts(tmp_path, majority + minority)
+    config = AnalysisConfig(rotation_qc=RotationQCConfig(max_variant_hamming_distance=0))
+    context = make_context(tmp_path, config=config)
+
+    result = RotationQCStage().run(context, inputs)
+
+    assert result.status == StageStatus.AWAITING_REVIEW
+    report = json.loads(result.outputs["variant_report"].read_text())
+    assert report["status"] == "minority_variant"
 
 
 def test_multiple_major_variants_on_an_even_split(tmp_path):

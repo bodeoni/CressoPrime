@@ -1,0 +1,1809 @@
+{
+  "max_forward_candidates": 50,
+  "max_reverse_candidates": 50,
+  "forward_candidate_count_before": 2128,
+  "reverse_candidate_count_before": 2128,
+  "candidate_count": 100,
+  "candidates": [
+    {
+      "id": "fwd_18nt_2227",
+      "sequence": "GACTTACTGCCGCTGTTA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2245
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_37"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9098875562218891
+    },
+    {
+      "id": "fwd_18nt_1489",
+      "sequence": "AGTGATGAGTTCCCCTGT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 1507
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "fwd_18nt_1496",
+      "sequence": "AGTTCCCCTGTGCGTAAA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 1514
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "fwd_18nt_1497",
+      "sequence": "GTTCCCCTGTGCGTAAAT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 1515
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "fwd_18nt_1498",
+      "sequence": "TTCCCCTGTGCGTAAATC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 1516
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "fwd_18nt_1501",
+      "sequence": "CCCTGTGCGTAAATCCAT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1501,
+        "end": 1519
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "fwd_18nt_530",
+      "sequence": "GTAAGGTCCAGTCGTTTG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 548
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9095235934664248
+    },
+    {
+      "id": "fwd_18nt_2050",
+      "sequence": "ATCAGCGACCCATTCTTC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2050,
+        "end": 2068
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "fwd_18nt_2051",
+      "sequence": "TCAGCGACCCATTCTTCA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2051,
+        "end": 2069
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "fwd_18nt_2052",
+      "sequence": "CAGCGACCCATTCTTCAA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2052,
+        "end": 2070
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "fwd_18nt_1465",
+      "sequence": "CACGCCATTCATTGCTTG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1483
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "fwd_18nt_1467",
+      "sequence": "CGCCATTCATTGCTTGAG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1485
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "fwd_18nt_1468",
+      "sequence": "GCCATTCATTGCTTGAGG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1468,
+        "end": 1486
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "fwd_18nt_1748",
+      "sequence": "CAGAGGAAGATAGTGGGA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 1766
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092865636147445
+    },
+    {
+      "id": "fwd_18nt_1631",
+      "sequence": "GAGTAGAGTGGTTCTGTG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 1649
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "fwd_18nt_1633",
+      "sequence": "GTAGAGTGGTTCTGTGAG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 1651
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "fwd_18nt_1634",
+      "sequence": "TAGAGTGGTTCTGTGAGG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 1652
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "fwd_18nt_2252",
+      "sequence": "TGGCGTAAGCATCATTCG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2252,
+        "end": 2270
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_38"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092241379310346
+    },
+    {
+      "id": "fwd_18nt_1325",
+      "sequence": "CATTTGTGAATCCCCAGC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1325,
+        "end": 1343
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_21"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9091973840665875
+    },
+    {
+      "id": "fwd_18nt_492",
+      "sequence": "TAGAAGCCCAGACATACC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 510
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_9"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9091047745358092
+    },
+    {
+      "id": "fwd_18nt_2745",
+      "sequence": "GAGACACTCTTGAGCATC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2745,
+        "end": 2763
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_2747",
+      "sequence": "GACACTCTTGAGCATCTC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2747,
+        "end": 2765
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_2748",
+      "sequence": "ACACTCTTGAGCATCTCC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2748,
+        "end": 2766
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_2749",
+      "sequence": "CACTCTTGAGCATCTCCT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2749,
+        "end": 2767
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_2750",
+      "sequence": "ACTCTTGAGCATCTCCTC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2750,
+        "end": 2768
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_2752",
+      "sequence": "TCTTGAGCATCTCCTCCT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2752,
+        "end": 2770
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "fwd_18nt_833",
+      "sequence": "TGAGGGATAGGTTTCAGG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 851
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_14"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9088916256157635
+    },
+    {
+      "id": "fwd_18nt_834",
+      "sequence": "GAGGGATAGGTTTCAGGT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 852
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_14"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9088916256157635
+    },
+    {
+      "id": "fwd_18nt_766",
+      "sequence": "CAAGACTTTGGGCAGATA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 784
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_13"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8997648902821316
+    },
+    {
+      "id": "fwd_18nt_1430",
+      "sequence": "GTGAAATACAGGGGATTG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 1448
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_22"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8996021220159149
+    },
+    {
+      "id": "fwd_18nt_528",
+      "sequence": "ATGTAAGGTCCAGTCGTT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 546
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "fwd_18nt_529",
+      "sequence": "TGTAAGGTCCAGTCGTTT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 547
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "fwd_18nt_531",
+      "sequence": "TAAGGTCCAGTCGTTTGA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 549
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "fwd_18nt_2045",
+      "sequence": "ACATTATCAGCGACCCAT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2063
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "fwd_18nt_2046",
+      "sequence": "CATTATCAGCGACCCATT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2064
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "fwd_18nt_2047",
+      "sequence": "ATTATCAGCGACCCATTC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2065
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "fwd_18nt_2048",
+      "sequence": "TTATCAGCGACCCATTCT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2066
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "fwd_18nt_2049",
+      "sequence": "TATCAGCGACCCATTCTT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2049,
+        "end": 2067
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "fwd_18nt_1462",
+      "sequence": "ATACACGCCATTCATTGC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1480
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "fwd_18nt_1463",
+      "sequence": "TACACGCCATTCATTGCT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1481
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "fwd_18nt_1464",
+      "sequence": "ACACGCCATTCATTGCTT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1482
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "fwd_18nt_1466",
+      "sequence": "ACGCCATTCATTGCTTGA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1484
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "fwd_18nt_1469",
+      "sequence": "CCATTCATTGCTTGAGGA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1469,
+        "end": 1487
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "fwd_18nt_1749",
+      "sequence": "AGAGGAAGATAGTGGGAA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 1767
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992865636147442
+    },
+    {
+      "id": "fwd_18nt_1750",
+      "sequence": "GAGGAAGATAGTGGGAAT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 1768
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992865636147442
+    },
+    {
+      "id": "fwd_18nt_1632",
+      "sequence": "AGTAGAGTGGTTCTGTGA",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 1650
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992758620689654
+    },
+    {
+      "id": "fwd_18nt_2251",
+      "sequence": "TTGGCGTAAGCATCATTC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2251,
+        "end": 2269
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_38"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992241379310344
+    },
+    {
+      "id": "fwd_18nt_1324",
+      "sequence": "ACATTTGTGAATCCCCAG",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1324,
+        "end": 1342
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_21"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8991973840665872
+    },
+    {
+      "id": "fwd_18nt_628",
+      "sequence": "GTCGGAAAGAGGTTTTGT",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 646
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_11"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8991379310344826
+    },
+    {
+      "id": "fwd_18nt_491",
+      "sequence": "ATAGAAGCCCAGACATAC",
+      "strand": "forward",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 509
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_9"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.899104774535809
+    },
+    {
+      "id": "rev_18nt_2227",
+      "sequence": "TAACAGCGGCAGTAAGTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2245
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_37"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9098875562218891
+    },
+    {
+      "id": "rev_18nt_1489",
+      "sequence": "ACAGGGGAACTCATCACT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 1507
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "rev_18nt_1496",
+      "sequence": "TTTACGCACAGGGGAACT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 1514
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "rev_18nt_1497",
+      "sequence": "ATTTACGCACAGGGGAAC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 1515
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "rev_18nt_1498",
+      "sequence": "GATTTACGCACAGGGGAA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 1516
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "rev_18nt_1501",
+      "sequence": "ATGGATTTACGCACAGGG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1501,
+        "end": 1519
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_24"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9097808299240211
+    },
+    {
+      "id": "rev_18nt_530",
+      "sequence": "CAAACGACTGGACCTTAC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 548
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9095235934664248
+    },
+    {
+      "id": "rev_18nt_2050",
+      "sequence": "GAAGAATGGGTCGCTGAT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2050,
+        "end": 2068
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "rev_18nt_2051",
+      "sequence": "TGAAGAATGGGTCGCTGA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2051,
+        "end": 2069
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "rev_18nt_2052",
+      "sequence": "TTGAAGAATGGGTCGCTG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2052,
+        "end": 2070
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9094827586206897
+    },
+    {
+      "id": "rev_18nt_1465",
+      "sequence": "CAAGCAATGAATGGCGTG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1483
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "rev_18nt_1467",
+      "sequence": "CTCAAGCAATGAATGGCG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1485
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "rev_18nt_1468",
+      "sequence": "CCTCAAGCAATGAATGGC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1468,
+        "end": 1486
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9093295019157089
+    },
+    {
+      "id": "rev_18nt_1748",
+      "sequence": "TCCCACTATCTTCCTCTG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 1766
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092865636147445
+    },
+    {
+      "id": "rev_18nt_1631",
+      "sequence": "CACAGAACCACTCTACTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 1649
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "rev_18nt_1633",
+      "sequence": "CTCACAGAACCACTCTAC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 1651
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "rev_18nt_1634",
+      "sequence": "CCTCACAGAACCACTCTA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 1652
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092758620689656
+    },
+    {
+      "id": "rev_18nt_2252",
+      "sequence": "CGAATGATGCTTACGCCA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2252,
+        "end": 2270
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_38"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9092241379310346
+    },
+    {
+      "id": "rev_18nt_1325",
+      "sequence": "GCTGGGGATTCACAAATG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1325,
+        "end": 1343
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_21"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9091973840665875
+    },
+    {
+      "id": "rev_18nt_492",
+      "sequence": "GGTATGTCTGGGCTTCTA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 510
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_9"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9091047745358092
+    },
+    {
+      "id": "rev_18nt_2745",
+      "sequence": "GATGCTCAAGAGTGTCTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2745,
+        "end": 2763
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_2747",
+      "sequence": "GAGATGCTCAAGAGTGTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2747,
+        "end": 2765
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_2748",
+      "sequence": "GGAGATGCTCAAGAGTGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2748,
+        "end": 2766
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_2749",
+      "sequence": "AGGAGATGCTCAAGAGTG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2749,
+        "end": 2767
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_2750",
+      "sequence": "GAGGAGATGCTCAAGAGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2750,
+        "end": 2768
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_2752",
+      "sequence": "AGGAGGAGATGCTCAAGA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2752,
+        "end": 2770
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_43"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9089655172413795
+    },
+    {
+      "id": "rev_18nt_833",
+      "sequence": "CCTGAAACCTATCCCTCA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 851
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_14"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9088916256157635
+    },
+    {
+      "id": "rev_18nt_834",
+      "sequence": "ACCTGAAACCTATCCCTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 852
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_14"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.9088916256157635
+    },
+    {
+      "id": "rev_18nt_766",
+      "sequence": "TATCTGCCCAAAGTCTTG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 784
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_13"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8997648902821316
+    },
+    {
+      "id": "rev_18nt_1430",
+      "sequence": "CAATCCCCTGTATTTCAC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 1448
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_22"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8996021220159149
+    },
+    {
+      "id": "rev_18nt_528",
+      "sequence": "AACGACTGGACCTTACAT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 546
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "rev_18nt_529",
+      "sequence": "AAACGACTGGACCTTACA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 547
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "rev_18nt_531",
+      "sequence": "TCAAACGACTGGACCTTA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 549
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_10"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8995235934664245
+    },
+    {
+      "id": "rev_18nt_2045",
+      "sequence": "ATGGGTCGCTGATAATGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2063
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "rev_18nt_2046",
+      "sequence": "AATGGGTCGCTGATAATG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2064
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "rev_18nt_2047",
+      "sequence": "GAATGGGTCGCTGATAAT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2065
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "rev_18nt_2048",
+      "sequence": "AGAATGGGTCGCTGATAA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2066
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "rev_18nt_2049",
+      "sequence": "AAGAATGGGTCGCTGATA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2049,
+        "end": 2067
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_34"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8994827586206895
+    },
+    {
+      "id": "rev_18nt_1462",
+      "sequence": "GCAATGAATGGCGTGTAT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1480
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "rev_18nt_1463",
+      "sequence": "AGCAATGAATGGCGTGTA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1481
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "rev_18nt_1464",
+      "sequence": "AAGCAATGAATGGCGTGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1482
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "rev_18nt_1466",
+      "sequence": "TCAAGCAATGAATGGCGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1484
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "rev_18nt_1469",
+      "sequence": "TCCTCAAGCAATGAATGG",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1469,
+        "end": 1487
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_23"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8993295019157087
+    },
+    {
+      "id": "rev_18nt_1749",
+      "sequence": "TTCCCACTATCTTCCTCT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 1767
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992865636147442
+    },
+    {
+      "id": "rev_18nt_1750",
+      "sequence": "ATTCCCACTATCTTCCTC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 1768
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_27"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992865636147442
+    },
+    {
+      "id": "rev_18nt_1632",
+      "sequence": "TCACAGAACCACTCTACT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 1650
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_25"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992758620689654
+    },
+    {
+      "id": "rev_18nt_2251",
+      "sequence": "GAATGATGCTTACGCCAA",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 2251,
+        "end": 2269
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_38"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8992241379310344
+    },
+    {
+      "id": "rev_18nt_1324",
+      "sequence": "CTGGGGATTCACAAATGT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 1324,
+        "end": 1342
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_21"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8991973840665872
+    },
+    {
+      "id": "rev_18nt_628",
+      "sequence": "ACAAAACCTCTTTCCGAC",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 646
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_11"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.8991379310344826
+    },
+    {
+      "id": "rev_18nt_491",
+      "sequence": "GTATGTCTGGGCTTCTAT",
+      "strand": "reverse",
+      "length": 18,
+      "coordinate_space": "alignment",
+      "binding_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 509
+      },
+      "degeneracy": 1,
+      "source_region_ids": [
+        "region_9"
+      ],
+      "concrete_variants": [],
+      "selection_score": 0.899104774535809
+    }
+  ]
+}

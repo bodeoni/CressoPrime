@@ -1,0 +1,5670 @@
+{
+  "topology": "circular",
+  "product_size_min": 100,
+  "product_size_max": 1000,
+  "max_tm_difference": 5.0,
+  "forward_candidate_count": 50,
+  "reverse_candidate_count": 50,
+  "pair_count": 351,
+  "pairs": [
+    {
+      "id": "pair_1",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2745",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2763
+      },
+      "wraps_origin": false,
+      "product_length": 536,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_2",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2747",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2765
+      },
+      "wraps_origin": false,
+      "product_length": 538,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_3",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2766
+      },
+      "wraps_origin": false,
+      "product_length": 539,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_4",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2767
+      },
+      "wraps_origin": false,
+      "product_length": 540,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_5",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2768
+      },
+      "wraps_origin": false,
+      "product_length": 541,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_6",
+      "forward_id": "fwd_18nt_2227",
+      "reverse_id": "rev_18nt_2752",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2227,
+        "end": 2770
+      },
+      "wraps_origin": false,
+      "product_length": 543,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_7",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 574,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_8",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 575,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_9",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 576,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_10",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 577,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_11",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 578,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_12",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 579,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_13",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 580,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_14",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 581,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_15",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 780,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_16",
+      "forward_id": "fwd_18nt_1489",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1489,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 781,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_17",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 270,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_18",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 271,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_19",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 272,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_20",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 567,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_21",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 568,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_22",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 569,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_23",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 570,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_24",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 571,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_25",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 572,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_26",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 573,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_27",
+      "forward_id": "fwd_18nt_1496",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1496,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 574,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_28",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 269,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_29",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 270,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_30",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 271,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_31",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 566,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_32",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 567,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_33",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 568,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_34",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 569,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_35",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 570,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_36",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 571,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_37",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 572,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_38",
+      "forward_id": "fwd_18nt_1497",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1497,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 573,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_39",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 268,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_40",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 269,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_41",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 270,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_42",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 565,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_43",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 566,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_44",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 567,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_45",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 568,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_46",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 569,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_47",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 570,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_48",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 571,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_49",
+      "forward_id": "fwd_18nt_1498",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1498,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 572,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_50",
+      "forward_id": "fwd_18nt_1501",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1501,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 265,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_51",
+      "forward_id": "fwd_18nt_1501",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1501,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 266,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_52",
+      "forward_id": "fwd_18nt_1501",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1501,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 267,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_53",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1430",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1448
+      },
+      "wraps_origin": false,
+      "product_length": 918,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_54",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 950,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_55",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 951,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_56",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 952,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_57",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 953,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_58",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 954,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_59",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 955,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_60",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 956,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_61",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 957,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_62",
+      "forward_id": "fwd_18nt_530",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 530,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 977,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_63",
+      "forward_id": "fwd_18nt_2050",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2050,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 195,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_64",
+      "forward_id": "fwd_18nt_2051",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2051,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 194,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_65",
+      "forward_id": "fwd_18nt_2052",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2052,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 193,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_66",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 184,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_67",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 185,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_68",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 186,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_69",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 187,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_70",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 301,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_71",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 302,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_72",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 303,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_73",
+      "forward_id": "fwd_18nt_1465",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1465,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 780,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_74",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 182,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_75",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 183,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_76",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 299,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_77",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 300,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_78",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 301,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_79",
+      "forward_id": "fwd_18nt_1467",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1467,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 778,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_80",
+      "forward_id": "fwd_18nt_1468",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1468,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 181,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_81",
+      "forward_id": "fwd_18nt_1468",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1468,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 182,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_82",
+      "forward_id": "fwd_18nt_1468",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1468,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 777,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_83",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 315,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_84",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 316,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_85",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 317,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_86",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 318,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_87",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 319,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_88",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 320,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_89",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 321,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_90",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 322,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_91",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 497,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_92",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 521,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_93",
+      "forward_id": "fwd_18nt_1748",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1748,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 522,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_94",
+      "forward_id": "fwd_18nt_1631",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 432,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_95",
+      "forward_id": "fwd_18nt_1631",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 433,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_96",
+      "forward_id": "fwd_18nt_1631",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 434,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_97",
+      "forward_id": "fwd_18nt_1631",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 638,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_98",
+      "forward_id": "fwd_18nt_1631",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1631,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 639,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_99",
+      "forward_id": "fwd_18nt_1633",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 430,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_100",
+      "forward_id": "fwd_18nt_1633",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 431,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_101",
+      "forward_id": "fwd_18nt_1633",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 432,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_102",
+      "forward_id": "fwd_18nt_1633",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 636,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_103",
+      "forward_id": "fwd_18nt_1633",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1633,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 637,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_104",
+      "forward_id": "fwd_18nt_1634",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 429,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_105",
+      "forward_id": "fwd_18nt_1634",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 430,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_106",
+      "forward_id": "fwd_18nt_1634",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 431,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_107",
+      "forward_id": "fwd_18nt_1634",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 635,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_108",
+      "forward_id": "fwd_18nt_1634",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1634,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 636,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_109",
+      "forward_id": "fwd_18nt_1325",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1325,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 441,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_110",
+      "forward_id": "fwd_18nt_1325",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1325,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 442,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_111",
+      "forward_id": "fwd_18nt_1325",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1325,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 920,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_112",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 646
+      },
+      "wraps_origin": false,
+      "product_length": 154,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_113",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_833",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 851
+      },
+      "wraps_origin": false,
+      "product_length": 359,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_114",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 852
+      },
+      "wraps_origin": false,
+      "product_length": 360,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_115",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 989,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_116",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 990,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_117",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 991,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_118",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 992,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_119",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 993,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_120",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 994,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_121",
+      "forward_id": "fwd_18nt_492",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 492,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 995,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_122",
+      "forward_id": "fwd_18nt_2745",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2745,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 684,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_123",
+      "forward_id": "fwd_18nt_2745",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2745,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 685,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_124",
+      "forward_id": "fwd_18nt_2745",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2745,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 686,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_125",
+      "forward_id": "fwd_18nt_2745",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2745,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 784,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_126",
+      "forward_id": "fwd_18nt_2745",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2745,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 990,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_127",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 682,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_128",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 683,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_129",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 684,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_130",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 782,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_131",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 784,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 920,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_132",
+      "forward_id": "fwd_18nt_2747",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2747,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 988,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_133",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_491",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 509,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 644,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222237,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_134",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_492",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 510,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 645,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_135",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 681,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_136",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 682,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_137",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 683,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_138",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 781,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_139",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 784,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 919,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_140",
+      "forward_id": "fwd_18nt_2748",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2748,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 987,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_141",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_491",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 509,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 643,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222237,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_142",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_492",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 510,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 644,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_143",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 680,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_144",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 681,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_145",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 682,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_146",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 780,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_147",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 784,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 918,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_148",
+      "forward_id": "fwd_18nt_2749",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2749,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 986,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_149",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_491",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 509,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 642,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222237,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_150",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_492",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 510,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 643,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_151",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 679,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_152",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 680,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_153",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 681,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_154",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 779,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_155",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 784,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 917,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_156",
+      "forward_id": "fwd_18nt_2750",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2750,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 985,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_157",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_491",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 509,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 640,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222237,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_158",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_492",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 510,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 641,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_159",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_528",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 546,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 677,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_160",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_529",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 547,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 678,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_161",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_530",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 548,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 679,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_162",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 646,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 777,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_163",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 784,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 915,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_164",
+      "forward_id": "fwd_18nt_2752",
+      "reverse_id": "rev_18nt_834",
+      "amplicon_interval": {
+        "type": "circular",
+        "start": 2752,
+        "end": 852,
+        "sequence_length": 2883
+      },
+      "wraps_origin": true,
+      "product_length": 983,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_165",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1324",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1342
+      },
+      "wraps_origin": false,
+      "product_length": 509,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_166",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1325",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1343
+      },
+      "wraps_origin": false,
+      "product_length": 510,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_167",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1496",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1514
+      },
+      "wraps_origin": false,
+      "product_length": 681,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_168",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1497",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1515
+      },
+      "wraps_origin": false,
+      "product_length": 682,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_169",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1498",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1516
+      },
+      "wraps_origin": false,
+      "product_length": 683,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_170",
+      "forward_id": "fwd_18nt_833",
+      "reverse_id": "rev_18nt_1501",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 833,
+        "end": 1519
+      },
+      "wraps_origin": false,
+      "product_length": 686,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_171",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1324",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1342
+      },
+      "wraps_origin": false,
+      "product_length": 508,
+      "forward_tm": 64.5,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_172",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1325",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1343
+      },
+      "wraps_origin": false,
+      "product_length": 509,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_173",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 673,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_174",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1496",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1514
+      },
+      "wraps_origin": false,
+      "product_length": 680,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_175",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1497",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1515
+      },
+      "wraps_origin": false,
+      "product_length": 681,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_176",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1498",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1516
+      },
+      "wraps_origin": false,
+      "product_length": 682,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_177",
+      "forward_id": "fwd_18nt_834",
+      "reverse_id": "rev_18nt_1501",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 834,
+        "end": 1519
+      },
+      "wraps_origin": false,
+      "product_length": 685,
+      "forward_tm": 64.5,
+      "reverse_tm": 64.5,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_178",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1430",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1448
+      },
+      "wraps_origin": false,
+      "product_length": 682,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_179",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 714,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_180",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 715,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_181",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 716,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_182",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 717,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_183",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 718,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_184",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 719,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_185",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 720,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_186",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 721,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_187",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 741,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_188",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1496",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1514
+      },
+      "wraps_origin": false,
+      "product_length": 748,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_189",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1497",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1515
+      },
+      "wraps_origin": false,
+      "product_length": 749,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_190",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1498",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1516
+      },
+      "wraps_origin": false,
+      "product_length": 750,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_191",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1501",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1519
+      },
+      "wraps_origin": false,
+      "product_length": 753,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_192",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 883,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_193",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 884,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_194",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 885,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_195",
+      "forward_id": "fwd_18nt_766",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 766,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 886,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_196",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 219,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_197",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 633,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_198",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 634,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_199",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 635,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_200",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 636,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_201",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 637,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_202",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 638,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_203",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 639,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_204",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 640,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_205",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 815,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_206",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 839,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_207",
+      "forward_id": "fwd_18nt_1430",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1430,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 840,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_208",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 784
+      },
+      "wraps_origin": false,
+      "product_length": 256,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_209",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1430",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1448
+      },
+      "wraps_origin": false,
+      "product_length": 920,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_210",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 952,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_211",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 953,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_212",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 954,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_213",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 955,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_214",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 956,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_215",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 957,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_216",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 958,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_217",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 959,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_218",
+      "forward_id": "fwd_18nt_528",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 528,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 979,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_219",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_766",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 784
+      },
+      "wraps_origin": false,
+      "product_length": 255,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_220",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1430",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1448
+      },
+      "wraps_origin": false,
+      "product_length": 919,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_221",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 951,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_222",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 952,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_223",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 953,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_224",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 954,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_225",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 955,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_226",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 956,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_227",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 957,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_228",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 958,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_229",
+      "forward_id": "fwd_18nt_529",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 529,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 978,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_230",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1430",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1448
+      },
+      "wraps_origin": false,
+      "product_length": 917,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_231",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 949,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_232",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 950,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_233",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 951,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_234",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 952,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_235",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 976,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_236",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1496",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1514
+      },
+      "wraps_origin": false,
+      "product_length": 983,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_237",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1497",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1515
+      },
+      "wraps_origin": false,
+      "product_length": 984,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_238",
+      "forward_id": "fwd_18nt_531",
+      "reverse_id": "rev_18nt_1498",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 531,
+        "end": 1516
+      },
+      "wraps_origin": false,
+      "product_length": 985,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_239",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 200,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_240",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2745",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2763
+      },
+      "wraps_origin": false,
+      "product_length": 718,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_241",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2747",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2765
+      },
+      "wraps_origin": false,
+      "product_length": 720,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_242",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2766
+      },
+      "wraps_origin": false,
+      "product_length": 721,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_243",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2767
+      },
+      "wraps_origin": false,
+      "product_length": 722,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_244",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2768
+      },
+      "wraps_origin": false,
+      "product_length": 723,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_245",
+      "forward_id": "fwd_18nt_2045",
+      "reverse_id": "rev_18nt_2752",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2045,
+        "end": 2770
+      },
+      "wraps_origin": false,
+      "product_length": 725,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_246",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 199,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_247",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2745",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2763
+      },
+      "wraps_origin": false,
+      "product_length": 717,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_248",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2747",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2765
+      },
+      "wraps_origin": false,
+      "product_length": 719,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_249",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2766
+      },
+      "wraps_origin": false,
+      "product_length": 720,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_250",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2767
+      },
+      "wraps_origin": false,
+      "product_length": 721,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_251",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2768
+      },
+      "wraps_origin": false,
+      "product_length": 722,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_252",
+      "forward_id": "fwd_18nt_2046",
+      "reverse_id": "rev_18nt_2752",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2046,
+        "end": 2770
+      },
+      "wraps_origin": false,
+      "product_length": 724,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_253",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 198,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_254",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2745",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2763
+      },
+      "wraps_origin": false,
+      "product_length": 716,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_255",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2747",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2765
+      },
+      "wraps_origin": false,
+      "product_length": 718,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_256",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2766
+      },
+      "wraps_origin": false,
+      "product_length": 719,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_257",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2767
+      },
+      "wraps_origin": false,
+      "product_length": 720,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_258",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2768
+      },
+      "wraps_origin": false,
+      "product_length": 721,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_259",
+      "forward_id": "fwd_18nt_2047",
+      "reverse_id": "rev_18nt_2752",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2047,
+        "end": 2770
+      },
+      "wraps_origin": false,
+      "product_length": 723,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_260",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 197,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_261",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2745",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2763
+      },
+      "wraps_origin": false,
+      "product_length": 715,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_262",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2747",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2765
+      },
+      "wraps_origin": false,
+      "product_length": 717,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_263",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2766
+      },
+      "wraps_origin": false,
+      "product_length": 718,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_264",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2767
+      },
+      "wraps_origin": false,
+      "product_length": 719,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_265",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2768
+      },
+      "wraps_origin": false,
+      "product_length": 720,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_266",
+      "forward_id": "fwd_18nt_2048",
+      "reverse_id": "rev_18nt_2752",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2048,
+        "end": 2770
+      },
+      "wraps_origin": false,
+      "product_length": 722,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_267",
+      "forward_id": "fwd_18nt_2049",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 2049,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 196,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_268",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 187,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_269",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 188,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_270",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 189,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_271",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 190,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_272",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 304,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_273",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 305,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_274",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 306,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_275",
+      "forward_id": "fwd_18nt_1462",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1462,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 783,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_276",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 186,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_277",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 187,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_278",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 188,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_279",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 189,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_280",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 303,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_281",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 304,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_282",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 305,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_283",
+      "forward_id": "fwd_18nt_1463",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1463,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 782,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_284",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 185,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_285",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 186,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_286",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 187,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_287",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 188,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_288",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 302,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_289",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 303,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_290",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 304,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_291",
+      "forward_id": "fwd_18nt_1464",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1464,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 781,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_292",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 183,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_293",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 184,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_294",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1633",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1651
+      },
+      "wraps_origin": false,
+      "product_length": 185,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_295",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1634",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1652
+      },
+      "wraps_origin": false,
+      "product_length": 186,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_296",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 300,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_297",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 301,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_298",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_1750",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 1768
+      },
+      "wraps_origin": false,
+      "product_length": 302,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_299",
+      "forward_id": "fwd_18nt_1466",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1466,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 779,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_300",
+      "forward_id": "fwd_18nt_1469",
+      "reverse_id": "rev_18nt_1631",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1469,
+        "end": 1649
+      },
+      "wraps_origin": false,
+      "product_length": 180,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_301",
+      "forward_id": "fwd_18nt_1469",
+      "reverse_id": "rev_18nt_1632",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1469,
+        "end": 1650
+      },
+      "wraps_origin": false,
+      "product_length": 181,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_302",
+      "forward_id": "fwd_18nt_1469",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1469,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 776,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_303",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 314,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_304",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 315,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_305",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 316,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_306",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 317,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_307",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 318,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_308",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 319,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_309",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 320,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_310",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 321,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_311",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 496,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_312",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 520,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_313",
+      "forward_id": "fwd_18nt_1749",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1749,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 521,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_314",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 313,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_315",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 314,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_316",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 315,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_317",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2048",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2066
+      },
+      "wraps_origin": false,
+      "product_length": 316,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_318",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2049",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2067
+      },
+      "wraps_origin": false,
+      "product_length": 317,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_319",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2050",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2068
+      },
+      "wraps_origin": false,
+      "product_length": 318,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_320",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2051",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2069
+      },
+      "wraps_origin": false,
+      "product_length": 319,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_321",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2052",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2070
+      },
+      "wraps_origin": false,
+      "product_length": 320,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_322",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 495,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_323",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 519,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_324",
+      "forward_id": "fwd_18nt_1750",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1750,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 520,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_325",
+      "forward_id": "fwd_18nt_1632",
+      "reverse_id": "rev_18nt_2045",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 2063
+      },
+      "wraps_origin": false,
+      "product_length": 431,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_326",
+      "forward_id": "fwd_18nt_1632",
+      "reverse_id": "rev_18nt_2046",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 2064
+      },
+      "wraps_origin": false,
+      "product_length": 432,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_327",
+      "forward_id": "fwd_18nt_1632",
+      "reverse_id": "rev_18nt_2047",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 2065
+      },
+      "wraps_origin": false,
+      "product_length": 433,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_328",
+      "forward_id": "fwd_18nt_1632",
+      "reverse_id": "rev_18nt_2251",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 2269
+      },
+      "wraps_origin": false,
+      "product_length": 637,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_329",
+      "forward_id": "fwd_18nt_1632",
+      "reverse_id": "rev_18nt_2252",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1632,
+        "end": 2270
+      },
+      "wraps_origin": false,
+      "product_length": 638,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_330",
+      "forward_id": "fwd_18nt_1324",
+      "reverse_id": "rev_18nt_1748",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1324,
+        "end": 1766
+      },
+      "wraps_origin": false,
+      "product_length": 442,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_331",
+      "forward_id": "fwd_18nt_1324",
+      "reverse_id": "rev_18nt_1749",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1324,
+        "end": 1767
+      },
+      "wraps_origin": false,
+      "product_length": 443,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_332",
+      "forward_id": "fwd_18nt_1324",
+      "reverse_id": "rev_18nt_2227",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 1324,
+        "end": 2245
+      },
+      "wraps_origin": false,
+      "product_length": 921,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_333",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1462",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1480
+      },
+      "wraps_origin": false,
+      "product_length": 852,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_334",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 853,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_335",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 854,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_336",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 855,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_337",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 856,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 0.0,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_338",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 857,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_339",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1489",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1507
+      },
+      "wraps_origin": false,
+      "product_length": 879,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_340",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1496",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1514
+      },
+      "wraps_origin": false,
+      "product_length": 886,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_341",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1497",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1515
+      },
+      "wraps_origin": false,
+      "product_length": 887,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_342",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1498",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1516
+      },
+      "wraps_origin": false,
+      "product_length": 888,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_343",
+      "forward_id": "fwd_18nt_628",
+      "reverse_id": "rev_18nt_1501",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 628,
+        "end": 1519
+      },
+      "wraps_origin": false,
+      "product_length": 891,
+      "forward_tm": 62.22222222222238,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776222,
+      "common_binding_fraction": 1.0
+    },
+    {
+      "id": "pair_344",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_628",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 646
+      },
+      "wraps_origin": false,
+      "product_length": 155,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 7.105427357601002e-15,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_345",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1463",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1481
+      },
+      "wraps_origin": false,
+      "product_length": 990,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 7.105427357601002e-15,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_346",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1464",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1482
+      },
+      "wraps_origin": false,
+      "product_length": 991,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 7.105427357601002e-15,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_347",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1465",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1483
+      },
+      "wraps_origin": false,
+      "product_length": 992,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_348",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1466",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1484
+      },
+      "wraps_origin": false,
+      "product_length": 993,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 7.105427357601002e-15,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_349",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1467",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1485
+      },
+      "wraps_origin": false,
+      "product_length": 994,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_350",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1468",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1486
+      },
+      "wraps_origin": false,
+      "product_length": 995,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 64.5,
+      "tm_difference": 2.2777777777776294,
+      "common_binding_fraction": 0.9913793103448276
+    },
+    {
+      "id": "pair_351",
+      "forward_id": "fwd_18nt_491",
+      "reverse_id": "rev_18nt_1469",
+      "amplicon_interval": {
+        "type": "linear",
+        "start": 491,
+        "end": 1487
+      },
+      "wraps_origin": false,
+      "product_length": 996,
+      "forward_tm": 62.22222222222237,
+      "reverse_tm": 62.22222222222238,
+      "tm_difference": 7.105427357601002e-15,
+      "common_binding_fraction": 0.9913793103448276
+    }
+  ]
+}

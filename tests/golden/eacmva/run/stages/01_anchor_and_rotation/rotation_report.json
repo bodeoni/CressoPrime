@@ -1,0 +1,251 @@
+{
+  "total_input_sequences": 14,
+  "retained_count": 14,
+  "excluded_count": 0,
+  "topology": "circular",
+  "rotated_input": false,
+  "rotation_mode": "anchor",
+  "nonanucleotide": "TAATATTAC",
+  "repeat_length": null,
+  "min_overlap_identity": 0.9,
+  "decisions": [
+    {
+      "sequence_id": "LC832863_GN_2023",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC832863_GN_2023",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "MG250164_GH_2013",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "MG250164_GH_2013",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "MG250163_GH_2013",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "MG250163_GH_2013",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "MG250162_GH_2013",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "MG250162_GH_2013",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "MG250161_GH_2013",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "MG250161_GH_2013",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "AY211887_CM_2004",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "AY211887_CM_2004",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "FM877474_BF_2008",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "FM877474_BF_2008",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "LC722234_CI_2017",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC722234_CI_2017",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "LC722233_CI_2017",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC722233_CI_2017",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "LC722232_CI_2017",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC722232_CI_2017",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "LC722231_CI_2017",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC722231_CI_2017",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "LC659083_BF_2015",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "LC659083_BF_2015",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "JN165089_GH_2008",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "JN165089_GH_2008",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    },
+    {
+      "sequence_id": "AF259896_CI_2009",
+      "mode": "anchor",
+      "retained": true,
+      "offset": 0,
+      "expected_position": 0,
+      "evidence": {
+        "anchor": {
+          "sequence_id": "AF259896_CI_2009",
+          "motif": "TAATATTAC",
+          "status": "unique",
+          "position": 0,
+          "strand": "forward",
+          "candidate_positions": []
+        }
+      }
+    }
+  ]
+}

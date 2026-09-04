@@ -1,0 +1,55 @@
+{
+  "prefix_length": 20,
+  "sequence_count": 14,
+  "excluded_count": 0,
+  "unique_variants": 1,
+  "max_variant_hamming_distance": 2,
+  "variants": [
+    {
+      "sequence": "TAATATTACCGGATGGCCGC",
+      "count": 14,
+      "fraction": 1.0,
+      "sequence_ids": [
+        "LC832863_GN_2023",
+        "MG250164_GH_2013",
+        "MG250163_GH_2013",
+        "MG250162_GH_2013",
+        "MG250161_GH_2013",
+        "AY211887_CM_2004",
+        "FM877474_BF_2008",
+        "LC722234_CI_2017",
+        "LC722233_CI_2017",
+        "LC722232_CI_2017",
+        "LC722231_CI_2017",
+        "LC659083_BF_2015",
+        "JN165089_GH_2008",
+        "AF259896_CI_2009"
+      ]
+    }
+  ],
+  "status": "consistent",
+  "recommend_review": false,
+  "exclusions_summary": {
+    "total_excluded": 0,
+    "by_reason": {},
+    "excluded_fraction": 0.0,
+    "high_exclusion_fraction_threshold": 0.2,
+    "high_exclusion_fraction_warning": false
+  },
+  "nonanucleotide_positions": {
+    "LC832863_GN_2023": 0,
+    "MG250164_GH_2013": 0,
+    "MG250163_GH_2013": 0,
+    "MG250162_GH_2013": 0,
+    "MG250161_GH_2013": 0,
+    "AY211887_CM_2004": 0,
+    "FM877474_BF_2008": 0,
+    "LC722234_CI_2017": 0,
+    "LC722233_CI_2017": 0,
+    "LC722232_CI_2017": 0,
+    "LC722231_CI_2017": 0,
+    "LC659083_BF_2015": 0,
+    "JN165089_GH_2008": 0,
+    "AF259896_CI_2009": 0
+  }
+}

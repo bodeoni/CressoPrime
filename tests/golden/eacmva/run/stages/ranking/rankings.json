@@ -1,0 +1,227 @@
+{
+  "weights": {
+    "coverage_weight": 0.25,
+    "conservation_weight": 0.15,
+    "thermo_weight": 0.2,
+    "specificity_weight": 0.15,
+    "product_weight": 0.1,
+    "degeneracy_penalty_weight": 0.1,
+    "mismatch_penalty_weight": 0.15,
+    "three_prime_penalty_weight": 0.15
+  },
+  "max_final_pairs": 15,
+  "pair_count_before_cap": 233,
+  "pair_count": 15,
+  "rankings": [
+    {
+      "pair_id": "pair_9",
+      "final_score": 0.7747777777777779,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7472222222222225,
+        "specificity_score": 1.0,
+        "product_score": 0.7533333333333333,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_7",
+      "final_score": 0.7743333333333334,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7472222222222225,
+        "specificity_score": 1.0,
+        "product_score": 0.7488888888888889,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_5",
+      "final_score": 0.7741111111111112,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7472222222222225,
+        "specificity_score": 1.0,
+        "product_score": 0.7466666666666666,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_3",
+      "final_score": 0.773888888888889,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7472222222222225,
+        "specificity_score": 1.0,
+        "product_score": 0.7444444444444445,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_1",
+      "final_score": 0.7736666666666667,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7472222222222225,
+        "specificity_score": 1.0,
+        "product_score": 0.7422222222222222,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_43",
+      "final_score": 0.7714444444444445,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.775,
+        "specificity_score": 1.0,
+        "product_score": 0.6644444444444444,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_45",
+      "final_score": 0.7712222222222223,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.775,
+        "specificity_score": 1.0,
+        "product_score": 0.6622222222222223,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_56",
+      "final_score": 0.7709444444444447,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7347222222222229,
+        "specificity_score": 1.0,
+        "product_score": 0.74,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_50",
+      "final_score": 0.7707777777777779,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.775,
+        "specificity_score": 1.0,
+        "product_score": 0.6577777777777778,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_85",
+      "final_score": 0.7687222222222223,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7625000000000004,
+        "specificity_score": 1.0,
+        "product_score": 0.6622222222222223,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_86",
+      "final_score": 0.7685000000000001,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7625000000000004,
+        "specificity_score": 1.0,
+        "product_score": 0.6599999999999999,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_88",
+      "final_score": 0.7680555555555557,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.7625000000000004,
+        "specificity_score": 1.0,
+        "product_score": 0.6555555555555556,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_100",
+      "final_score": 0.7676666666666669,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.719444444444445,
+        "specificity_score": 1.0,
+        "product_score": 0.7377777777777778,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_98",
+      "final_score": 0.7674444444444447,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.719444444444445,
+        "specificity_score": 1.0,
+        "product_score": 0.7355555555555555,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    },
+    {
+      "pair_id": "pair_96",
+      "final_score": 0.7672222222222225,
+      "components": {
+        "coverage_score": 1.0,
+        "conservation_score": 1.0,
+        "thermo_score": 0.719444444444445,
+        "specificity_score": 1.0,
+        "product_score": 0.7333333333333334,
+        "degeneracy_penalty": 0.0,
+        "mismatch_penalty": 0.0,
+        "three_prime_penalty": 0.0
+      }
+    }
+  ]
+}

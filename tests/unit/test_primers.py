@@ -73,3 +73,36 @@ def test_primer_pair_requires_correct_strands():
 
     with pytest.raises(ValueError):
         PrimerPair(id="pair2", forward=reverse, reverse=forward)
+
+
+def test_primer_pair_product_length_from_amplicon_interval():
+    forward = make_primer("forward")
+    reverse = make_primer("reverse", start=100)
+    pair = PrimerPair(
+        id="pair1",
+        forward=forward,
+        reverse=reverse,
+        amplicon_interval=LinearInterval(0, 110),
+        wraps_origin=False,
+    )
+    assert pair.product_length == 110
+
+
+def test_primer_pair_amplicon_type_must_match_wraps_origin():
+    forward = make_primer("forward")
+    reverse = make_primer("reverse", start=100)
+    with pytest.raises(ValueError):
+        PrimerPair(
+            id="pair1",
+            forward=forward,
+            reverse=reverse,
+            amplicon_interval=LinearInterval(0, 110),
+            wraps_origin=True,
+        )
+
+
+def test_primer_pair_without_amplicon_has_no_product_length():
+    forward = make_primer("forward")
+    reverse = make_primer("reverse", start=100)
+    pair = PrimerPair(id="pair1", forward=forward, reverse=reverse)
+    assert pair.product_length is None

@@ -9,8 +9,19 @@ def hash_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+_HASH_CHUNK_SIZE = 1024 * 1024
+
+
 def hash_file(path: Path) -> str:
-    return hash_bytes(Path(path).read_bytes())
+    """Chunked read -- a multi-GB artifact must never be pulled fully into
+    memory just to hash it (this is what pipeline.py does on every stage
+    completion and on every resume's `_outputs_intact` check).
+    """
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(_HASH_CHUNK_SIZE), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 @dataclass(frozen=True)

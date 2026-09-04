@@ -1,0 +1,12 @@
+{
+  "command": [
+    "mafft",
+    "tests/golden/eacmva/run/stages/01_anchor_and_rotation/rotated.fasta"
+  ],
+  "tool": "mafft",
+  "tool_version": "v7.526 (2024/Apr/26)",
+  "exit_code": 0,
+  "sequence_count": 14,
+  "alignment_length": 2811,
+  "stderr": "nthread = 0\nnthreadpair = 0\nnthreadtb = 0\nppenalty_ex = 0\nstacksize: 8192 kb\ngenerating a scoring matrix for nucleotide (dist=200) ... done\nGap Penalty = -1.53, +0.00, +0.00\n\n\n\nMaking a distance matrix ..\n\nThere are 5 ambiguous characters.\n\n    1 / 14\ndone.\n\nConstructing a UPGMA tree (efffree=0) ... \n\n    0 / 14\n   10 / 14\ndone.\n\nProgressive alignment 1/2... \n\nSTEP     1 / 13  f\b\b\nSTEP     2 / 13  f\b\b\nSTEP     3 / 13  f\b\b\nSTEP     4 / 13  f\b\b\nSTEP     5 / 13  f\b\b\nSTEP     6 / 13  f\b\b\nSTEP     7 / 13  f\b\b\nReallocating..done. *alloclen = 6606\n\nSTEP     8 / 13  f\b\b\nSTEP     9 / 13  f\b\b\nSTEP    10 / 13  f\b\b\nSTEP    11 / 13  f\b\b\nSTEP    12 / 13  f\b\b\nSTEP    13 / 13  f\b\b\ndone.\n\nMaking a distance matrix from msa.. \n\n    0 / 14\ndone.\n\nConstructing a UPGMA tree (efffree=1) ... \n\n    0 / 14\n   10 / 14\ndone.\n\nProgressive alignment 2/2... \n\nSTEP     1 / 13  f\b\b\nSTEP     2 / 13  f\b\b\nSTEP     3 / 13  f\b\b\nSTEP     4 / 13  f\b\b\nSTEP     5 / 13  f\b\b\nSTEP     6 / 13  f\b\b\nSTEP     7 / 13  f\b\b\nReallocating..done. *alloclen = 6607\n\nSTEP     8 / 13  f\b\b\nSTEP     9 / 13  f\b\b\nSTEP    10 / 13  f\b\b\nSTEP    11 / 13  f\b\b\nSTEP    12 / 13  f\b\b\nSTEP    13 / 13  f\b\b\ndone.\n\ndisttbfast (nuc) Version 7.526\nalg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0\n0 thread(s)\n\n\nStrategy:\n FFT-NS-2 (Fast but rough)\n Progressive method (guide trees were built 2 times.)\n\nIf unsure which option to use, try 'mafft --auto input > output'.\nFor more information, see 'mafft --help', 'mafft --man' and the mafft page.\n\nThe default gap scoring scheme has been changed in version 7.110 (2013 Oct).\nIt tends to insert more gaps into gap-rich regions than previous versions.\nTo disable this change, add the --leavegappyregion option.\n\n"
+}

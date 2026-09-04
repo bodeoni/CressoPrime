@@ -12,6 +12,9 @@ dependencies = ["pyyaml>=6.0"]
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
+[project.scripts]
+cress-primer = "cress_primer.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/cress_primer"]
 
