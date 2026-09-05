@@ -36,7 +36,7 @@ class Stage(ABC):
     Subclasses declare `name`, `version`, `dependency_versions`, and
     `relevant_config_keys` (dotted paths into AnalysisConfig.to_dict() that this
     stage's own behavior depends on). The cache key is computed from cumulative
-    upstream artifact hashes plus these declarations (ARCHITECTURE.md 2.6/7).
+    upstream artifact hashes plus these declarations.
     """
 
     name: str = ""
@@ -104,9 +104,8 @@ class PipelineRunner:
     """Runs a linear sequence of stages with filesystem-checkpointed resumability.
 
     Each stage's cache key covers *all* upstream artifact hashes accumulated so
-    far, not just the ones it directly reads — the pipeline is a strict sequence
-    (ARCHITECTURE.md 4), so any upstream change must be able to invalidate any
-    downstream stage.
+    far, not just the ones it directly reads — the pipeline is a strict sequence,
+    so any upstream change must be able to invalidate any downstream stage.
     """
 
     def __init__(self, stages: list[Stage], run_dir: Path, config: AnalysisConfig):
@@ -131,13 +130,13 @@ class PipelineRunner:
         to proceed past — e.g. a CLI/API layer that a human has confirmed
         should continue. Without it, a stage that reports `awaiting_review`
         halts the pipeline: its record is persisted as `awaiting_review`, not
-        silently coerced to `completed`, and no downstream stage runs
-        (ARCHITECTURE.md 2.7/8). This is not a failure — no exception is
-        raised, and rerunning without acknowledgement re-halts at the same
-        point rather than either looping forever or guessing at an answer.
+        silently coerced to `completed`, and no downstream stage runs. This is
+        not a failure — no exception is raised, and rerunning without
+        acknowledgement re-halts at the same point rather than either looping
+        forever or guessing at an answer.
         """
         # Written on every run() call so the run directory always reflects the
-        # config actually used, per ARCHITECTURE.md 2.5/2.6 (reproducible record).
+        # config that actually produced it.
         self.config_path.write_text(self.config.to_yaml())
 
         context = StageContext(run_dir=self.run_dir, config=self.config)

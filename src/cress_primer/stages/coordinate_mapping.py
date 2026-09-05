@@ -18,17 +18,16 @@ _REQUIRED_INPUTS = ("validation_report", "rotation_report", "rotated_fasta", "al
 
 
 class CoordinateMappingStage(Stage):
-    """Stage 04: consolidates Stage 00's original lengths, Stage 01's rotation
-    offsets, and Stage 03's alignment into one coordinate-mapping record per
-    retained sequence, and validates that every later biological coordinate is
-    actually recoverable back to the original FASTA (ARCHITECTURE.md Stage 04).
+    """Consolidates original sequence lengths, rotation offsets, and the
+    alignment into one coordinate-mapping record per retained sequence, and
+    validates that every later biological coordinate is actually recoverable
+    back to the original FASTA.
 
     This is the pipeline's coordinate-consistency checkpoint: it fails loudly
     on any cross-stage mismatch (e.g. an alignment whose ungapped length
-    doesn't match Stage 01's rotated length) rather than letting it silently
-    corrupt Stage 05+ downstream. This is an internal-consistency failure, not
-    a biological judgment call, so it is a hard failure — not a Stage 01-style
-    exclusion.
+    doesn't match the rotated length) rather than letting it silently corrupt
+    everything downstream. This is an internal-consistency failure, not a
+    biological judgment call, so it's a hard failure — not an exclusion.
     """
 
     name = "04_coordinate_mapping"

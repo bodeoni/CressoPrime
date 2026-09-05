@@ -17,8 +17,8 @@ class CoordinateSpace(str, Enum):
 class Coordinate:
     """A position that always carries the coordinate space and sequence it belongs to.
 
-    Positions are 0-based. Bare ints must never cross a stage boundary un-tagged
-    (ARCHITECTURE.md 2.3) — this type is the tag.
+    Positions are 0-based. A bare int must never cross a stage boundary
+    un-tagged — this type is the tag.
     """
 
     space: CoordinateSpace
@@ -80,7 +80,7 @@ class LinearInterval:
     """A half-open [start, end) interval that can never wrap.
 
     Used for linear-topology sequences, where an interval crossing the origin
-    is a bug, not a feature (ARCHITECTURE.md 2.4 / IMPLEMENTATION_PLAN.md M1).
+    is a bug, not a feature.
     """
 
     start: int
@@ -157,11 +157,11 @@ class CircularInterval:
 
 @dataclass(frozen=True)
 class RotationCoordinateMap:
-    """Maps a single sequence's positions between Stage 00's original frame and
-    Stage 01's rotated/trimmed frame.
+    """Maps a single sequence's positions between the original input frame and
+    the rotated/trimmed frame.
 
-    Stage 01 produces exactly two shapes of transform, unified here rather than
-    kept as separate classes: a length-preserving circular rotation (anchor
+    Rotation produces exactly two shapes of transform, unified here rather
+    than kept as separate classes: a length-preserving circular rotation (anchor
     mode, and identity for `--rotated`/linear passthrough, both offset=0) or a
     length-shortening truncation (repeat-trim, always offset=0, drops a
     trailing duplicate). Which applies is derived from whether
@@ -231,8 +231,8 @@ class RotationCoordinateMap:
 
 @dataclass(frozen=True)
 class AlignmentCoordinateMap:
-    """Maps a single sequence's positions between Stage 01's rotated (ungapped)
-    frame and Stage 03's alignment (gapped) columns.
+    """Maps a single sequence's positions between the rotated (ungapped)
+    frame and the alignment's (gapped) columns.
 
     Lookup tables are precomputed in __post_init__ from `aligned_sequence` —
     an alignment column with a gap has no rotated-frame position (nothing in

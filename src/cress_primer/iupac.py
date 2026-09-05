@@ -29,8 +29,8 @@ IUPAC_NUCLEOTIDE_CHARS = frozenset(IUPAC_DNA_EXPANSIONS)
 # Reverse of IUPAC_DNA_EXPANSIONS: the exact set of concrete bases present at a
 # position maps to exactly one IUPAC code (the expansion table is a bijection
 # over all 15 non-empty subsets of {A,C,G,T}, plus U on its own). Single source
-# of truth -- used by both Stage 05's consensus building and Stage 10's
-# suggested-degenerate-primer feature; don't rebuild this table elsewhere.
+# of truth -- used by both consensus building and the suggested-degenerate-
+# primer feature; don't rebuild this table elsewhere.
 BASES_TO_IUPAC_CODE: dict[frozenset[str], str] = {
     frozenset(expansion): code for code, expansion in IUPAC_DNA_EXPANSIONS.items()
 }

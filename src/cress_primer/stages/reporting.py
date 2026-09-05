@@ -31,11 +31,10 @@ _TOP_N_FOR_MAP = 10
 
 
 class ReportingStage(Stage):
-    """Stage 10: final human/machine-readable report and visualization
-    (ARCHITECTURE.md Stage 10). The exclusions section is placed first in the
-    HTML report, with equal visual prominence to the primer results, per the
-    plan's explicit requirement -- a run that silently dropped a large
-    fraction of input is not a clean success even if it produced pairs.
+    """Final human/machine-readable report and visualization. The exclusions
+    section is placed first in the HTML report, with equal visual prominence
+    to the primer results -- a run that silently dropped a large fraction of
+    input is not a clean success even if it produced pairs.
     """
 
     name = "10_visualization_and_report"
@@ -235,10 +234,10 @@ class ReportingStage(Stage):
 def _isolate_match_rows(
     pair_id: str, forward_eval: dict[str, Any], reverse_eval: dict[str, Any]
 ) -> list[dict[str, Any]]:
-    """One row per retained isolate for this pair -- "how well the primers
-    match the isolates" (added after Milestone 18 real-data validation). Both
-    candidates were evaluated against the same universe of retained sequences
-    (Stage 07), so their evaluation lists share the same sequence_ids.
+    """One row per retained isolate for this pair, showing how well each
+    primer matches it. Both candidates were evaluated against the same
+    universe of retained sequences, so their evaluation lists share the same
+    sequence_ids.
     """
     reverse_by_seq = {e["sequence_id"]: e for e in reverse_eval["evaluations"]}
     rows = []

@@ -206,7 +206,7 @@ def test_end_to_end_pipeline_through_candidate_generation(tmp_path):
     assert {c["length"] for c in report["candidates"]} <= {18, 19, 20, 21, 22}
 
 
-# ---------- degenerate primer support (Milestone 11) ----------
+# ---------- degenerate primer support ----------
 
 
 def test_degenerate_disabled_by_default_produces_no_degenerate_candidates(tmp_path):

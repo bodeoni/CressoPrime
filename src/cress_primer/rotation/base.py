@@ -12,7 +12,8 @@ class RotationOutcome:
     """The per-sequence result of applying a rotation strategy.
 
     Either retained (offset + rotated_sequence set) or excluded (exclusion_reason
-    set) — never both, per ARCHITECTURE.md 2.7's "exclude, don't guess" policy.
+    set) — never both. A sequence that can't be confidently rotated is excluded,
+    never guessed at.
 
     `anchor` is set only by anchor-based strategies (a motif was searched for);
     other strategies (e.g. repeat-trim, which compares two windows rather than
@@ -39,7 +40,7 @@ class RotationOutcome:
 
 
 class AnchorStrategy(ABC):
-    """Shared interface for Stage 01 rotation strategies.
+    """Shared interface for rotation strategies.
 
     Only `resolve()` is part of the shared contract — `NonanucleotideAnchorStrategy`
     additionally exposes a concrete `locate()` for the `--rotated` informational

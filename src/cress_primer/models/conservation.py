@@ -8,7 +8,7 @@ class ConservedRegion:
     """A candidate conserved region in alignment-column coordinates.
 
     A conserved region is a candidate region, not automatically a primer-binding
-    site (ARCHITECTURE.md Stage 05) — primer generation is a later stage's job.
+    site — primer generation is a separate step.
     """
 
     id: str

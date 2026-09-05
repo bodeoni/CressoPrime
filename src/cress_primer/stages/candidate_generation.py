@@ -18,35 +18,33 @@ from cress_primer.pipeline import Stage, StageContext, StageResult
 
 
 class CandidateGenerationStage(Stage):
-    """Stage 06: generates forward/reverse primer candidates from Stage 05's
-    conserved regions (ARCHITECTURE.md Stage 06). Candidates are proposed from
-    the consensus only; evaluating them against each individual retained
-    sequence is Stage 07's job, not this one.
+    """Generates forward/reverse primer candidates from conserved regions.
+    Candidates are proposed from the consensus only; evaluating them against
+    each individual retained sequence happens in a later stage.
 
     For circular topology, window scanning uses a doubled ("wrapped") view of
     the region membership and consensus so a candidate window can start near
     the end of the alignment and extend past it, landing back near the start —
     letting a primer be proposed even when the underlying conserved stretch
-    was split into two separate ConservedRegion objects only because Stage 05
-    scanned linearly across an arbitrary column 0. Windows are still rejected
-    if the columns they'd wrap into aren't themselves part of a region (i.e.
-    the split was real, not an artifact of the origin). Linear topology never
-    wraps.
+    was split into two separate ConservedRegion objects only because the
+    conservation scan crossed an arbitrary column 0. Windows are still
+    rejected if the columns they'd wrap into aren't themselves part of a
+    region (i.e. the split was real, not an artifact of the origin). Linear
+    topology never wraps.
 
-    When `primer.allow_degenerate` is set (IMPLEMENTATION_PLAN.md M11), every
-    valid window additionally gets a degenerate candidate pair built from the
-    IUPAC-ambiguity consensus, alongside (not instead of) the concrete one —
-    only when that window is genuinely ambiguous (degeneracy > 1) and within
-    both `primer.max_degeneracy` (combinatorial variant-count cap) AND
-    `primer.max_degenerate_positions` (count of ambiguous IUPAC positions,
-    added after Milestone 18 real-data validation -- a different metric: a
-    single highly-ambiguous position and several mildly-ambiguous positions
-    can have the same combinatorial degeneracy but very different numbers of
-    actual ambiguous positions, and a primer with many ambiguous positions is
-    hard to synthesize/interpret regardless of its combinatorial total).
-    Concrete variants are only ever expanded for a window that already passed
-    both bounds, so this never explodes a highly degenerate window into a huge
-    string list.
+    When `primer.allow_degenerate` is set, every valid window additionally
+    gets a degenerate candidate pair built from the IUPAC-ambiguity
+    consensus, alongside (not instead of) the concrete one — only when that
+    window is genuinely ambiguous (degeneracy > 1) and within both
+    `primer.max_degeneracy` (combinatorial variant-count cap) and
+    `primer.max_degenerate_positions` (count of ambiguous IUPAC positions —
+    a different metric: a single highly-ambiguous position and several
+    mildly-ambiguous positions can have the same combinatorial degeneracy but
+    very different numbers of actual ambiguous positions, and a primer with
+    many ambiguous positions is hard to synthesize/interpret regardless of
+    its combinatorial total). Concrete variants are only ever expanded for a
+    window that already passed both bounds, so this never explodes a highly
+    degenerate window into a huge string list.
     """
 
     name = "06_candidate_generation"

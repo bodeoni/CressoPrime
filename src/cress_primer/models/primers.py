@@ -15,12 +15,12 @@ class PrimerCandidate:
     binding_interval: LinearInterval | CircularInterval
     coordinate_space: CoordinateSpace
     degeneracy: int = 1
-    # Which Stage 05 ConservedRegion(s) this candidate was generated from.
-    # Usually one; an origin-spanning circular candidate can straddle two.
+    # Which ConservedRegion(s) this candidate was generated from. Usually
+    # one; an origin-spanning circular candidate can straddle two.
     source_region_ids: tuple[str, ...] = field(default_factory=tuple)
     # Concrete (non-degenerate) variants this sequence expands to, when
-    # retained (IMPLEMENTATION_PLAN.md M11: "retain both ... where feasible").
-    # Empty when not computed/retained -- not a claim that degeneracy is 1.
+    # retained. Empty when not computed/retained -- not a claim that
+    # degeneracy is 1.
     concrete_variants: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -50,8 +50,8 @@ class PrimerPair:
     forward: PrimerCandidate
     reverse: PrimerCandidate
     # The predicted amplicon in the same coordinate space as both candidates
-    # (alignment space, as of Stage 08). Circular iff the product wraps the
-    # origin between the two primers.
+    # (alignment space). Circular iff the product wraps the origin between
+    # the two primers.
     amplicon_interval: LinearInterval | CircularInterval | None = None
     wraps_origin: bool = False
     product_size_min: int | None = None

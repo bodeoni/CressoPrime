@@ -10,9 +10,9 @@ class RepeatTrimStrategy(AnchorStrategy):
 
     Compares the first `repeat_length` bases against the last `repeat_length`
     bases; if they agree closely enough, the duplicated tail is trimmed and the
-    remainder is treated as already rotated (offset 0 in the trimmed frame,
-    ARCHITECTURE.md Stage 01). Otherwise the sequence is excluded — a mismatched
-    overlap is never blindly trimmed.
+    remainder is treated as already rotated (offset 0 in the trimmed frame).
+    Otherwise the sequence is excluded — a mismatched overlap is never blindly
+    trimmed.
     """
 
     mode = "repeat-trim"

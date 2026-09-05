@@ -11,13 +11,13 @@ from cress_primer.pipeline import Stage, StageContext, StageResult
 
 
 class RotationQCStage(Stage):
-    """Stage 02: variant-count QC on Stage 01's retained working set, plus a
-    re-surfaced exclusion summary (ARCHITECTURE.md Stage 02).
+    """Variant-count QC on the anchor/rotation stage's retained working set,
+    plus a re-surfaced exclusion summary.
 
-    Reads Stage 01's artifacts directly rather than re-deriving anything —
-    the retained-sequence prefix grouping is computed here, but exclusion
-    counts and per-sequence anchor evidence are pulled straight from Stage 01's
-    `exclusions`/`rotation_report` artifacts.
+    Reads the anchor/rotation stage's artifacts directly rather than
+    re-deriving anything — the retained-sequence prefix grouping is computed
+    here, but exclusion counts and per-sequence anchor evidence are pulled
+    straight from its `exclusions`/`rotation_report` artifacts.
     """
 
     name = "02_rotation_qc"
@@ -48,7 +48,7 @@ class RotationQCStage(Stage):
         for record in retained_records:
             groups[record.sequence[:prefix_length]].append(record.raw_id)
 
-        # Stage 01 hard-fails when nothing is retained, so this is never empty.
+        # Anchor/rotation hard-fails when nothing is retained, so this is never empty.
         sequence_count = len(retained_records)
         variants = sorted(
             (
@@ -157,13 +157,14 @@ def _classify(
       need a human review halt, but is still fully reported).
     - same majority-holder shape, but at least one other variant exceeds
       `max_hamming_distance` -> `minority_variant` (worth a human's judgment,
-      per ARCHITECTURE.md Stage 02 / the exclude-don't-guess §2.7 policy).
+      not something to resolve automatically).
     - no variant reaching a strict majority (including an exact 50/50 split)
       -> `multiple_major_variants`.
 
-    `anchor_not_found` is deliberately not produced here — that's Stage 01's
-    own per-sequence status for *excluded* sequences, surfaced via the
-    exclusions summary, not something this retained-set classification emits.
+    `anchor_not_found` is deliberately not produced here — that's the
+    anchor/rotation stage's own per-sequence status for *excluded* sequences,
+    surfaced via the exclusions summary, not something this retained-set
+    classification emits.
     """
     if unique_variants == 1:
         return "consistent"
@@ -178,12 +179,13 @@ def _classify(
 
 
 def _corroborate_anchor_positions(rotation_report: dict[str, Any]) -> dict[str, int | None]:
-    """Pull each retained sequence's nonanucleotide position back out of Stage
-    01's own recorded evidence (anchor mode and `--rotated` both record it;
-    repeat-trim and linear-topology passthrough don't).
+    """Pull each retained sequence's nonanucleotide position back out of the
+    anchor/rotation stage's own recorded evidence (anchor mode and
+    `--rotated` both record it; repeat-trim and linear-topology passthrough
+    don't).
 
-    This is Stage 01's original (pre-rotation) frame — where the motif was
-    actually found in the input FASTA — not the post-rotation position, which
+    This is the original (pre-rotation) frame — where the motif was actually
+    found in the input FASTA — not the post-rotation position, which
     for a successfully rotated sequence is always `expected_position` by
     construction and so wouldn't corroborate anything.
     """

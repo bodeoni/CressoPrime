@@ -26,8 +26,8 @@ class _ColumnStats:
 
 
 class ConservationStage(Stage):
-    """Stage 05: identifies candidate conserved regions from Stage 03's
-    alignment (ARCHITECTURE.md Stage 05). Does not generate primers.
+    """Identifies candidate conserved regions from the multiple-sequence
+    alignment. Does not generate primers.
     """
 
     name = "05_conservation"
@@ -64,12 +64,13 @@ class ConservationStage(Stage):
             "region_count": len(regions),
             "regions": [_region_to_dict(r) for r in regions],
             # Full-alignment-width majority-base consensus (one char per column,
-            # "N" where every sequence has a gap). Stage 06 needs this beyond
-            # individual regions' own consensus substrings to build candidate
-            # sequences that span two regions across the circular origin.
+            # "N" where every sequence has a gap). Candidate generation needs
+            # this beyond individual regions' own consensus substrings to
+            # build candidate sequences that span two regions across the
+            # circular origin.
             "full_consensus": "".join(s.majority_base for s in column_stats),
             # Same, but IUPAC-ambiguous where a column has genuine variation --
-            # Stage 06 uses this for degenerate candidate generation.
+            # used for degenerate candidate generation.
             "full_iupac_consensus": "".join(iupac_code_for_bases(s.bases_present) for s in column_stats),
         }
         report_path = stage_dir / "conserved_regions.json"
@@ -163,9 +164,9 @@ def _build_region(
         consensus=consensus,
         iupac_consensus=iupac_consensus,
         variable_positions=variable_positions,
-        # Simple documented heuristic combining conservation and coverage; not a
-        # formal biological metric -- revisit once primer generation (Milestone
-        # 10+) shows what actually predicts a usable binding site.
+        # Simple heuristic combining conservation and coverage; not a formal
+        # biological metric -- revisit once real usage shows what actually
+        # predicts a usable binding site.
         suitability_score=min(1.0, similarity) * min(1.0, coverage),
     )
 

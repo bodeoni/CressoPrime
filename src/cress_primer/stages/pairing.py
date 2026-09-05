@@ -22,8 +22,7 @@ def _kmer_set(sequence: str, k: int = DEFAULT_MIN_DIMER_RUN) -> frozenset[str]:
 
 
 class PairingStage(Stage):
-    """Stage 08: pairs compatible forward/reverse candidates into amplicons
-    (ARCHITECTURE.md Stage 08).
+    """Pairs compatible forward/reverse candidates into amplicons.
 
     Scope note: only candidates whose *own* binding_interval doesn't itself
     wrap the origin are considered here (the rare case of an individual
@@ -32,8 +31,8 @@ class PairingStage(Stage):
     supported and is the actual "circular" requirement this stage exists for.
 
     All product geometry goes through LinearInterval/CircularInterval — no
-    separate circular arithmetic (IMPLEMENTATION_PLAN.md M13): the amplicon is
-    literally constructed as `CircularInterval(forward_start, reverse_end,
+    separate circular arithmetic: the amplicon is literally constructed as
+    `CircularInterval(forward_start, reverse_end,
     alignment_length)` when it wraps, letting the same interval type used
     everywhere else in the pipeline handle the length/containment math.
 

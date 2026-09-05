@@ -8,4 +8,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-CLAUDE.MD
+CLAUDE.md
+*.fasta
+tests/golden/

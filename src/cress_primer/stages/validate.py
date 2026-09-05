@@ -17,8 +17,8 @@ from cress_primer.pipeline import Stage, StageContext, StageResult
 VALID_NUCLEOTIDE_CHARS = IUPAC_NUCLEOTIDE_CHARS | {"-"}
 
 # Below this length there isn't room for a 9-mer anchor plus a usable amplicon;
-# flagged as a warning, not rejected (ARCHITECTURE.md: don't hard-code a genome
-# length requirement).
+# flagged as a warning, not rejected -- genome length requirements shouldn't
+# be hard-coded as hard failures.
 MIN_USEFUL_LENGTH = 50
 
 _ID_SAFE_RE = re.compile(r"[^A-Za-z0-9._-]")

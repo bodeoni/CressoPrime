@@ -17,34 +17,30 @@ _REQUIRED_INPUTS = ("candidates", "conserved_regions")
 
 
 class CandidateSelectionStage(Stage):
-    """Pre-pairing candidate filter (added after Milestone 18 real-data
-    validation; not one of ARCHITECTURE.md's numbered 00-10 stages -- same
-    "cross-cutting enrichment/filter" pattern as `ranking.py`, not renumbering
-    the stages after it).
-
-    Runs between Stage 06 (candidate generation) and Stage 07 (candidate
-    evaluation). On real data (116 real genomes), Stage 06 alone produced
-    2,128 candidates per strand, which Stage 08's exhaustive pairing turned
-    into 204,737 pairs -- far more than anyone would actually review, and the
-    root cause of Stage 09's OOM before that was separately fixed. Mirrors
-    primer3's actual approach: score individual oligos on cheap, intrinsic
-    properties first, keep only the best N per strand, and only pair (let
-    alone specificity-test against every isolate) the survivors.
+    """Pre-pairing candidate filter. Runs between candidate generation and
+    candidate evaluation, and keeps only the best-scoring candidates per
+    strand before anything downstream has to pair or specificity-test them.
+    On a real dataset of ~100 genomes, unfiltered candidate generation
+    produced thousands of candidates per strand, which exhaustive pairing
+    turned into hundreds of thousands of pairs -- far more than anyone would
+    actually review. This mirrors primer3's approach: score individual oligos
+    on cheap, intrinsic properties first, keep only the best N per strand,
+    and only pair (let alone specificity-test against every isolate) the
+    survivors.
 
     Deliberately excludes any cross-isolate specificity signal from the score
-    -- this stage runs *before* Stage 07's per-isolate evaluation, precisely
-    so that expensive per-isolate work only ever runs on this stage's output,
-    not on the full Stage 06 pool. The score is Tm + GC (closeness to the
-    configured optimum), self-structure risk (hairpin/homodimer), and
-    source-region conservation (Stage 05's similarity) -- all computable from
-    the candidate and conserved-region data alone.
+    -- this stage runs before per-isolate evaluation, precisely so that
+    expensive per-isolate work only ever runs on this stage's output, not the
+    full generated pool. The score combines Tm/GC closeness to the configured
+    optimum, self-structure risk (hairpin/homodimer), and source-region
+    conservation -- all computable from the candidate and conserved-region
+    data alone.
 
-    Outputs its filtered candidate list under the artifact name `candidates`
-    (shadowing Stage 06's registration in the pipeline's flat artifact
-    namespace, per pipeline.py's `available_artifacts`) -- every downstream
-    stage (07, 08, ranking, reporting) already reads a generically-named
-    `candidates` input and requires no code change to transparently operate
-    on the reduced set instead of Stage 06's full one.
+    Outputs its filtered candidate list under the artifact name `candidates`,
+    shadowing candidate generation's own registration in the pipeline's flat
+    artifact namespace -- every downstream stage already reads a
+    generically-named `candidates` input and requires no code change to
+    transparently operate on the reduced set instead of the full one.
     """
 
     name = "candidate_selection"

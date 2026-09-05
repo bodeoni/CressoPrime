@@ -13,34 +13,33 @@ _REQUIRED_INPUTS = ("pairs", "candidate_evaluations", "coordinate_maps", "exclus
 
 
 class ProductPredictionStage(Stage):
-    """Stage 09: for every accepted pair, predicts the product independently
-    for each individually retained sequence (ARCHITECTURE.md Stage 09) --
-    reusing Stage 07's per-sequence binding/position/mismatch data rather than
-    re-deriving it, and Stage 04's per-sequence rotated_length for correct
-    circular wrap arithmetic in that sequence's own frame (which can differ
-    slightly from another sequence's due to indels).
+    """For every accepted pair, predicts the product independently for each
+    individually retained sequence -- reusing each candidate's per-sequence
+    binding/position/mismatch data rather than re-deriving it, and each
+    sequence's own rotated length for correct circular wrap arithmetic in
+    that sequence's own frame (which can differ slightly from another
+    sequence's due to indels).
 
     A pair that only "works" on the alignment/consensus is not reported as
     working on a sequence unless that sequence's own primer positions
-    actually support a valid product -- excluded (Stage 01) sequences never
-    reach this stage at all, and the report says so explicitly, separately
-    from per-pair coverage.
+    actually support a valid product -- excluded sequences never reach this
+    stage at all, and the report says so explicitly, separately from
+    per-pair coverage.
 
     Writes two artifacts. `product_predictions` is the complete per-pair,
-    per-sequence detail JSON Lines mandated above (one compact JSON object
-    per line, in Stage 08's pair order) -- streamed straight to disk as it's
-    computed, never held in memory as one Python structure, and never loaded
-    back that way either (nothing in this codebase parses it as a whole
-    file). `product_predictions_summary` is a small, ordinary JSON object
-    with only the pair-level rollup fields (`sequences_predicted`,
-    `sequences_total`, `full_coverage` per pair) -- this is the artifact
-    ranking.py, reporting.py, and scripts/summarize_run.py actually consume,
-    since none of them ever touch the deep per-sequence detail. At real-data
-    scale (hundreds of thousands of pairs x hundreds of sequences) the full
-    detail is tens of millions of records; materializing it as one Python
-    object graph and `json.dumps`-ing it in a single call is what caused an
-    OOM during Milestone 18 real-data validation. See CLAUDE.md's
-    "Performance-sensitive spots" for this and the analogous Stage 08 fix.
+    per-sequence detail as JSON Lines (one compact JSON object per line, in
+    pairing's pair order) -- streamed straight to disk as it's computed,
+    never held in memory as one Python structure, and never loaded back that
+    way either (nothing in this codebase parses it as a whole file).
+    `product_predictions_summary` is a small, ordinary JSON object with only
+    the pair-level rollup fields (`sequences_predicted`, `sequences_total`,
+    `full_coverage` per pair) -- this is the artifact ranking, reporting, and
+    the golden-run summarizer script actually consume, since none of them
+    ever touch the deep per-sequence detail. At real-data scale (hundreds of
+    thousands of pairs x hundreds of sequences) the full detail is tens of
+    millions of records; materializing it as one Python object graph and
+    `json.dumps`-ing it in a single call is what causes an out-of-memory
+    failure, hence the streaming write and the split.
     """
 
     name = "09_product_prediction"
@@ -67,9 +66,8 @@ class ProductPredictionStage(Stage):
 
         # Precompute once per candidate rather than once per pair -- a
         # candidate commonly appears in many pairs, and rebuilding this
-        # lookup from scratch on every pair (the original implementation)
-        # is the same class of wasted, repeated work as Stage 08's
-        # heterodimer k-mer precomputation fix.
+        # lookup from scratch on every pair is wasted, repeated work (same
+        # class of fix as pairing's heterodimer k-mer precomputation).
         by_seq_by_candidate: dict[str, dict[str, dict[str, Any]]] = {
             c["candidate_id"]: {e["sequence_id"]: e for e in c["evaluations"]}
             for c in evaluations_report["candidates"]
@@ -162,12 +160,12 @@ class ProductPredictionStage(Stage):
 
 
 def _compact_binding(evaluation: dict[str, Any]) -> dict[str, Any]:
-    """Only the fields ARCHITECTURE.md's Stage 09 report actually asks for
-    (binding, positions, mismatches) -- deliberately drops Stage 07's own
-    fields (tm, gc, hairpin, homodimer, coverage) rather than copying them
-    into every one of tens of millions of per-pair-per-sequence records; a
-    reader who wants those already has them in Stage 07's own output, keyed
-    by the same candidate_id/sequence_id pair.
+    """Only what a product prediction needs (binding, position, mismatches)
+    -- deliberately drops the candidate evaluation's own fields (tm, gc,
+    hairpin, homodimer, coverage) rather than copying them into every one of
+    tens of millions of per-pair-per-sequence records; a reader who wants
+    those already has them in the candidate evaluation output, keyed by the
+    same candidate_id/sequence_id pair.
     """
     return {
         "sequence_id": evaluation["sequence_id"],

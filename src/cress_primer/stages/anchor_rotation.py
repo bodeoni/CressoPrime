@@ -160,10 +160,9 @@ class AnchorRotationStage(Stage):
             )
         )
 
-        # The high-exclusion-fraction warning is Stage 02's responsibility
-        # (ARCHITECTURE.md Stage 02, IMPLEMENTATION_PLAN.md Milestone 6) —
-        # it needs a user-configurable threshold, and Stage 02 already
-        # re-surfaces this exclusions summary alongside its own QC.
+        # The high-exclusion-fraction warning belongs to rotation QC, not
+        # here -- it needs a user-configurable threshold, and rotation QC
+        # already re-surfaces this exclusions summary alongside its own checks.
         warnings = [f"{e.sequence_id}: excluded ({e.reason})" for e in exclusions]
 
         return StageResult(

@@ -20,14 +20,13 @@ from cress_primer.primers.thermodynamics import calculate_gc_percent, calculate_
 
 
 class CandidateEvaluationStage(Stage):
-    """Stage 07: evaluates every Stage 06 candidate against every individually
-    retained sequence's actual (gap-aware) content, not just the consensus it
-    was proposed from (ARCHITECTURE.md Stage 07).
+    """Evaluates every candidate against each individually retained sequence's
+    actual (gap-aware) content, not just the consensus it was proposed from.
 
-    Works directly from Stage 03's alignment (each retained sequence's own
-    aligned/gapped string) rather than needing Stage 01/04's artifacts: a
-    candidate's binding_interval is already in alignment-column space, so the
-    per-sequence content at that window is a direct (possibly wrapped) slice.
+    Works directly from the multiple-sequence alignment (each retained
+    sequence's own aligned/gapped string): a candidate's binding_interval is
+    already in alignment-column space, so the per-sequence content at that
+    window is a direct (possibly wrapped) slice.
 
     Degenerate primers: thermodynamics for a given (candidate, sequence) pair
     are computed on whichever of the candidate's concrete_variants has the
@@ -35,21 +34,20 @@ class CandidateEvaluationStage(Stage):
     variant that would actually be relevant if this sequence were the
     template. This is an explicit, documented assumption, not a claim that
     degenerate-primer thermodynamics equal any one concrete sequence's in
-    general (ARCHITECTURE.md Stage 07: "must not be falsely represented as
-    equivalent to ordinary single-sequence primer thermodynamics").
+    general.
 
-    Runs on whatever's registered under the `candidates` artifact name -- as of
-    the `candidate_selection` stage (IMPLEMENTATION_PLAN.md, added after
-    Milestone 18 real-data validation), that's the intrinsic-score-filtered
-    top-N-per-strand pool, not Stage 06's full candidate set, so this stage's
-    O(candidates x sequences) per-isolate specificity work only ever runs on a
-    small, already-promising pool -- this stage's own logic is unaware of that
-    and unchanged either way.
+    Runs on whatever's registered under the `candidates` artifact name --
+    after candidate selection has filtered the pool, that means the
+    intrinsic-score-filtered top-N-per-strand set rather than the full
+    generated candidate list, so this stage's O(candidates x sequences)
+    per-isolate work only ever runs on a small, already-promising pool. This
+    stage's own logic doesn't need to know that; it just reads whatever
+    `candidates` artifact it's handed.
 
-    Per-position mismatch detail (not just a count) is captured per evaluation
-    so Stage 10 can build a suggested degenerate primer version for isolates
-    that don't perfectly match, without needing to redo the mismatch
-    comparison itself.
+    Per-position mismatch detail (not just a count) is captured per
+    evaluation so the final report can build a suggested degenerate primer
+    version for isolates that don't perfectly match, without redoing the
+    mismatch comparison.
     """
 
     name = "07_candidate_evaluation"
@@ -222,7 +220,7 @@ def _aggregate(records: list[PrimerEvaluation], candidate: dict[str, Any]) -> di
 
     # Preliminary, local summary -- the full multi-component transparent
     # ranking (coverage/conservation/thermo/specificity/etc, configurable
-    # weights) is Milestone 15's job, operating on pairs, not candidates.
+    # weights) happens later, on pairs, not individual candidates.
     aggregate_score = coverage_fraction * (1 - mean_mismatch_fraction)
 
     return {

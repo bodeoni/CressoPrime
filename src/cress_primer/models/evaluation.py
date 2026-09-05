@@ -5,10 +5,9 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class PrimerEvaluation:
-    """A single (candidate, retained sequence) evaluation record
-    (ARCHITECTURE.md Stage 07). A candidate that only works on the consensus
-    but not on actual sequences must show that here, per-sequence, not be
-    reported as universally successful.
+    """A single (candidate, retained sequence) evaluation record. A candidate
+    that only works on the consensus but not on actual sequences must show
+    that here, per-sequence, not be reported as universally successful.
     """
 
     candidate_id: str
@@ -24,7 +23,7 @@ class PrimerEvaluation:
     homodimer: bool | None = None
     # (primer-relative position, primer base, this sequence's actual base) for
     # every mismatching position -- base identity, not just a count, so a
-    # suggested degenerate primer version can be built from it later (Stage 10).
+    # suggested degenerate primer version can be built from it later.
     mismatches: tuple[tuple[int, str, str], ...] = ()
 
     def __post_init__(self) -> None:

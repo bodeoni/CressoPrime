@@ -25,9 +25,9 @@ def _find_all_occurrences(sequence: str, pattern: re.Pattern[str]) -> list[int]:
     """All (possibly overlapping) start positions matching a degenerate motif.
 
     Overlap is intentionally allowed: missing a genuine second occurrence would
-    wrongly call a sequence UNIQUE, and this is a conservative-by-design search
-    (ARCHITECTURE.md 2.7) where finding one extra candidate is the safe failure
-    mode, not finding one too few.
+    wrongly call a sequence UNIQUE. This is a conservative-by-design search
+    where finding one extra candidate is the safe failure mode, not finding
+    one too few.
     """
     return [m.start() for m in pattern.finditer(sequence)]
 
@@ -35,7 +35,7 @@ def _find_all_occurrences(sequence: str, pattern: re.Pattern[str]) -> list[int]:
 class NonanucleotideAnchorStrategy(AnchorStrategy):
     """IUPAC-degenerate nonanucleotide search on the forward strand only.
 
-    Design decisions (ARCHITECTURE.md 4, Stage 01):
+    Design decisions:
     - CRESS assemblies are conventionally deposited with the motif on the
       strand as given, so v1 searches only the forward strand — not its
       reverse complement.

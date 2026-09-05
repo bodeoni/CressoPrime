@@ -130,9 +130,8 @@ def test_three_prime_mismatch_detected(tmp_path):
 
 def test_three_prime_mismatch_covers_last_three_nt_not_just_last_base(tmp_path):
     # position 7 of a 10nt primer -- the middle of the last-3 zone, not just
-    # the single last base. Added after Milestone 18 real-data validation:
-    # a mismatch here disproportionately blocks extension just like the last
-    # base does, so it must also count as a 3' mismatch now.
+    # the single last base. A mismatch here disproportionately blocks
+    # extension just like the last base does, so it must also count.
     window = "ACGTACGTAC"
     mutated = "ACGTACGAAC"  # differs at index 7 (0-based), not the last position
     candidates = [make_candidate("fwd_10nt_0", window, "forward", 0, 10)]

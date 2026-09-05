@@ -47,8 +47,8 @@ class AlignmentStage(Stage):
             )
 
         # MAFFT lowercases its output regardless of input case; re-normalize to
-        # uppercase (matching the uppercase convention established in Stage 00)
-        # without touching headers, by round-tripping through our own parser.
+        # uppercase (matching the convention set at validation) without
+        # touching headers, by round-tripping through our own parser.
         aligned_records = parse_fasta_text(result.alignment_fasta)
         if not aligned_records:
             return StageResult(status=StageStatus.FAILED, error="mafft produced no aligned records")

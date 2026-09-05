@@ -2,7 +2,7 @@
 """Summarize (and optionally diff) a cress-primer run directory.
 
 Not part of the installed `cress_primer` package -- a standalone dev tool for
-Milestone 18 (real-data validation / golden runs). See tests/golden/README.md.
+sanity-checking and diffing golden runs. See tests/golden/README.md.
 
 Usage:
     python scripts/summarize_run.py <rundir> [--save summary.json] [--diff previous_summary.json]

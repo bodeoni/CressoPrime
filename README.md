@@ -1,263 +1,192 @@
 # CRESS Primer
 
-CLI-first pipeline for designing PCR primers from circular or linear nucleotide
-FASTA sequences, built for CRESS-DNA virus genomes but usable for ordinary
-linear fragments, genes, and CDSs too.
+A command-line pipeline for designing PCR primers from a set of related nucleotide sequences —
+built for CRESS-DNA virus genomes (which are typically circular, single-stranded DNA) but equally
+usable for ordinary linear fragments, genes, or CDS sets.
 
-## Status
+Given a FASTA file of related sequences, `cress-primer` finds conserved regions, proposes candidate
+primers, filters and pairs them, predicts what product each pair would produce on every individual
+input sequence, ranks the results, and writes an HTML/CSV/JSON report you can open directly.
 
-The full CLI pipeline (validate through reporting) is implemented and working end to end. Not yet done:
-real-data validation against actual CRESS genomes (Milestone 18 — the golden-run harness is ready, see
-`tests/golden/README.md` and `scripts/summarize_run.py`, but is waiting on real FASTA datasets) and the
-web layer (explicitly out of scope until after CLI validation). Implemented so far:
+## Why this exists
 
-- **Domain model** (`cress_primer.models`) — `SequenceRecord`/`SequenceCollection`,
-  `Coordinate`/`CircularInterval`/`LinearInterval` (explicit origin-wrapping
-  coordinate math), `Anchor`/`AnchorStatus`/`RotationDecision`, `ExclusionRecord`,
-  `PrimerCandidate`/`PrimerPair`, `Amplicon`.
-- **Configuration** (`cress_primer.config`) — `AnalysisConfig` and its nested
-  rotation/conservation/primer/pairing settings, with YAML/JSON serialization.
-- **Pipeline engine** (`cress_primer.pipeline`, `cress_primer.manifest`,
-  `cress_primer.artifacts`) — resumable `Stage`/`PipelineRunner` with
-  filesystem-checkpointed, content-hashed caching: a stage reruns only when its
-  own relevant config changed or an upstream artifact hash changed, and
-  artifact corruption on disk is detected and invalidates dependents.
+Designing primers that work across a *family* of related genomes — not just one reference sequence
+— is harder than single-sequence primer design:
 
-- **Stage 00 — validate** (`cress_primer.stages.validate`) — tolerant FASTA
-  parsing (`cress_primer.io.fasta`), ID normalization/de-duplication, IUPAC
-  alphabet validation, GC%, per-sequence warnings (not rejections), and a
-  hard failure only when nothing usable remains.
-- **Stage 01 — anchor and rotation** (`cress_primer.stages.anchor_rotation`,
-  `cress_primer.rotation`) — two rotation strategies behind a shared
-  `AnchorStrategy` interface, both following the "exclude, don't guess" policy:
-  - `anchor` (default) — nonanucleotide-anchor rotation (forward-strand-only,
-    IUPAC-degenerate motif matching, e.g. `TAATAYTAC`); excludes on
-    `not_found`/`multiple_candidates`.
-  - `repeat-trim` — trims an assembler-style overlapping repeat when the
-    first/last `repeat_length` bases meet `min_overlap_identity`; excludes
-    with `repeat_overlap_mismatch` otherwise (never a blind/corrupted trim).
+- **Circular genomes have no fixed starting point.** Two genomes assembled independently can be
+  "rotated" relative to each other even though they're biologically identical, which breaks naive
+  alignment and primer placement unless the rotation is resolved first.
+- **A primer that matches the consensus doesn't necessarily match every real sequence.** Individual
+  isolates can carry substitutions or indels right where a primer would bind.
+- **A primer pair needs to work as a pair.** Two primers can each look fine individually and still
+  fail together (wrong orientation, incompatible melting temperatures, primer-dimer risk).
 
-  Plus: `--rotated` passthrough (informational anchor search, never excludes),
-  linear topology (rotation disabled entirely), and a hard failure only if
-  every sequence gets excluded. There is no alignment-based "reference"
-  rotation mode — dropped by design (see IMPLEMENTATION_PLAN.md §9) in favor
-  of degenerate motif matching, since picking a reference sequence is itself
-  an arbitrary guess.
-- **Stage 02 — rotation QC** (`cress_primer.stages.rotation_qc`) — prefix-based
-  variant grouping/classification on the retained working set (`consistent` /
-  `minority_variant` / `multiple_major_variants` / `ambiguous`), a re-surfaced
-  Stage 01 exclusion summary with a configurable high-exclusion-fraction
-  warning, and nonanucleotide-position corroboration pulled from Stage 01's
-  own evidence. Anything other than `consistent` reports `awaiting_review`,
-  which the pipeline engine now handles as a first-class status distinct from
-  `completed`: it halts the run (no downstream stage executes) without
-  raising, persists that status rather than silently coercing it to
-  `completed`, and only proceeds past it when the caller explicitly
-  acknowledges the stage via `PipelineRunner.run(acknowledge_reviews=...)`.
+`cress-primer` treats all of this as first-class: sequences that can't be confidently oriented are
+excluded and reported rather than guessed at, every primer is evaluated against every individual
+input sequence (not just the consensus), and the final report tells you exactly which primers
+matched which sequences — including suggested degenerate variants where a primer almost, but
+doesn't quite, cover everything.
 
-- **Stage 03 — alignment** (`cress_primer.stages.alignment`, `cress_primer.alignment.mafft`,
-  `cress_primer.models.alignment`) — runs MAFFT as a subprocess on Stage 01's
-  retained/rotated sequences, records command/tool version/exit code/stderr as
-  metadata, and validates the result via the `Alignment` domain model (all
-  sequences equal length) before persisting it. MAFFT lowercases its output
-  regardless of input case; the stage re-normalizes to uppercase (without
-  touching headers) to keep the rest of the pipeline's uppercase convention
-  intact. Integration tests are skipped automatically if `mafft` isn't on
-  `PATH`.
+## Installation
 
-- **Stage 04 — coordinate mapping** (`cress_primer.stages.coordinate_mapping`,
-  `RotationCoordinateMap`/`AlignmentCoordinateMap`/`alignment_to_original` in
-  `cress_primer.models.coordinates`) — consolidates Stage 00's original
-  lengths, Stage 01's rotation offsets, and Stage 03's alignment into one
-  `coordinate_maps.json` entry per retained sequence, and is the pipeline's
-  coordinate-consistency checkpoint: it hard-fails (not a Stage 01-style
-  exclusion — this is an internal-consistency problem, not a biological
-  judgment call) on any cross-stage mismatch, e.g. an alignment whose
-  ungapped length doesn't match Stage 01's rotated length, and round-trips a
-  few sample positions per sequence as a runtime regression guard on the
-  rotation math. `RotationCoordinateMap` unifies two genuinely different
-  transforms (length-preserving circular rotation vs. repeat-trim's
-  length-shortening truncation) based on whether length changed, rather than
-  keeping a separate mode flag that could drift out of sync.
+Requires Python 3.11+.
 
-- **Stage 05 — conservation** (`cress_primer.stages.conservation`,
-  `cress_primer.models.conservation.ConservedRegion`) — per-column
-  conservation/gap-fraction/coverage from Stage 03's alignment; a column must
-  individually meet `similarity_threshold` (default 0.95, strict per-column
-  gating, not a region-average) to count, and maximal contiguous runs of such
-  columns at least `min_region_length` (default 18) long become
-  `ConservedRegion`s, each with a majority-base consensus and an IUPAC
-  ambiguity consensus (via a reverse lookup on `iupac.py`'s expansion table —
-  covers 1-, 2-, 3-, and 4-way ambiguity). A region is a *candidate* region,
-  not a primer-binding site — this stage does not generate primers. Finding
-  zero regions is a warning, not a failure (the user may want to lower the
-  threshold and rerun, not get a hard crash).
-
-- **Stage 06 — candidate generation** (`cress_primer.stages.candidate_generation`)
-  — generates forward (consensus substring) and reverse
-  (`iupac.reverse_complement`) `PrimerCandidate`s by sliding a window across
-  Stage 05's conserved-region consensus, for every length in
-  `[primer.min_length, primer.max_length]` (or just `primer.fixed_length` if
-  set) — proposed from the consensus only, not yet evaluated against
-  individual sequences (Stage 07's job). For circular topology, window
-  scanning uses a doubled/wrapped view of region membership and consensus so
-  a candidate can start near the end of the alignment and wrap to the start,
-  using the existing `CircularInterval` as its `binding_interval` — this
-  correctly proposes a primer spanning what Stage 05 saw as two separate
-  regions only because it scanned linearly from column 0, while still
-  correctly rejecting a window that would wrap into columns that aren't
-  actually part of any conserved region. Linear topology never wraps.
-  `PrimerCandidate` gained a `source_region_ids` field (usually one entry,
-  two for an origin-spanning candidate) to track this provenance. Zero
-  candidates is a warning, not a failure.
-
-  **Degenerate primer support** (`--allow-degenerate`/`--max-degeneracy`) is
-  additive here, not a separate stage: when enabled, every valid window
-  *additionally* gets a degenerate candidate pair built from the IUPAC
-  consensus (`iupac.calculate_degeneracy`/`expand_degenerate_sequence`) —
-  only when it's genuinely ambiguous (degeneracy > 1) and within
-  `max_degeneracy`; the concrete candidate for that same window is always
-  still generated too. Concrete variants are only ever expanded for a window
-  whose (cheap, integer) degeneracy already passed the bound, so a highly
-  degenerate window is rejected (and counted in the report) before any
-  string explosion, never after. `PrimerCandidate` gained `concrete_variants`
-  to retain both representations, per plan.
-
-- **Candidate selection** (`cress_primer.stages.candidate_selection`, not a numbered
-  ARCHITECTURE.md stage — sits between Stage 06 and Stage 07, added after Milestone
-  18 real-data validation) — a real 116-genome run produced 2,128 candidates/strand
-  from Stage 06 alone, which Stage 08 turned into 204,737 pairs: an unusable volume
-  and (via Stage 09) an OOM. This stage scores every candidate on purely intrinsic,
-  isolate-independent properties (Tm/GC closeness to the configured optimum,
-  hairpin/homodimer risk, source-region conservation — `SelectionConfig`) and keeps
-  only the top `max_forward_candidates`/`max_reverse_candidates` per strand (default
-  50/50) — mirrors how primer3 avoids the same blowup (score oligos cheaply first,
-  only pair/specificity-test the survivors). Its output is registered under the
-  artifact name `candidates`, deliberately shadowing Stage 06's own registration —
-  every downstream stage already reads a generic `candidates` input and needed zero
-  code changes to transparently operate on the filtered set instead.
-
-- **Stage 07 — candidate evaluation** (`cress_primer.stages.candidate_evaluation`,
-  `cress_primer.primers.thermodynamics`) — evaluates every Stage 06 candidate
-  against every individually retained sequence's *actual* (gap-aware) content
-  from Stage 03's alignment, not just the consensus it was proposed from: a
-  candidate that only works on the consensus shows up here as low
-  `coverage_fraction`/high mismatch counts, not as universally successful.
-  Per-sequence: `binds`, `position` (rotated frame), `mismatch_count`,
-  `three_prime_mismatch` (last 3 nt, not just the single last base, since
-  Milestone 18 real-data validation), `mismatches` (position + both bases
-  for every mismatch, added the same time, so Stage 10 can build suggested
-  degenerate primer versions without redoing the comparison),
-  `tm`/`gc`/`hairpin`/`homodimer`. Tm uses a
-  documented GC%-based approximation (not nearest-neighbor thermodynamics);
-  hairpin/homodimer use simple deterministic self-complementarity scans (not
-  a full ΔG predictor) — both explicitly labeled as heuristics in code.
-  Degenerate candidates: thermodynamics for a given (candidate, sequence)
-  pair use whichever `concrete_variants` entry has the fewest mismatches
-  against that sequence — an explicit, documented assumption, not a claim
-  that degenerate-primer thermodynamics equal any one sequence's in general.
-- **Stage 08 — pairing** (`cress_primer.stages.pairing`) — pairs forward/reverse
-  candidates using orientation, product-size, Tm-difference
-  (`pairing.max_tm_difference`, new config), primer-primer heterodimer risk,
-  and per-sequence common-binding filters. All product geometry goes through
-  `LinearInterval`/`CircularInterval` — a wrapping product is literally
-  `CircularInterval(forward_start, reverse_end, alignment_length)`, no
-  separate circular arithmetic. Scope note: only candidates whose own binding
-  site doesn't itself wrap the origin are paired (the amplicon between two
-  ordinarily-positioned primers crossing the origin is the actual
-  "circular" requirement and is fully supported).
-- **Stage 09 — product prediction** (`cress_primer.stages.product_prediction`)
-  — predicts the product independently for every retained sequence using
-  that sequence's *own* rotated-frame primer positions and rotated_length
-  (from Stage 04), not the alignment-frame estimate from pairing — so a
-  pair's product size, or even whether it forms a sensible product at all,
-  can genuinely differ per sequence (indels shift things). Status per
-  (pair, sequence): `predicted`, `mismatch_warning`, `primer_missing`, or
-  `orientation_invalid`. Reports `full_coverage` per pair and, separately,
-  `excluded_sequence_count` (Stage 01) so a pair or a whole run can't quietly
-  look complete while skipping sequences.
-- **Ranking** (`cress_primer.stages.ranking`, not a numbered ARCHITECTURE.md
-  stage — a cross-cutting enrichment on Stage 08's pairs, same pattern as
-  degenerate support in Stage 06) — a transparent composite score per pair:
-  `coverage_score`, `conservation_score`, `thermo_score`, `specificity_score`,
-  `product_score` (positive, weighted) minus `degeneracy_penalty`,
-  `mismatch_penalty`, and (added after Milestone 18 real-data validation)
-  `three_prime_penalty` — uses Stage 07's `three_prime_mismatch_count`
-  aggregate, which existed but went unused in ranking until this addition; kept
-  separate from the blunter whole-primer `mismatch_penalty` since a 3'
-  mismatch disproportionately blocks extension rather than just proportionally
-  weakening binding. Every component is persisted, not just the final
-  number, and every weight lives in the new `AnalysisConfig.ranking`
-  (`RankingConfig`), not hard-coded. The sorted output is truncated to
-  `ranking.max_final_pairs` (default 15, `None`/CLI `0` = unlimited) — the
-  untruncated count is preserved as `pair_count_before_cap`.
-
-- **Stage 10 — reporting and visualization** (`cress_primer.stages.reporting`,
-  `cress_primer.visualization.circular`/`.linear`, `cress_primer.io.tables`)
-  — the final deliverable: `report.html`, `report.json`, `primers.csv`,
-  `primers.fasta`, `map.svg`, and `map.png` (rasterized from the SVG via
-  ImageMagick's `convert` if it's on `PATH`; skipped with a warning,
-  not a failure, if it isn't — same graceful-degradation pattern as MAFFT).
-  The exclusions section is placed *first* in the HTML report with equal
-  visual prominence to the primer results, per the plan's explicit
-  requirement. The HTML pairs table shows only the top 10 by rank (with a
-  note pointing to `primers.csv` for the full list) — CSV/JSON stay complete.
-  This was a real bug caught during testing: an earlier version rendered
-  every pair into the HTML table unconditionally, producing a 6.9MB page
-  with ~39,000 rows at realistic candidate-pool scale.
-
-  **Added after Milestone 18 real-data validation**, over the (now small,
-  ranking-capped) final pair set: `isolate_matches.csv` and `report.json`'s
-  `isolate_matches` — one row per final pair per retained isolate, showing
-  binding/mismatch/3'-mismatch status. And a suggested IUPAC-degenerate
-  alternate primer version for any primer that doesn't perfectly match every
-  isolate, generated only when covering the mismatches needs at most
-  `primer.max_degenerate_positions` ambiguous positions (omitted, not
-  truncated, if it would need more).
-
-  **Performance note from the same testing pass**: Stage 08's naive
-  O(forward × reverse) pairing scan was empirically confirmed too slow at
-  realistic scale (~1,000 candidates/strand took minutes). It now pre-sorts
-  reverse candidates by position and uses `bisect` to narrow the search to a
-  provably-safe (never pair-excluding) window per forward candidate, and
-  precomputes reverse-complement k-mer sets once per candidate instead of
-  once per comparison — down to low single-digit seconds for the same input.
-
-- **CLI** (`cress_primer.cli`, installed as the `cress-primer` console script) —
-  `cress-primer run --input in.fasta --outdir run1 [--topology ...]
-  [--rotated] [--rotation-mode {anchor,repeat-trim}] [--nonanucleotide ...]
-  [--repeat-length N] [--similarity-threshold F] [--primer-length N]
-  [--allow-degenerate --max-degeneracy N --max-degenerate-positions N]
-  [--max-forward-candidates N] [--max-reverse-candidates N]
-  [--max-final-pairs N] [--resume] [--acknowledge-review]`
-  runs the full 00-10 + candidate-selection + ranking pipeline; `cress-primer inspect <rundir>`
-  prints each stage's status/warnings/errors from `manifest.json`. Refuses to
-  run into an existing `manifest.json` without `--resume` (avoids silently
-  conflating two runs in one directory). If Stage 02 rotation QC leaves the
-  run `awaiting_review`, `run` prints where to look and pauses (exit 0, not
-  an error) rather than silently guessing; rerunning with `--resume
-  --acknowledge-review` picks it back up. Individual stage subcommands
-  (`validate`, `rotate`, `align`, `report`) are deliberately deferred, per
-  plan.
-
-All milestones through the CLI are now implemented end to end.
-
-## Setup
-
-```
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-This installs the `cress-primer` console script (`cress-primer run ...` / `cress-primer inspect ...`).
+This installs the `cress-primer` console command. Two external tools are used for parts of the
+pipeline and are looked up on `PATH` at runtime — if either is missing, the affected step is skipped
+with a warning rather than failing the whole run:
 
-Stage 03 (alignment) requires `mafft` on `PATH` at runtime; its tests are skipped automatically if it
-isn't installed. Stage 10 (reporting) rasterizes its SVG map to PNG via ImageMagick's `convert`, also on
-`PATH` — if it's missing, PNG generation is skipped with a warning (not a failure).
+- [MAFFT](https://mafft.cbrc.jp/alignment/software/) — required for the alignment step; without it,
+  a run cannot proceed past that point.
+- [ImageMagick](https://imagemagick.org/) (`convert`) — used to rasterize the final SVG map to PNG;
+  optional, the SVG is always produced regardless.
 
-## Tests
+## Quick start
+
+Two real multi-FASTA datasets are included at the repo root so you can try the pipeline immediately
+without sourcing your own sequences: `ACMVA.fasta` (116 African cassava mosaic virus DNA-A genomes)
+and `EACMVA.fasta` (14 East African cassava mosaic virus DNA-A genomes) — both circular ssDNA
+begomovirus genomes, a realistic case for this tool.
+
+```bash
+cress-primer run --input ACMVA.fasta --outdir run1
+cress-primer inspect run1
+```
+
+Open `run1/stages/10_visualization_and_report/report.html` in a browser for the primer table, map,
+and exclusion summary; `primers.csv` and `primers.fasta` in the same directory are the
+machine-readable/importable versions.
+
+If a run needs a human decision partway through (see [Rotation QC](#pipeline-overview) below), it
+pauses instead of guessing:
 
 ```
-pytest
+Run paused: 02_rotation_qc awaiting review.
+Inspect run1/stages/02_rotation_qc/qc_summary.txt, then rerun with --resume --acknowledge-review to continue.
 ```
+
+```bash
+cress-primer run --input genomes.fasta --outdir run1 --resume --acknowledge-review
+```
+
+## Pipeline overview
+
+Each step below is a stage in the pipeline; every stage's inputs, outputs, and parameters are
+recorded so a run directory is a complete, reproducible record of exactly what happened.
+
+1. **Validate** — parses the input FASTA, normalizes/de-duplicates sequence IDs, checks the IUPAC
+   alphabet, computes GC%. Problems are reported as warnings, not silent rejections, unless nothing
+   usable remains.
+2. **Anchor and rotation** — for circular genomes, resolves each sequence's rotational offset by
+   locating a conserved motif (the CRESS-DNA nonanucleotide by default, e.g. `TAATATTAC`, with
+   IUPAC-degenerate matching) or by trimming an assembler-style overlapping repeat. A sequence that
+   can't be confidently rotated is **excluded and reported**, never guessed at — this is a
+   deliberate policy, not a limitation.
+3. **Rotation QC** — a fast sanity check across all retained sequences' start positions. If most
+   sequences agree but a minority don't (beyond a small tolerance for ordinary substitutions), the
+   run pauses for a human to look at `qc_summary.txt` before continuing — this is the one place the
+   pipeline asks for judgment instead of proceeding automatically.
+4. **Alignment** — runs MAFFT on the retained, rotated sequences.
+5. **Coordinate mapping** — builds an explicit mapping between original, rotated, and aligned
+   coordinates for every sequence, and fails loudly on any internal inconsistency.
+6. **Conservation** — scans the alignment column by column for stretches that are conserved enough,
+   for long enough, to be worth designing a primer in.
+7. **Candidate generation** — proposes forward/reverse primer candidates from each conserved
+   region's consensus, across a configurable length range.
+8. **Candidate selection** — before anything expensive happens, scores every candidate on its own
+   merits (melting temperature, GC%, self-structure risk, how conserved its source region is) and
+   keeps only the best N per strand. This keeps the rest of the pipeline fast and its final output a
+   reviewable size, rather than exhaustively pairing and testing every possible candidate.
+9. **Candidate evaluation** — checks every surviving candidate against each individual input
+   sequence's actual content (not just the consensus): does it bind, how many mismatches, is any
+   mismatch in the 3' end (which matters much more than an internal one).
+10. **Pairing** — combines forward/reverse candidates into pairs with a sensible orientation, product
+    size, and compatible melting temperatures, screening out pairs at risk of primer-dimer formation.
+11. **Product prediction** — for every pair, predicts the actual product independently on every
+    individual input sequence (not just the alignment/consensus estimate).
+12. **Ranking** — scores each pair on coverage, conservation, thermodynamics, specificity, product
+    size, and penalizes degeneracy and mismatches (with 3' mismatches weighted more heavily). Every
+    component of the score is reported alongside the final number, not just the total. The result is
+    truncated to a configurable number of top pairs.
+13. **Reporting** — writes the final HTML/JSON/CSV report: the top-ranked pairs, a circular or linear
+    map, a per-isolate match table showing exactly how each primer matched each input sequence, and
+    a suggested degenerate variant for any primer that almost — but doesn't quite — match everything.
+
+## The `run` command
+
+```
+cress-primer run --input <fasta> --outdir <dir> [options]
+```
+
+Key options (run `cress-primer run --help` for the full list):
+
+| Flag | Purpose |
+|---|---|
+| `--topology {circular,linear}` | Default `circular`. Use `linear` for genes/CDSs/fragments. |
+| `--rotated` | Assert the input is already correctly rotated; skips rotation but still runs QC. |
+| `--rotation-mode {anchor,repeat-trim}` | How circular sequences get rotated. |
+| `--nonanucleotide` | Override the anchor motif (IUPAC ambiguity codes allowed). |
+| `--primer-length N` | Fix primer length instead of scanning a range. |
+| `--allow-degenerate` / `--max-degeneracy` / `--max-degenerate-positions` | Enable and bound IUPAC-degenerate primer candidates. |
+| `--max-forward-candidates` / `--max-reverse-candidates` | How many top candidates per strand survive to pairing (default 50/50). |
+| `--max-final-pairs` | How many ranked pairs appear in the final report (default 15; `0` = unlimited). |
+| `--resume` | Continue an existing run directory instead of refusing to overwrite it. |
+| `--acknowledge-review` | Proceed past a stage that paused for human review. |
+
+### Output structure
+
+A run directory is self-contained and reproducible:
+
+```
+run1/
+├── config.yaml              # the exact configuration used
+├── manifest.json            # per-stage status, parameters, and artifact hashes
+└── stages/
+    ├── 00_validate/
+    ├── 01_anchor_and_rotation/
+    ├── 02_rotation_qc/
+    ├── 03_alignment/
+    ├── 04_coordinate_mapping/
+    ├── 05_conservation/
+    ├── 06_candidate_generation/
+    ├── candidate_selection/
+    ├── 07_candidate_evaluation/
+    ├── 08_pairing/
+    ├── 09_product_prediction/
+    ├── ranking/
+    └── 10_visualization_and_report/
+        ├── report.html          # open this first
+        ├── report.json          # complete machine-readable version
+        ├── primers.csv          # one row per reported pair
+        ├── primers.fasta        # the primer sequences themselves
+        ├── isolate_matches.csv  # one row per (pair, input sequence)
+        └── map.svg / map.png    # circular or linear map of the top pairs
+```
+
+Re-running `cress-primer run` with the same `--outdir` refuses to proceed unless you pass
+`--resume`; a resumed run only re-executes stages whose inputs or configuration actually changed,
+so tweaking one late-stage option (e.g. `--max-final-pairs`) doesn't re-run alignment.
+
+## The `inspect` command
+
+```bash
+cress-primer inspect run1
+```
+
+Prints every stage's status, warnings, and errors from `manifest.json` — useful for checking what
+happened in a run without opening the full report, or for diagnosing a failed/paused run.
+
+## Development
+
+```bash
+pytest                                    # full suite
+pytest tests/unit/test_pipeline.py        # a single file
+pytest tests/unit/test_pipeline.py::test_name  # a single test
+```
+
+Tests that require MAFFT or ImageMagick are skipped automatically if those tools aren't on `PATH`.

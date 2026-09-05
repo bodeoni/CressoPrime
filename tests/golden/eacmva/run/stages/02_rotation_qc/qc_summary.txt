@@ -1,8 +1,0 @@
-14 sequences examined (0 excluded in Stage 01, see exclusions report)
-N = 20
-
-Unique start variants: 1
-
-Variant 1: 14 sequences
-
-Status: OK (consistent)

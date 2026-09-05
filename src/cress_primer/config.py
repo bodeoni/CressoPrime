@@ -117,9 +117,8 @@ class PrimerConfig:
     # caps the number of ambiguous IUPAC *positions* in a degenerate primer,
     # regardless of each position's fold. A primer with 4 degenerate positions
     # is hard to synthesize/interpret even if their combined degeneracy is
-    # small; this exists specifically to catch that case. Used both by Stage
-    # 06's degenerate-candidate generation and Stage 10's suggested-alternate-
-    # primer-version feature (added after Milestone 18 real-data validation).
+    # small; this exists specifically to catch that case. Used both by
+    # candidate generation and the suggested-alternate-primer-version feature.
     max_degenerate_positions: int = 3
     tm_constraints: TmConstraints = field(default_factory=TmConstraints)
     gc_constraints: GcConstraints = field(default_factory=GcConstraints)
@@ -169,13 +168,12 @@ class PairingConfig:
 
 @dataclass(frozen=True)
 class SelectionConfig:
-    """`candidate_selection` stage (added after Milestone 18 real-data
-    validation): before pairing, keep only the top N forward and top N
-    reverse candidates by an intrinsic (isolate-specificity-independent)
-    score, so pairing/product-prediction/ranking never have to run on the
-    full candidate pool (which was 2,128 candidates/strand and 204,737 pairs
-    on a real 116-genome dataset). Mirrors primer3's approach of scoring
-    individual oligos cheaply before ever forming pairs.
+    """Config for the pre-pairing candidate filter: before pairing, keep only
+    the top N forward and top N reverse candidates by an intrinsic
+    (isolate-specificity-independent) score, so pairing, product prediction,
+    and ranking never have to run on the full candidate pool. Mirrors
+    primer3's approach of scoring individual oligos cheaply before ever
+    forming pairs.
     """
 
     max_forward_candidates: int = 50
@@ -225,8 +223,8 @@ class RotationQCConfig:
 
 @dataclass(frozen=True)
 class RankingConfig:
-    """Weights for the transparent composite pair-ranking score
-    (IMPLEMENTATION_PLAN.md M15). Positive-weighted components are 0-1 scores
+    """Weights for the transparent composite pair-ranking score.
+    Positive-weighted components are 0-1 scores
     (higher = better); penalty-weighted components are 0-1 penalties (higher =
     worse) and are subtracted. The final score is clamped to [0, 1] -- weights
     don't need to sum to exactly 1, but keeping the positive weights near 1.0
@@ -242,9 +240,7 @@ class RankingConfig:
     mismatch_penalty_weight: float = 0.15
     # Separate from mismatch_penalty_weight -- a 3' mismatch disproportionately
     # blocks extension, not just a proportional reduction in binding affinity
-    # like an internal mismatch, so it gets its own penalty on top (added
-    # after Milestone 18 real-data validation surfaced that
-    # three_prime_mismatch_count was computed by Stage 07 but never used here).
+    # like an internal mismatch, so it gets its own penalty on top.
     three_prime_penalty_weight: float = 0.15
     # Final output cap after ranking -- None means unlimited (report every
     # pair that survived pairing). Keeps the reported/exported set to a

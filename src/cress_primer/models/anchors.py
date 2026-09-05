@@ -32,7 +32,7 @@ class Anchor:
 
 @dataclass(frozen=True)
 class RotationDecision:
-    """The Stage 01 outcome for one sequence, regardless of which rotation mode produced it."""
+    """The rotation outcome for one sequence, regardless of which rotation mode produced it."""
 
     # "anchor" | "reference" | "repeat-trim" (matches RotationMode.value), or one of
     # _NO_OFFSET_MODES below where no rotation was computed/applied.

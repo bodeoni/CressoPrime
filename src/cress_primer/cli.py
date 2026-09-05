@@ -33,8 +33,8 @@ from cress_primer.stages.reporting import ReportingStage
 from cress_primer.stages.rotation_qc import RotationQCStage
 from cress_primer.stages.validate import ValidateStage
 
-# cress-primer run/inspect only (IMPLEMENTATION_PLAN.md M17) -- validate,
-# rotate, align, report as individual stage commands are a later convenience.
+# run/inspect only for now -- validate, rotate, align, report as individual
+# subcommands are a later convenience, not missing functionality.
 
 
 def build_arg_parser() -> argparse.ArgumentParser:

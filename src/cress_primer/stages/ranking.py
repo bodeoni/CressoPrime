@@ -18,20 +18,15 @@ _REQUIRED_INPUTS = (
 
 
 class RankingStage(Stage):
-    """Transparent, interpretable pair ranking (IMPLEMENTATION_PLAN.md M15).
-
-    Not a numbered ARCHITECTURE.md pipeline stage on its own -- like
-    degenerate primer support (M11), this is a cross-cutting enrichment (on
-    Stage 08's pairs) rather than a new stage in the 00-10 sequence. Every
+    """Transparent, interpretable pair ranking. A cross-cutting enrichment on
+    the pairing stage's output rather than a stage in its own right -- every
     component score/penalty is persisted alongside the final score, not just
     the final number, and every weight lives in `AnalysisConfig.ranking`
     (documented there) rather than being hard-coded here.
 
-    Truncates to `ranking.max_final_pairs` after sorting (added after
-    Milestone 18 real-data validation, where an unbounded final report was
-    itself part of the "outrageous number of primers" problem) -- the
-    untruncated count is still recorded as `pair_count_before_cap`, so
-    nothing is silently hidden.
+    Truncates to `ranking.max_final_pairs` after sorting -- the untruncated
+    count is still recorded as `pair_count_before_cap`, so nothing is
+    silently hidden.
     """
 
     name = "ranking"
@@ -125,7 +120,7 @@ class RankingStage(Stage):
 
         warnings: list[str] = []
         if not ranked:
-            warnings.append("no pairs to rank (Stage 08 produced none)")
+            warnings.append("no pairs to rank (pairing produced none)")
         elif pair_count_before_cap > len(ranked):
             warnings.append(
                 f"{pair_count_before_cap} pair(s) passed pairing/ranking; showing the top "
@@ -176,7 +171,7 @@ def _score_components(
     thermo_score = (tm_component + gc_component) / 2
 
     # specificity: penalize any observed self-structure risk (heterodimer risk
-    # was already a hard filter in Stage 08, so every surviving pair passed it)
+    # was already a hard filter during pairing, so every surviving pair passed it)
     any_hairpin = any(e["hairpin"] for e in f_eval["evaluations"] + r_eval["evaluations"] if e["binds"])
     any_homodimer = any(e["homodimer"] for e in f_eval["evaluations"] + r_eval["evaluations"] if e["binds"])
     specificity_score = max(0.0, 1.0 - 0.5 * any_hairpin - 0.5 * any_homodimer)
@@ -201,9 +196,7 @@ def _score_components(
     # mismatch in its last 3 nt -- separate from mismatch_penalty above
     # because a 3' mismatch disproportionately blocks extension (PCR fails
     # outright) rather than just proportionally weakening binding affinity
-    # like an internal mismatch. Uses three_prime_mismatch_count, which Stage
-    # 07 always computes but which went unused here until Milestone 18
-    # real-data validation surfaced the gap.
+    # like an internal mismatch.
     f_bound = f_eval["aggregate"]["sequences_bound"]
     r_bound = r_eval["aggregate"]["sequences_bound"]
     f_3p_frac = f_eval["aggregate"]["three_prime_mismatch_count"] / f_bound if f_bound else 0.0
