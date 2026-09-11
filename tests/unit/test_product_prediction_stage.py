@@ -11,7 +11,7 @@ from cress_primer.pipeline import PipelineRunner, StageContext
 from cress_primer.stages.alignment import AlignmentStage
 from cress_primer.stages.anchor_rotation import AnchorRotationStage
 from cress_primer.stages.candidate_evaluation import CandidateEvaluationStage
-from cress_primer.stages.candidate_generation import CandidateGenerationStage
+from cress_primer.stages.primer3_design import Primer3DesignStage
 from cress_primer.stages.conservation import ConservationStage
 from cress_primer.stages.coordinate_mapping import CoordinateMappingStage
 from cress_primer.stages.pairing import PairingStage
@@ -305,7 +305,7 @@ def test_end_to_end_pipeline_through_product_prediction(tmp_path):
         AlignmentStage(),
         CoordinateMappingStage(),
         ConservationStage(),
-        CandidateGenerationStage(),
+        Primer3DesignStage(),
         CandidateEvaluationStage(),
         PairingStage(),
         ProductPredictionStage(),

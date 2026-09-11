@@ -3,7 +3,8 @@ import shutil
 
 import pytest
 
-from cress_primer.cli import _build_config, build_arg_parser, cmd_inspect, cmd_run, main
+from cress_primer.cli import _build_config, build_arg_parser, cmd_inspect, cmd_run, cmd_specificity, main
+from cress_primer.iupac import reverse_complement
 from cress_primer.manifest import RunManifest, StageStatus
 from cress_primer.models.sequence import Topology
 
@@ -41,7 +42,8 @@ def test_build_config_defaults():
     assert config.topology == Topology.CIRCULAR
     assert config.rotated_input is False
     assert config.primer.fixed_length is None
-    assert config.primer.allow_degenerate is False
+    assert config.primer.gc_clamp == 0
+    assert config.primer3.num_return_per_region_pair == 5
 
 
 def test_build_config_applies_overrides():
@@ -65,15 +67,12 @@ def test_build_config_applies_overrides():
             "0.9",
             "--primer-length",
             "20",
-            "--allow-degenerate",
-            "--max-degeneracy",
-            "8",
             "--max-degenerate-positions",
             "2",
-            "--max-forward-candidates",
-            "30",
-            "--max-reverse-candidates",
-            "40",
+            "--gc-clamp",
+            "1",
+            "--primer3-num-return",
+            "3",
             "--max-final-pairs",
             "5",
         ]
@@ -85,11 +84,9 @@ def test_build_config_applies_overrides():
     assert config.rotation.anchor.nonanucleotide == "ACTGACTGA"
     assert config.conservation.similarity_threshold == 0.9
     assert config.primer.fixed_length == 20
-    assert config.primer.allow_degenerate is True
-    assert config.primer.max_degeneracy == 8
     assert config.primer.max_degenerate_positions == 2
-    assert config.selection.max_forward_candidates == 30
-    assert config.selection.max_reverse_candidates == 40
+    assert config.primer.gc_clamp == 1
+    assert config.primer3.num_return_per_region_pair == 3
     assert config.ranking.max_final_pairs == 5
 
 
@@ -259,3 +256,121 @@ def test_run_pauses_on_awaiting_review_and_acknowledge_review_continues(tmp_path
 def make_sequence_with_tail(motif_position, tail, motif=MOTIF):
     filler = "G" * motif_position
     return filler + motif + tail
+
+
+# ---------- cmd_specificity ----------
+
+
+def test_specificity_missing_input_file_returns_error(tmp_path, capsys):
+    parser = build_arg_parser()
+    args = parser.parse_args(
+        [
+            "specificity",
+            "--forward", "ACGT",
+            "--reverse", "ACGT",
+            "--input", str(tmp_path / "missing.fasta"),
+            "--outdir", str(tmp_path / "out"),
+        ]
+    )
+    exit_code = cmd_specificity(args)
+    assert exit_code == 1
+    assert "not found" in capsys.readouterr().err
+
+
+def test_specificity_rejects_both_pairs_and_single_pair_flags(tmp_path, capsys):
+    fasta_path = write_input_fasta(tmp_path, ["ACGTACGT"])
+    pairs_path = tmp_path / "pairs.csv"
+    pairs_path.write_text("pair_id,forward_sequence,reverse_sequence\np1,ACGT,ACGT\n")
+
+    parser = build_arg_parser()
+    args = parser.parse_args(
+        [
+            "specificity",
+            "--pairs", str(pairs_path),
+            "--forward", "ACGT",
+            "--reverse", "ACGT",
+            "--input", str(fasta_path),
+            "--outdir", str(tmp_path / "out"),
+        ]
+    )
+    exit_code = cmd_specificity(args)
+    assert exit_code == 1
+    assert "either --pairs or" in capsys.readouterr().err
+
+
+def test_specificity_requires_pairs_or_single_pair_flags(tmp_path, capsys):
+    fasta_path = write_input_fasta(tmp_path, ["ACGTACGT"])
+    parser = build_arg_parser()
+    args = parser.parse_args(
+        ["specificity", "--input", str(fasta_path), "--outdir", str(tmp_path / "out")]
+    )
+    exit_code = cmd_specificity(args)
+    assert exit_code == 1
+    assert "must pass --pairs" in capsys.readouterr().err
+
+
+def test_specificity_single_pair_form_finds_product(tmp_path, capsys):
+    forward = "AAAAACGTAC"
+    reverse = "TTTTTGCATG"
+    template_for_reverse = reverse_complement(reverse)
+    sequence = forward + ("N" * 20) + template_for_reverse
+    fasta_path = write_input_fasta(tmp_path, [sequence])
+
+    parser = build_arg_parser()
+    args = parser.parse_args(
+        [
+            "specificity",
+            "--forward", forward,
+            "--reverse", reverse,
+            "--pair-id", "custom_pair",
+            "--input", str(fasta_path),
+            "--outdir", str(tmp_path / "out"),
+            "--topology", "linear",
+            "--max-mismatches", "0",
+        ]
+    )
+    exit_code = cmd_specificity(args)
+
+    assert exit_code == 0
+    out = capsys.readouterr().out
+    assert "custom_pair" in out
+    assert "Specificity check complete" in out
+    report_path = tmp_path / "out" / "specificity_report.json"
+    assert report_path.exists()
+
+
+def test_specificity_pairs_csv_form(tmp_path, capsys):
+    forward = "AAAAACGTAC"
+    reverse = "TTTTTGCATG"
+    template_for_reverse = reverse_complement(reverse)
+    sequence = forward + ("N" * 20) + template_for_reverse
+    fasta_path = write_input_fasta(tmp_path, [sequence])
+    pairs_path = tmp_path / "pairs.csv"
+    pairs_path.write_text(f"pair_id,forward_sequence,reverse_sequence\np1,{forward},{reverse}\n")
+
+    parser = build_arg_parser()
+    args = parser.parse_args(
+        [
+            "specificity",
+            "--pairs", str(pairs_path),
+            "--input", str(fasta_path),
+            "--outdir", str(tmp_path / "out"),
+            "--topology", "linear",
+            "--max-mismatches", "0",
+        ]
+    )
+    exit_code = cmd_specificity(args)
+    assert exit_code == 0
+
+
+def test_main_dispatches_to_specificity(tmp_path, capsys):
+    exit_code = main(
+        [
+            "specificity",
+            "--forward", "ACGT",
+            "--reverse", "ACGT",
+            "--input", str(tmp_path / "missing.fasta"),
+            "--outdir", str(tmp_path / "out"),
+        ]
+    )
+    assert exit_code == 1

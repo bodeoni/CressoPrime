@@ -1,4 +1,5 @@
 from cress_primer.visualization.circular import render_circular_map
+from cress_primer.visualization.legend import CIRCULAR_ITEMS, LINEAR_ITEMS
 from cress_primer.visualization.linear import render_linear_map
 
 REGIONS = [{"id": "region_1", "start": 10, "end": 30}, {"id": "region_2", "start": 100, "end": 130}]
@@ -24,6 +25,8 @@ def test_circular_map_is_well_formed_svg():
     assert "region_1" in svg
     assert "pair 1 forward" in svg
     assert "pair 1 reverse" in svg
+    for label, _color in CIRCULAR_ITEMS:
+        assert label in svg
 
 
 def test_circular_map_handles_no_pairs_or_regions():
@@ -36,9 +39,11 @@ def test_linear_map_is_well_formed_svg():
     svg = render_linear_map(1000, REGIONS, PAIRS)
     assert svg.startswith("<svg")
     assert svg.strip().endswith("</svg>")
-    assert svg.count("<rect") == len(REGIONS)
+    assert svg.count("<rect") == len(REGIONS) + len(LINEAR_ITEMS)  # region blocks + legend swatches
     assert svg.count("<polygon") == 2 * len(PAIRS)  # forward + reverse triangle per pair
     assert "208 bp" in svg
+    for label, _color in LINEAR_ITEMS:
+        assert label in svg
 
 
 def test_linear_map_handles_no_pairs_or_regions():

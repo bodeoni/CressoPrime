@@ -13,7 +13,7 @@ from cress_primer.pipeline import PipelineRunner, StageContext
 from cress_primer.stages.alignment import AlignmentStage
 from cress_primer.stages.anchor_rotation import AnchorRotationStage
 from cress_primer.stages.candidate_evaluation import CandidateEvaluationStage
-from cress_primer.stages.candidate_generation import CandidateGenerationStage
+from cress_primer.stages.primer3_design import Primer3DesignStage
 from cress_primer.stages.conservation import ConservationStage
 from cress_primer.stages.coordinate_mapping import CoordinateMappingStage
 from cress_primer.stages.pairing import PairingStage
@@ -96,11 +96,11 @@ def build_inputs(tmp_path, exclusions, pair_count=1, forward_pair0_mismatch_posi
         candidate_evaluations.append(
             {"candidate_id": f"rev{i}", "strand": "reverse", "sequence": rev_seq, "evaluations": rev_bindings}
         )
-        rankings.append({"pair_id": pid, "final_score": 0.9 - i * 0.1, "components": {}})
+        rankings.append({"pair_id": pid, "final_penalty": 0.1 + i * 0.1, "components": {}})
         predictions.append(
             {"pair_id": pid, "full_coverage": True, "sequences_predicted": 2, "sequences_total": 2}
         )
-    rankings.sort(key=lambda r: r["final_score"], reverse=True)
+    rankings.sort(key=lambda r: r["final_penalty"])
 
     regions = [{"id": "region_1", "alignment_start": 5, "alignment_end": 35}]
     rotated_fasta_path = tmp_path / "rotated.fasta"
@@ -174,6 +174,25 @@ def test_csv_and_fasta_outputs_correct(tmp_path):
 
     fasta_records = parse_fasta(result.outputs["primers_fasta"])
     assert len(fasta_records) == 4  # 2 pairs x (forward + reverse)
+
+
+def test_html_report_shows_primer_positions(tmp_path):
+    inputs = build_inputs(tmp_path, [], pair_count=1)
+    context = make_context(tmp_path)
+
+    result = ReportingStage().run(context, inputs)
+
+    html = result.outputs["report_html"].read_text()
+    assert "Forward position" in html
+    assert "Reverse position" in html
+    assert "10–29" in html
+    assert "160–179" in html
+    assert "alignment-column coordinates" in html
+
+    with result.outputs["primers_csv"].open() as f:
+        row = next(csv.DictReader(f))
+    assert (row["forward_start"], row["forward_end"]) == ("10", "29")
+    assert (row["reverse_start"], row["reverse_end"]) == ("160", "179")
 
 
 def test_html_report_truncates_pair_table_but_csv_and_json_stay_complete(tmp_path):
@@ -329,7 +348,7 @@ def test_end_to_end_full_pipeline_report(tmp_path):
         AlignmentStage(),
         CoordinateMappingStage(),
         ConservationStage(),
-        CandidateGenerationStage(),
+        Primer3DesignStage(),
         CandidateEvaluationStage(),
         PairingStage(),
         ProductPredictionStage(),

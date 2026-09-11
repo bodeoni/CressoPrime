@@ -12,7 +12,7 @@ from cress_primer.pipeline import PipelineRunner, StageContext
 from cress_primer.stages.alignment import AlignmentStage
 from cress_primer.stages.anchor_rotation import AnchorRotationStage
 from cress_primer.stages.candidate_evaluation import CandidateEvaluationStage
-from cress_primer.stages.candidate_generation import CandidateGenerationStage
+from cress_primer.stages.primer3_design import Primer3DesignStage
 from cress_primer.stages.conservation import ConservationStage
 from cress_primer.stages.validate import ValidateStage
 
@@ -244,8 +244,20 @@ def test_empty_candidates_completes_with_warning(tmp_path):
 
 @requires_mafft
 def test_end_to_end_pipeline_through_candidate_evaluation(tmp_path):
+    # Balanced-GC, non-repetitive filler (fixed pseudo-random string, not
+    # all-G or a short repeat) -- primer3 hard-rejects any window outside
+    # primer.gc_constraints or with high self-complementarity, unlike the old
+    # candidate generator, which proposed every window regardless and let
+    # scoring merely penalize it. A short repeat like "ACGT" * N is a
+    # near-perfect palindrome and gets rejected as a hairpin risk.
+    base_filler = (
+        "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCC"
+        "GTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACCAGACCAAACAAGACGTCCTC"
+        "TTCAATGTTTAAATGACCCTCTCGTCATA"
+    )
+
     def make_sequence(motif_position, total_length=100, motif=MOTIF):
-        filler = "G" * total_length
+        filler = (base_filler * ((total_length // len(base_filler)) + 1))[:total_length]
         return filler[:motif_position] + motif + filler[motif_position + len(motif) :]
 
     fasta_path = tmp_path / "input.fasta"
@@ -259,10 +271,16 @@ def test_end_to_end_pipeline_through_candidate_evaluation(tmp_path):
         AnchorRotationStage(),
         AlignmentStage(),
         ConservationStage(),
-        CandidateGenerationStage(),
+        Primer3DesignStage(),
         CandidateEvaluationStage(),
     ]
-    manifest = PipelineRunner(stages, run_dir, AnalysisConfig()).run()
+    # Default product_size_min (100) leaves no room on a ~100nt synthetic
+    # genome once two ~20nt primers are subtracted -- narrow the window so
+    # a pair is actually findable within this fully-conserved region.
+    from cress_primer.config import PairingConfig
+
+    config = AnalysisConfig(pairing=PairingConfig(product_size_min=50, product_size_max=90))
+    manifest = PipelineRunner(stages, run_dir, config).run()
 
     record = manifest.stages["07_candidate_evaluation"]
     assert record.status == StageStatus.COMPLETED

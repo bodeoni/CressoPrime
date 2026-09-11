@@ -88,6 +88,7 @@ class ConservationStage(Stage):
             status=StageStatus.COMPLETED,
             outputs={"conserved_regions": report_path},
             warnings=warnings,
+            summary=f"found {len(regions)} conserved region(s)",
         )
 
 

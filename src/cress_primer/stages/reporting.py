@@ -38,7 +38,7 @@ class ReportingStage(Stage):
     """
 
     name = "10_visualization_and_report"
-    version = "3"
+    version = "5"
     relevant_config_keys = ("primer.max_degenerate_positions",)
 
     def run(self, context: StageContext, inputs: dict[str, Artifact]) -> StageResult:
@@ -91,7 +91,7 @@ class ReportingStage(Stage):
                 "reverse_end": reverse["binding_interval"]["end"],
                 "product_length": pair["product_length"],
                 "wraps_origin": pair["wraps_origin"],
-                "final_score": round(ranking["final_score"], 4),
+                "final_penalty": round(ranking["final_penalty"], 4),
                 "full_coverage": prediction["full_coverage"],
                 "sequences_predicted": prediction["sequences_predicted"],
                 "sequences_total": prediction["sequences_total"],
@@ -154,7 +154,7 @@ class ReportingStage(Stage):
                 "reverse_end",
                 "product_length",
                 "wraps_origin",
-                "final_score",
+                "final_penalty",
                 "full_coverage",
                 "sequences_predicted",
                 "sequences_total",
@@ -228,7 +228,12 @@ class ReportingStage(Stage):
         if png_generated:
             outputs["map_png"] = png_path
 
-        return StageResult(status=StageStatus.COMPLETED, outputs=outputs, warnings=warnings)
+        return StageResult(
+            status=StageStatus.COMPLETED,
+            outputs=outputs,
+            warnings=warnings,
+            summary=f"wrote report with {len(pair_rows)} pair(s) to {html_path}",
+        )
 
 
 def _isolate_match_rows(
@@ -345,8 +350,10 @@ def _render_html(summary: dict[str, Any], svg: str, exclusion_summary: dict[str,
         f"<tr><td>{p['rank']}</td><td>{escape(p['pair_id'])}</td>"
         f"<td><code>{escape(p['forward_sequence'])}</code></td>"
         f"<td><code>{escape(p['reverse_sequence'])}</code></td>"
+        f"<td>{p['forward_start']}–{p['forward_end']}</td>"
+        f"<td>{p['reverse_start']}–{p['reverse_end']}</td>"
         f"<td>{p['product_length']}</td><td>{p['wraps_origin']}</td>"
-        f"<td>{p['final_score']}</td><td>{p['sequences_predicted']}/{p['sequences_total']}</td>"
+        f"<td>{p['final_penalty']}</td><td>{p['sequences_predicted']}/{p['sequences_total']}</td>"
         f"<td>{_variant_cell(p['forward_suggested_variant'])}</td>"
         f"<td>{_variant_cell(p['reverse_suggested_variant'])}</td></tr>"
         for p in shown_pairs
@@ -372,6 +379,7 @@ body {{ font-family: sans-serif; max-width: 1000px; margin: 2em auto; padding: 0
 table {{ border-collapse: collapse; width: 100%; margin: 1em 0; }}
 th, td {{ text-align: left; padding: 4px 8px; }}
 code {{ font-size: 0.9em; }}
+svg {{ max-width: 100%; height: auto; }}
 </style>
 </head>
 <body>
@@ -395,9 +403,15 @@ code {{ font-size: 0.9em; }}
   <h2>Top primer pairs</h2>
   {pairs_note}
   {isolate_note}
+  <p><small>Position columns are alignment-column coordinates (0-based, half-open), not original
+  FASTA positions &mdash; see <code>coordinate_maps.json</code> to map back to a specific input
+  sequence. Penalty follows primer3's own convention: lower is better (it's a sum of penalties,
+  not a 0-1 score) -- it starts from primer3's own real-thermodynamics pair penalty and adds this
+  tool's own multi-isolate coverage/conservation/mismatch penalties on top.</small></p>
   <table border="1" cellpadding="4" cellspacing="0">
-    <tr><th>Rank</th><th>Pair</th><th>Forward</th><th>Reverse</th><th>Product (bp)</th>
-        <th>Wraps origin</th><th>Score</th><th>Coverage</th>
+    <tr><th>Rank</th><th>Pair</th><th>Forward</th><th>Reverse</th>
+        <th>Forward position</th><th>Reverse position</th><th>Product (bp)</th>
+        <th>Wraps origin</th><th>Penalty</th><th>Coverage</th>
         <th>Forward suggested variant</th><th>Reverse suggested variant</th></tr>
     {pair_rows}
   </table>

@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from cress_primer.artifacts import Artifact, hash_file
 from cress_primer.config import AnalysisConfig
@@ -28,6 +28,10 @@ class StageResult:
     outputs: dict[str, Path] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     error: str | None = None
+    # One-line human-readable takeaway (e.g. "found 19 conserved regions"),
+    # printed by a caller that wants to show progress. Optional -- a stage
+    # that has nothing worth summarizing just leaves this unset.
+    summary: str | None = None
 
 
 class Stage(ABC):
@@ -108,7 +112,13 @@ class PipelineRunner:
     so any upstream change must be able to invalidate any downstream stage.
     """
 
-    def __init__(self, stages: list[Stage], run_dir: Path, config: AnalysisConfig):
+    def __init__(
+        self,
+        stages: list[Stage],
+        run_dir: Path,
+        config: AnalysisConfig,
+        progress: Callable[[str], None] | None = None,
+    ):
         self.stages = stages
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
@@ -116,6 +126,9 @@ class PipelineRunner:
         self.manifest_path = self.run_dir / "manifest.json"
         self.config_path = self.run_dir / "config.yaml"
         self.manifest = self._load_or_create_manifest()
+        # No-op by default so callers that don't care about progress (most
+        # tests) don't need to pass anything.
+        self._progress = progress or (lambda message: None)
 
     def _load_or_create_manifest(self) -> RunManifest:
         if self.manifest_path.exists():
@@ -160,6 +173,7 @@ class PipelineRunner:
 
             if cache_valid and cached.status == StageStatus.COMPLETED:
                 self._register_cached_artifacts(cached, available_artifacts)
+                self._progress(f"[{stage.name}] cached, skipping")
                 continue
 
             if (
@@ -168,19 +182,23 @@ class PipelineRunner:
                 and stage.name not in acknowledge_reviews
             ):
                 self._register_cached_artifacts(cached, available_artifacts)
+                self._progress(f"[{stage.name}] still awaiting review, halting")
                 break  # still awaiting review; do not run downstream stages
 
             stage_dir = context.stage_dir(stage.name)
             stage_dir.mkdir(parents=True, exist_ok=True)
 
+            self._progress(f"[{stage.name}] running...")
             try:
                 result = stage.run(context, available_artifacts)
             except Exception as exc:
+                self._progress(f"[{stage.name}] failed: {exc}")
                 self._record_failure(stage, cache_key, input_hashes, parameters, str(exc))
                 raise StageFailedError(stage.name, str(exc)) from exc
 
             if result.status == StageStatus.FAILED:
                 error = result.error or "stage reported failure"
+                self._progress(f"[{stage.name}] failed: {error}")
                 self._record_failure(
                     stage, cache_key, input_hashes, parameters, error, warnings=result.warnings
                 )
@@ -216,8 +234,17 @@ class PipelineRunner:
             self.manifest.stages[stage.name] = record
             self.manifest.save(self.manifest_path)
 
+            for warning in result.warnings:
+                self._progress(f"[{stage.name}] warning: {warning}")
+
             if persisted_status == StageStatus.AWAITING_REVIEW:
+                self._progress(f"[{stage.name}] awaiting review, halting")
                 break  # halt: this stage's outcome needs human review before continuing
+
+            done_message = f"[{stage.name}] done"
+            if result.summary:
+                done_message += f" -- {result.summary}"
+            self._progress(done_message)
 
         return self.manifest
 

@@ -82,4 +82,5 @@ class AlignmentStage(Stage):
         return StageResult(
             status=StageStatus.COMPLETED,
             outputs={"alignment_fasta": alignment_path, "alignment_metadata": metadata_path},
+            summary=f"aligned {len(normalized)} sequence(s), {len(normalized[0][2])} columns",
         )

@@ -9,32 +9,38 @@ from cress_primer.config import (
     AnalysisConfig,
     AnchorConfig,
     ConservationConfig,
+    Primer3Config,
     PrimerConfig,
     RankingConfig,
     RepeatTrimConfig,
     RotationConfig,
     RotationMode,
-    SelectionConfig,
 )
 from cress_primer.manifest import RunManifest, StageStatus
 from cress_primer.models.sequence import Topology
 from cress_primer.pipeline import PipelineRunner, Stage, StageFailedError
+from cress_primer.specificity import (
+    DEFAULT_MAX_MISMATCHES,
+    PrimerPairInput,
+    load_primer_pairs,
+    load_target_sequences,
+    run_specificity_check,
+)
 from cress_primer.stages.alignment import AlignmentStage
 from cress_primer.stages.anchor_rotation import AnchorRotationStage
 from cress_primer.stages.candidate_evaluation import CandidateEvaluationStage
-from cress_primer.stages.candidate_generation import CandidateGenerationStage
-from cress_primer.stages.candidate_selection import CandidateSelectionStage
 from cress_primer.stages.conservation import ConservationStage
 from cress_primer.stages.coordinate_mapping import CoordinateMappingStage
 from cress_primer.stages.pairing import PairingStage
+from cress_primer.stages.primer3_design import Primer3DesignStage
 from cress_primer.stages.product_prediction import ProductPredictionStage
 from cress_primer.stages.ranking import RankingStage
 from cress_primer.stages.reporting import ReportingStage
 from cress_primer.stages.rotation_qc import RotationQCStage
 from cress_primer.stages.validate import ValidateStage
 
-# run/inspect only for now -- validate, rotate, align, report as individual
-# subcommands are a later convenience, not missing functionality.
+# Individual pipeline stages (validate, rotate, align, report, ...) as their
+# own subcommands would be a later convenience, not missing functionality.
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -53,25 +59,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--repeat-length", type=int, default=None)
     run_parser.add_argument("--similarity-threshold", type=float, default=None)
     run_parser.add_argument("--primer-length", type=int, default=None)
-    run_parser.add_argument("--allow-degenerate", action="store_true")
-    run_parser.add_argument("--max-degeneracy", type=int, default=None)
     run_parser.add_argument(
         "--max-degenerate-positions",
         type=int,
         default=None,
-        help="Max number of ambiguous IUPAC positions in a degenerate primer (default: 3)",
+        help="Max ambiguous IUPAC positions in a reported suggested-degenerate-variant (default: 3)",
     )
     run_parser.add_argument(
-        "--max-forward-candidates",
+        "--gc-clamp",
         type=int,
         default=None,
-        help="Keep only the top-scoring N forward candidates before pairing (default: 50)",
+        help="Require this many G/C bases at each primer's 3' end (default: 0, off)",
     )
     run_parser.add_argument(
-        "--max-reverse-candidates",
+        "--primer3-num-return",
         type=int,
         default=None,
-        help="Keep only the top-scoring N reverse candidates before pairing (default: 50)",
+        help="Best pairs primer3 returns per conserved-region-pair call (default: 5)",
     )
     run_parser.add_argument(
         "--max-final-pairs",
@@ -90,6 +94,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     inspect_parser = subparsers.add_parser("inspect", help="Inspect a run directory's manifest")
     inspect_parser.add_argument("rundir", type=Path)
+
+    specificity_parser = subparsers.add_parser(
+        "specificity", help="Check primer pair(s) for specificity against a set of sequences"
+    )
+    specificity_parser.add_argument(
+        "--pairs", type=Path, default=None,
+        help="CSV with pair_id,forward_sequence,reverse_sequence columns (e.g. a run's own primers.csv)",
+    )
+    specificity_parser.add_argument("--forward", default=None, help="Forward primer sequence (single-pair form)")
+    specificity_parser.add_argument("--reverse", default=None, help="Reverse primer sequence (single-pair form)")
+    specificity_parser.add_argument("--pair-id", default="pair_1", help="ID for the single-pair form")
+    specificity_parser.add_argument("--input", required=True, type=Path, help="FASTA of sequences to check against")
+    specificity_parser.add_argument("--outdir", required=True, type=Path)
+    specificity_parser.add_argument("--topology", choices=["circular", "linear"], default="circular")
+    specificity_parser.add_argument(
+        "--max-mismatches", type=int, default=DEFAULT_MAX_MISMATCHES,
+        help=f"Report a binding site with up to this many mismatches (default: {DEFAULT_MAX_MISMATCHES})",
+    )
 
     return parser
 
@@ -115,20 +137,16 @@ def _build_config(args: argparse.Namespace) -> AnalysisConfig:
     primer_kwargs: dict = {}
     if args.primer_length is not None:
         primer_kwargs["fixed_length"] = args.primer_length
-    if args.allow_degenerate:
-        primer_kwargs["allow_degenerate"] = True
-    if args.max_degeneracy is not None:
-        primer_kwargs["max_degeneracy"] = args.max_degeneracy
     if args.max_degenerate_positions is not None:
         primer_kwargs["max_degenerate_positions"] = args.max_degenerate_positions
+    if args.gc_clamp is not None:
+        primer_kwargs["gc_clamp"] = args.gc_clamp
     primer = PrimerConfig(**primer_kwargs)
 
-    selection_kwargs: dict = {}
-    if args.max_forward_candidates is not None:
-        selection_kwargs["max_forward_candidates"] = args.max_forward_candidates
-    if args.max_reverse_candidates is not None:
-        selection_kwargs["max_reverse_candidates"] = args.max_reverse_candidates
-    selection = SelectionConfig(**selection_kwargs)
+    primer3_kwargs: dict = {}
+    if args.primer3_num_return is not None:
+        primer3_kwargs["num_return_per_region_pair"] = args.primer3_num_return
+    primer3 = Primer3Config(**primer3_kwargs)
 
     ranking_kwargs: dict = {}
     if args.max_final_pairs is not None:
@@ -143,7 +161,7 @@ def _build_config(args: argparse.Namespace) -> AnalysisConfig:
         rotation=rotation,
         conservation=conservation,
         primer=primer,
-        selection=selection,
+        primer3=primer3,
         ranking=ranking,
     )
 
@@ -156,8 +174,7 @@ def _build_stages(input_path: Path) -> list[Stage]:
         AlignmentStage(),
         CoordinateMappingStage(),
         ConservationStage(),
-        CandidateGenerationStage(),
-        CandidateSelectionStage(),
+        Primer3DesignStage(),
         CandidateEvaluationStage(),
         PairingStage(),
         ProductPredictionStage(),
@@ -196,7 +213,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     stages = _build_stages(args.input)
     acknowledge = _awaiting_review_stages(args.outdir) if args.acknowledge_review else frozenset()
 
-    runner = PipelineRunner(stages, args.outdir, config)
+    runner = PipelineRunner(stages, args.outdir, config, progress=print)
     try:
         manifest = runner.run(acknowledge_reviews=acknowledge)
     except StageFailedError as exc:
@@ -239,6 +256,50 @@ def cmd_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_specificity(args: argparse.Namespace) -> int:
+    if not args.input.exists():
+        print(f"error: input file not found: {args.input}", file=sys.stderr)
+        return 1
+
+    if args.pairs is not None and (args.forward or args.reverse):
+        print("error: pass either --pairs or --forward/--reverse, not both", file=sys.stderr)
+        return 1
+
+    try:
+        if args.pairs is not None:
+            if not args.pairs.exists():
+                print(f"error: pairs file not found: {args.pairs}", file=sys.stderr)
+                return 1
+            pairs = load_primer_pairs(args.pairs)
+        elif args.forward and args.reverse:
+            pairs = [
+                PrimerPairInput(
+                    pair_id=args.pair_id,
+                    forward_sequence=args.forward.strip().upper(),
+                    reverse_sequence=args.reverse.strip().upper(),
+                )
+            ]
+        else:
+            print("error: must pass --pairs, or both --forward and --reverse", file=sys.stderr)
+            return 1
+
+        sequences = load_target_sequences(args.input)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    result = run_specificity_check(
+        pairs=pairs,
+        sequences=sequences,
+        topology=Topology(args.topology),
+        max_mismatches=args.max_mismatches,
+        outdir=args.outdir,
+        on_progress=print,
+    )
+    print(f"Specificity check complete. Report: {result['report_path']}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
@@ -246,6 +307,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_run(args)
     if args.command == "inspect":
         return cmd_inspect(args)
+    if args.command == "specificity":
+        return cmd_specificity(args)
     parser.print_help()
     return 1
 

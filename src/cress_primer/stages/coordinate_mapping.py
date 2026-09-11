@@ -120,4 +120,8 @@ class CoordinateMappingStage(Stage):
             json.dumps({"sequence_count": len(sequences), "sequences": sequences}, indent=2)
         )
 
-        return StageResult(status=StageStatus.COMPLETED, outputs={"coordinate_maps": report_path})
+        return StageResult(
+            status=StageStatus.COMPLETED,
+            outputs={"coordinate_maps": report_path},
+            summary=f"mapped coordinates for {len(sequences)} sequence(s)",
+        )

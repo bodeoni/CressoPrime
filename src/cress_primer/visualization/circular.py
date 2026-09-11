@@ -3,6 +3,15 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from cress_primer.visualization.legend import (
+    AMPLICON_COLOR as _AMPLICON_COLOR,
+    FORWARD_COLOR as _FORWARD_COLOR,
+    ORIGIN_COLOR as _ORIGIN_COLOR,
+    REGION_COLOR as _REGION_COLOR,
+    REVERSE_COLOR as _REVERSE_COLOR,
+    render_legend,
+)
+
 _BACKBONE_RADIUS = 260
 _REGION_RADIUS = 260
 _REGION_WIDTH = 14
@@ -10,11 +19,9 @@ _PRIMER_RADIUS_OUTER = 280
 _PRIMER_RADIUS_INNER = 245
 _AMPLICON_RADIUS = 210
 
-_REGION_COLOR = "#5b8def"
-_FORWARD_COLOR = "#2e9e5b"
-_REVERSE_COLOR = "#d1495b"
-_AMPLICON_COLOR = "#9b59b6"
-_ORIGIN_COLOR = "#333333"
+# Extra width reserved on the right for the legend, so it never overlaps the
+# plot itself regardless of how the primer ticks/labels happen to fall.
+_LEGEND_PANEL_WIDTH = 220
 
 
 def _point(cx: float, cy: float, radius: float, angle_deg: float) -> tuple[float, float]:
@@ -50,12 +57,14 @@ def render_circular_map(
 ) -> str:
     """Renders a circular genome map: backbone, conserved regions as arcs,
     the origin marker, and (a small number of) ranked primer pairs as
-    forward/reverse tick marks with a connecting amplicon arc.
+    forward/reverse tick marks with a connecting amplicon arc. A color-key
+    legend is drawn in a dedicated panel to the right of the plot itself.
     """
+    total_width = width + _LEGEND_PANEL_WIDTH
     cx, cy = width / 2, height / 2
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" font-family="sans-serif">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_width}" height="{height}" '
+        f'viewBox="0 0 {total_width} {height}" font-family="sans-serif">',
         f'<circle cx="{cx}" cy="{cy}" r="{_BACKBONE_RADIUS}" fill="none" stroke="#999" stroke-width="2"/>',
     ]
 
@@ -76,18 +85,25 @@ def render_circular_map(
         f_start, f_end = pair["forward_start"], pair["forward_end"]
         r_start, r_end = pair["reverse_start"], pair["reverse_end"]
 
+        # <title> as a direct child of <line> renders fine in a browser but
+        # is silently dropped (the whole line disappears, not just the
+        # tooltip) by ImageMagick's SVG rasterizer -- wrapping in <g> keeps
+        # the tooltip and fixes map.png without changing what's on screen in
+        # an SVG viewer.
         fx1, fy1 = _point(cx, cy, _PRIMER_RADIUS_INNER, _angle(f_start, sequence_length))
         fx2, fy2 = _point(cx, cy, _PRIMER_RADIUS_OUTER, _angle(f_start, sequence_length))
         parts.append(
+            f'<g><title>pair {rank} forward</title>'
             f'<line x1="{fx1:.2f}" y1="{fy1:.2f}" x2="{fx2:.2f}" y2="{fy2:.2f}" '
-            f'stroke="{_FORWARD_COLOR}" stroke-width="3"><title>pair {rank} forward</title></line>'
+            f'stroke="{_FORWARD_COLOR}" stroke-width="3"/></g>'
         )
 
         rx1, ry1 = _point(cx, cy, _PRIMER_RADIUS_INNER, _angle(r_end, sequence_length))
         rx2, ry2 = _point(cx, cy, _PRIMER_RADIUS_OUTER, _angle(r_end, sequence_length))
         parts.append(
+            f'<g><title>pair {rank} reverse</title>'
             f'<line x1="{rx1:.2f}" y1="{ry1:.2f}" x2="{rx2:.2f}" y2="{ry2:.2f}" '
-            f'stroke="{_REVERSE_COLOR}" stroke-width="3"><title>pair {rank} reverse</title></line>'
+            f'stroke="{_REVERSE_COLOR}" stroke-width="3"/></g>'
         )
 
         amplicon_d = _arc_path(cx, cy, _AMPLICON_RADIUS, f_start, r_end, sequence_length)
@@ -100,5 +116,6 @@ def render_circular_map(
         label_x, label_y = _point(cx, cy, _PRIMER_RADIUS_OUTER + 14, _angle(f_start, sequence_length))
         parts.append(f'<text x="{label_x:.2f}" y="{label_y:.2f}" font-size="11" text-anchor="middle">{rank}</text>')
 
+    parts.append(render_legend(x=width + 20, y=cy - 50))
     parts.append("</svg>")
     return "\n".join(parts)

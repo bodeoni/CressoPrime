@@ -119,6 +119,7 @@ class CandidateEvaluationStage(Stage):
             status=StageStatus.COMPLETED,
             outputs={"candidate_evaluations": report_path},
             warnings=warnings,
+            summary=f"evaluated {len(candidate_evaluations)} candidate(s) against {len(aligned_records)} sequence(s)",
         )
 
 

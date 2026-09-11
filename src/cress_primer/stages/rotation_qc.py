@@ -122,6 +122,7 @@ class RotationQCStage(Stage):
             status=StageStatus.AWAITING_REVIEW if recommend_review else StageStatus.COMPLETED,
             outputs={"variant_report": report_path, "qc_summary": summary_path},
             warnings=warnings,
+            summary=f"rotation QC status={status!r}, {unique_variants} start variant(s) among {sequence_count} sequence(s)",
         )
 
 

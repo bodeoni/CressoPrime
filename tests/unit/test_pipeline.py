@@ -244,3 +244,38 @@ def test_acknowledging_a_stage_that_changed_since_review_reexecutes_it(tmp_path)
 
     assert review2.calls == 1
     assert manifest.stages["review"].status == StageStatus.COMPLETED
+
+
+def test_progress_callback_reports_running_and_done(tmp_path):
+    messages: list[str] = []
+    stage = CountingStage("a")
+    run_dir = tmp_path / "run1"
+
+    PipelineRunner([stage], run_dir, AnalysisConfig(), progress=messages.append).run()
+
+    assert any("[a] running" in m for m in messages)
+    assert any("[a] done" in m for m in messages)
+
+
+def test_progress_callback_reports_cached_skip_on_rerun(tmp_path):
+    stage = CountingStage("a")
+    run_dir = tmp_path / "run1"
+    PipelineRunner([stage], run_dir, AnalysisConfig()).run()
+
+    messages: list[str] = []
+    PipelineRunner([stage], run_dir, AnalysisConfig(), progress=messages.append).run()
+
+    assert any("[a] cached" in m for m in messages)
+
+
+def test_progress_callback_reports_awaiting_review_and_failure(tmp_path):
+    review_messages: list[str] = []
+    PipelineRunner([ReviewStage()], tmp_path / "run1", AnalysisConfig(), progress=review_messages.append).run()
+    assert any("awaiting review" in m for m in review_messages)
+
+    fail_messages: list[str] = []
+    with pytest.raises(StageFailedError):
+        PipelineRunner(
+            [FailingStage()], tmp_path / "run2", AnalysisConfig(), progress=fail_messages.append
+        ).run()
+    assert any("failed: boom" in m for m in fail_messages)

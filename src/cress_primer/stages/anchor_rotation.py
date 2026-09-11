@@ -173,6 +173,7 @@ class AnchorRotationStage(Stage):
                 "rotation_report": report_path,
             },
             warnings=warnings,
+            summary=f"retained {len(retained)}, excluded {len(exclusions)} sequence(s)",
         )
 
 

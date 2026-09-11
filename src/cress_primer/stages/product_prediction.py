@@ -156,6 +156,7 @@ class ProductPredictionStage(Stage):
             status=StageStatus.COMPLETED,
             outputs={"product_predictions": detail_path, "product_predictions_summary": summary_path},
             warnings=warnings,
+            summary=f"predicted products for {pair_count} pair(s), {full_coverage_count} with full coverage",
         )
 
 

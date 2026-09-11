@@ -2,10 +2,15 @@ from __future__ import annotations
 
 from typing import Any
 
-_REGION_COLOR = "#5b8def"
-_FORWARD_COLOR = "#2e9e5b"
-_REVERSE_COLOR = "#d1495b"
-_AMPLICON_COLOR = "#9b59b6"
+from cress_primer.visualization.legend import (
+    AMPLICON_COLOR as _AMPLICON_COLOR,
+    FORWARD_COLOR as _FORWARD_COLOR,
+    LINEAR_ITEMS,
+    REGION_COLOR as _REGION_COLOR,
+    REVERSE_COLOR as _REVERSE_COLOR,
+    legend_height,
+    render_legend,
+)
 
 _MARGIN = 40
 _BACKBONE_Y = 100
@@ -21,12 +26,19 @@ def render_linear_map(
     height: int = 400,
 ) -> str:
     """Renders a linear 5'->3' map: backbone, conserved regions as blocks,
-    inward-facing primer arrows, and amplicon spans beneath.
+    inward-facing primer arrows, and amplicon spans beneath, followed by a
+    color-key legend. Canvas height grows to fit however many pair rows and
+    the legend actually need, rather than a fixed height that could clip a
+    longer pair list.
     """
     plot_width = width - 2 * _MARGIN
 
     def x(position: int) -> float:
         return _MARGIN + (position / sequence_length) * plot_width
+
+    amplicon_y = _BACKBONE_Y + 40
+    legend_y = amplicon_y + max(len(pairs), 1) * 30 + 20
+    height = max(height, legend_y + legend_height(LINEAR_ITEMS) + 20)
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -45,7 +57,6 @@ def render_linear_map(
             f'<title>{region["id"]}</title></rect>'
         )
 
-    amplicon_y = _BACKBONE_Y + 40
     for i, pair in enumerate(pairs):
         rank = pair["rank"]
         f_start, f_end = pair["forward_start"], pair["forward_end"]
@@ -78,5 +89,6 @@ def render_linear_map(
             f'{rank}: {pair["product_length"]} bp</text>'
         )
 
+    parts.append(render_legend(x=_MARGIN, y=legend_y, items=LINEAR_ITEMS))
     parts.append("</svg>")
     return "\n".join(parts)

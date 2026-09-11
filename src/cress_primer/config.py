@@ -111,15 +111,18 @@ class PrimerConfig:
     min_length: int = 18
     max_length: int = 22
     fixed_length: int | None = None
-    allow_degenerate: bool = False
-    max_degeneracy: int = 4
-    # Distinct from max_degeneracy (a combinatorial variant-count cap): this
-    # caps the number of ambiguous IUPAC *positions* in a degenerate primer,
-    # regardless of each position's fold. A primer with 4 degenerate positions
-    # is hard to synthesize/interpret even if their combined degeneracy is
-    # small; this exists specifically to catch that case. Used both by
-    # candidate generation and the suggested-alternate-primer-version feature.
+    # Caps the number of ambiguous IUPAC positions a suggested degenerate
+    # primer variant may introduce -- a primer with 4 degenerate positions is
+    # hard to synthesize/interpret even if only mildly ambiguous overall.
+    # primer3 designs concrete primers only, so this is used solely by
+    # reporting's post-hoc suggested-alternate-primer-version feature, not by
+    # design itself.
     max_degenerate_positions: int = 3
+    # Required count of G/C bases at the primer's 3' end (0 = off, matching
+    # primer3's own default) -- maps straight to PRIMER_GC_CLAMP. A stronger
+    # 3' anneal reduces mispriming; some labs require it, most don't, hence
+    # opt-in rather than a default-on constraint.
+    gc_clamp: int = 0
     tm_constraints: TmConstraints = field(default_factory=TmConstraints)
     gc_constraints: GcConstraints = field(default_factory=GcConstraints)
 
@@ -134,12 +137,12 @@ class PrimerConfig:
                 raise ValueError(
                     f"min_length ({self.min_length}) must be <= max_length ({self.max_length})"
                 )
-        if self.max_degeneracy < 1:
-            raise ValueError(f"max_degeneracy must be >= 1, got {self.max_degeneracy}")
         if self.max_degenerate_positions < 1:
             raise ValueError(
                 f"max_degenerate_positions must be >= 1, got {self.max_degenerate_positions}"
             )
+        if self.gc_clamp < 0:
+            raise ValueError(f"gc_clamp must be >= 0, got {self.gc_clamp}")
 
     @property
     def effective_length_range(self) -> tuple[int, int]:
@@ -167,37 +170,24 @@ class PairingConfig:
 
 
 @dataclass(frozen=True)
-class SelectionConfig:
-    """Config for the pre-pairing candidate filter: before pairing, keep only
-    the top N forward and top N reverse candidates by an intrinsic
-    (isolate-specificity-independent) score, so pairing, product prediction,
-    and ranking never have to run on the full candidate pool. Mirrors
-    primer3's approach of scoring individual oligos cheaply before ever
-    forming pairs.
+class Primer3Config:
+    """Config for the primer3-backed design stage. primer3 is called once per
+    geometrically-compatible pair of conserved regions (not once globally),
+    each call capped at `num_return_per_region_pair` -- this keeps every
+    conserved region represented in the candidate pool instead of letting one
+    region's primer3-penalty-optimal pair crowd out every other region the
+    way a single global PRIMER_NUM_RETURN would (primer3 only ever sees one
+    consensus template, so it can't know which region will actually perform
+    best across isolates -- that judgment stays downstream, in ranking).
     """
 
-    max_forward_candidates: int = 50
-    max_reverse_candidates: int = 50
-    # Weights for the intrinsic selection score (thermo + self-structure +
-    # source-region conservation) -- deliberately excludes any cross-isolate
-    # specificity signal; that only happens after this filter, on the
-    # (already small) survivors.
-    thermo_weight: float = 0.4
-    structure_weight: float = 0.3
-    conservation_weight: float = 0.3
+    num_return_per_region_pair: int = 5
 
     def __post_init__(self) -> None:
-        if self.max_forward_candidates < 1:
+        if self.num_return_per_region_pair < 1:
             raise ValueError(
-                f"max_forward_candidates must be >= 1, got {self.max_forward_candidates}"
+                f"num_return_per_region_pair must be >= 1, got {self.num_return_per_region_pair}"
             )
-        if self.max_reverse_candidates < 1:
-            raise ValueError(
-                f"max_reverse_candidates must be >= 1, got {self.max_reverse_candidates}"
-            )
-        for f in fields(self):
-            if f.name.endswith("_weight") and getattr(self, f.name) < 0:
-                raise ValueError(f"{f.name} must be >= 0, got {getattr(self, f.name)}")
 
 
 @dataclass(frozen=True)
@@ -223,27 +213,26 @@ class RotationQCConfig:
 
 @dataclass(frozen=True)
 class RankingConfig:
-    """Weights for the transparent composite pair-ranking score.
-    Positive-weighted components are 0-1 scores
-    (higher = better); penalty-weighted components are 0-1 penalties (higher =
-    worse) and are subtracted. The final score is clamped to [0, 1] -- weights
-    don't need to sum to exactly 1, but keeping the positive weights near 1.0
-    in total keeps the score's scale meaningful.
+    """Weights for the transparent pair-ranking penalty, following primer3's
+    own convention: a sum of penalties, lower is better -- not a clamped
+    weighted average. `primer3_pair_penalty` (captured verbatim from primer3
+    at design time, real nearest-neighbor thermodynamics) is used as-is and
+    isn't reweighted here. The weights below scale CressoPrime's own
+    multi-isolate-specific penalty terms on top of it -- primer3 only ever
+    sees one consensus template, so it has no equivalent of "coverage across
+    116 isolates" or "conservation of the source region"; that judgment is
+    entirely this tool's own addition.
     """
 
-    coverage_weight: float = 0.25
-    conservation_weight: float = 0.15
-    thermo_weight: float = 0.20
-    specificity_weight: float = 0.15
-    product_weight: float = 0.10
-    degeneracy_penalty_weight: float = 0.10
-    mismatch_penalty_weight: float = 0.15
+    coverage_penalty_weight: float = 1.0
+    conservation_penalty_weight: float = 1.0
+    mismatch_penalty_weight: float = 1.0
     # Separate from mismatch_penalty_weight -- a 3' mismatch disproportionately
     # blocks extension, not just a proportional reduction in binding affinity
     # like an internal mismatch, so it gets its own penalty on top.
-    three_prime_penalty_weight: float = 0.15
+    three_prime_penalty_weight: float = 1.0
     # Final output cap after ranking -- None means unlimited (report every
-    # pair that survived pairing). Keeps the reported/exported set to a
+    # pair that survived design). Keeps the reported/exported set to a
     # genuinely usable shortlist by default; the raw ranked pool before this
     # cap is still recorded (see `pair_count_before_cap` in rankings.json).
     max_final_pairs: int | None = 15
@@ -267,7 +256,7 @@ class AnalysisConfig:
     rotation_qc: RotationQCConfig = field(default_factory=RotationQCConfig)
     conservation: ConservationConfig = field(default_factory=ConservationConfig)
     primer: PrimerConfig = field(default_factory=PrimerConfig)
-    selection: SelectionConfig = field(default_factory=SelectionConfig)
+    primer3: Primer3Config = field(default_factory=Primer3Config)
     pairing: PairingConfig = field(default_factory=PairingConfig)
     ranking: RankingConfig = field(default_factory=RankingConfig)
 
@@ -306,8 +295,8 @@ class AnalysisConfig:
             if "gc_constraints" in primer:
                 primer["gc_constraints"] = GcConstraints(**primer["gc_constraints"])
             data["primer"] = PrimerConfig(**primer)
-        if "selection" in data:
-            data["selection"] = SelectionConfig(**data["selection"])
+        if "primer3" in data:
+            data["primer3"] = Primer3Config(**data["primer3"])
         if "pairing" in data:
             data["pairing"] = PairingConfig(**data["pairing"])
         if "ranking" in data:

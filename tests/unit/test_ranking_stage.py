@@ -10,10 +10,10 @@ from cress_primer.pipeline import PipelineRunner, StageContext
 from cress_primer.stages.alignment import AlignmentStage
 from cress_primer.stages.anchor_rotation import AnchorRotationStage
 from cress_primer.stages.candidate_evaluation import CandidateEvaluationStage
-from cress_primer.stages.candidate_generation import CandidateGenerationStage
 from cress_primer.stages.conservation import ConservationStage
 from cress_primer.stages.coordinate_mapping import CoordinateMappingStage
 from cress_primer.stages.pairing import PairingStage
+from cress_primer.stages.primer3_design import Primer3DesignStage
 from cress_primer.stages.product_prediction import ProductPredictionStage
 from cress_primer.stages.ranking import RankingStage
 from cress_primer.stages.validate import ValidateStage
@@ -28,13 +28,12 @@ PERFECT_TM = 60.0
 PERFECT_GC = 50.0
 
 
-def make_candidate(cid, sequence, strand, degeneracy=1, region_ids=("region_1",)):
+def make_candidate(cid, sequence, strand, region_ids=("region_1",)):
     return {
         "id": cid,
         "sequence": sequence,
         "strand": strand,
         "length": len(sequence),
-        "degeneracy": degeneracy,
         "source_region_ids": list(region_ids),
     }
 
@@ -43,34 +42,22 @@ def make_eval(
     candidate_id,
     strand,
     sequence,
-    degeneracy,
     mismatch_count,
-    hairpin,
-    homodimer,
-    tm,
-    gc,
     seq_ids,
     three_prime_mismatch_count=0,
 ):
     evaluations = [
-        {
-            "sequence_id": sid,
-            "binds": True,
-            "mismatch_count": mismatch_count,
-            "hairpin": hairpin,
-            "homodimer": homodimer,
-        }
+        {"sequence_id": sid, "binds": True, "mismatch_count": mismatch_count}
         for sid in seq_ids
     ]
     return {
         "candidate_id": candidate_id,
         "strand": strand,
         "sequence": sequence,
-        "degeneracy": degeneracy,
         "evaluations": evaluations,
         "aggregate": {
-            "mean_tm": tm,
-            "mean_gc": gc,
+            "mean_tm": PERFECT_TM,
+            "mean_gc": PERFECT_GC,
             "mean_mismatch_count": mismatch_count,
             "sequences_bound": len(seq_ids),
             "three_prime_mismatch_count": three_prime_mismatch_count,
@@ -81,14 +68,11 @@ def make_eval(
 def build_inputs(
     tmp_path,
     pair_product_length,
-    f_degeneracy=1,
-    r_degeneracy=1,
     f_mismatch=0,
     r_mismatch=0,
-    f_hairpin=False,
-    r_hairpin=False,
     region_similarity=1.0,
     coverage=(1, 1),
+    primer3_pair_penalty=0.1,
 ):
     fwd_seq = "ACGTACGTACGTACGTAC"  # 19nt
     rev_seq = "GCATGCATGCATGCATGC"
@@ -98,15 +82,16 @@ def build_inputs(
             "forward_id": "fwd1",
             "reverse_id": "rev1",
             "product_length": pair_product_length,
+            "primer3_pair_penalty": primer3_pair_penalty,
         }
     ]
     candidates = [
-        make_candidate("fwd1", fwd_seq, "forward", degeneracy=f_degeneracy),
-        make_candidate("rev1", rev_seq, "reverse", degeneracy=r_degeneracy),
+        make_candidate("fwd1", fwd_seq, "forward"),
+        make_candidate("rev1", rev_seq, "reverse"),
     ]
     evaluations = [
-        make_eval("fwd1", "forward", fwd_seq, f_degeneracy, f_mismatch, f_hairpin, False, PERFECT_TM, PERFECT_GC, ["s1"]),
-        make_eval("rev1", "reverse", rev_seq, r_degeneracy, r_mismatch, r_hairpin, False, PERFECT_TM, PERFECT_GC, ["s1"]),
+        make_eval("fwd1", "forward", fwd_seq, f_mismatch, ["s1"]),
+        make_eval("rev1", "reverse", rev_seq, r_mismatch, ["s1"]),
     ]
     predictions = [
         {"pair_id": "pair_1", "sequences_predicted": coverage[0], "sequences_total": coverage[1]}
@@ -138,10 +123,9 @@ def get_ranking(report, pair_id):
     return next(r for r in report["rankings"] if r["pair_id"] == pair_id)
 
 
-def test_perfect_pair_scores_sum_of_positive_weights(tmp_path):
+def test_perfect_pair_penalty_equals_primer3_penalty(tmp_path):
     config = AnalysisConfig(pairing=PairingConfig(product_size_min=100, product_size_max=200))
-    midpoint = 150
-    inputs = build_inputs(tmp_path, pair_product_length=midpoint)
+    inputs = build_inputs(tmp_path, pair_product_length=150, primer3_pair_penalty=0.1234)
     context = make_context(tmp_path, config)
 
     result = RankingStage().run(context, inputs)
@@ -150,33 +134,13 @@ def test_perfect_pair_scores_sum_of_positive_weights(tmp_path):
     report = json.loads(result.outputs["rankings"].read_text())
     ranking = get_ranking(report, "pair_1")
     c = ranking["components"]
-    assert c["coverage_score"] == 1.0
-    assert c["conservation_score"] == 1.0
-    assert c["thermo_score"] == 1.0
-    assert c["specificity_score"] == 1.0
-    assert c["product_score"] == 1.0
-    assert c["degeneracy_penalty"] == 0.0
+    assert c["coverage_penalty"] == 0.0
+    assert c["conservation_penalty"] == 0.0
     assert c["mismatch_penalty"] == 0.0
-    default_weights = RankingConfig()
-    expected = (
-        default_weights.coverage_weight
-        + default_weights.conservation_weight
-        + default_weights.thermo_weight
-        + default_weights.specificity_weight
-        + default_weights.product_weight
-    )
-    assert ranking["final_score"] == pytest.approx(expected)
-
-
-def test_degenerate_candidate_incurs_degeneracy_penalty(tmp_path):
-    config = AnalysisConfig(pairing=PairingConfig(product_size_min=100, product_size_max=200))
-    inputs = build_inputs(tmp_path, pair_product_length=150, f_degeneracy=4)
-    context = make_context(tmp_path, config)
-
-    result = RankingStage().run(context, inputs)
-    report = json.loads(result.outputs["rankings"].read_text())
-    c = get_ranking(report, "pair_1")["components"]
-    assert c["degeneracy_penalty"] == pytest.approx(0.75)  # 1 - 1/4
+    assert c["three_prime_penalty"] == 0.0
+    assert c["primer3_pair_penalty"] == pytest.approx(0.1234)
+    # every CressoPrime-specific penalty is 0 -> final penalty is primer3's own
+    assert ranking["final_penalty"] == pytest.approx(0.1234)
 
 
 def test_mismatches_incur_mismatch_penalty(tmp_path):
@@ -190,18 +154,18 @@ def test_mismatches_incur_mismatch_penalty(tmp_path):
     assert c["mismatch_penalty"] > 0
 
 
-def test_hairpin_reduces_specificity_score(tmp_path):
+def test_low_region_similarity_incurs_conservation_penalty(tmp_path):
     config = AnalysisConfig(pairing=PairingConfig(product_size_min=100, product_size_max=200))
-    inputs = build_inputs(tmp_path, pair_product_length=150, f_hairpin=True)
+    inputs = build_inputs(tmp_path, pair_product_length=150, region_similarity=0.8)
     context = make_context(tmp_path, config)
 
     result = RankingStage().run(context, inputs)
     report = json.loads(result.outputs["rankings"].read_text())
     c = get_ranking(report, "pair_1")["components"]
-    assert c["specificity_score"] == 0.5
+    assert c["conservation_penalty"] == pytest.approx(0.2)
 
 
-def test_partial_coverage_reduces_coverage_score(tmp_path):
+def test_partial_coverage_incurs_coverage_penalty(tmp_path):
     config = AnalysisConfig(pairing=PairingConfig(product_size_min=100, product_size_max=200))
     inputs = build_inputs(tmp_path, pair_product_length=150, coverage=(1, 2))
     context = make_context(tmp_path, config)
@@ -209,21 +173,26 @@ def test_partial_coverage_reduces_coverage_score(tmp_path):
     result = RankingStage().run(context, inputs)
     report = json.loads(result.outputs["rankings"].read_text())
     c = get_ranking(report, "pair_1")["components"]
-    assert c["coverage_score"] == 0.5
+    assert c["coverage_penalty"] == pytest.approx(0.5)
 
 
 def test_three_prime_mismatch_incurs_three_prime_penalty(tmp_path):
     config = AnalysisConfig(pairing=PairingConfig(product_size_min=100, product_size_max=200))
     fwd_seq = "ACGTACGTACGTACGTAC"
     rev_seq = "GCATGCATGCATGCATGC"
-    pairs = [{"id": "pair_1", "forward_id": "fwd1", "reverse_id": "rev1", "product_length": 150}]
+    pairs = [
+        {
+            "id": "pair_1",
+            "forward_id": "fwd1",
+            "reverse_id": "rev1",
+            "product_length": 150,
+            "primer3_pair_penalty": 0.1,
+        }
+    ]
     candidates = [make_candidate("fwd1", fwd_seq, "forward"), make_candidate("rev1", rev_seq, "reverse")]
     evaluations = [
-        make_eval(
-            "fwd1", "forward", fwd_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"],
-            three_prime_mismatch_count=1,
-        ),
-        make_eval("rev1", "reverse", rev_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"]),
+        make_eval("fwd1", "forward", fwd_seq, 0, ["s1"], three_prime_mismatch_count=1),
+        make_eval("rev1", "reverse", rev_seq, 0, ["s1"]),
     ]
     predictions = [{"pair_id": "pair_1", "sequences_predicted": 1, "sequences_total": 1}]
     regions = [{"id": "region_1", "similarity": 1.0}]
@@ -252,7 +221,13 @@ def test_max_final_pairs_truncates_ranked_output(tmp_path):
     fwd_seq = "ACGTACGTACGTACGTAC"
     rev_seq = "GCATGCATGCATGCATGC"
     pairs = [
-        {"id": f"pair_{i}", "forward_id": f"fwd{i}", "reverse_id": f"rev{i}", "product_length": 150}
+        {
+            "id": f"pair_{i}",
+            "forward_id": f"fwd{i}",
+            "reverse_id": f"rev{i}",
+            "product_length": 150,
+            "primer3_pair_penalty": 0.1,
+        }
         for i in range(5)
     ]
     candidates = []
@@ -261,8 +236,8 @@ def test_max_final_pairs_truncates_ranked_output(tmp_path):
     for i in range(5):
         candidates.append(make_candidate(f"fwd{i}", fwd_seq, "forward"))
         candidates.append(make_candidate(f"rev{i}", rev_seq, "reverse"))
-        evaluations.append(make_eval(f"fwd{i}", "forward", fwd_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"]))
-        evaluations.append(make_eval(f"rev{i}", "reverse", rev_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"]))
+        evaluations.append(make_eval(f"fwd{i}", "forward", fwd_seq, 0, ["s1"]))
+        evaluations.append(make_eval(f"rev{i}", "reverse", rev_seq, 0, ["s1"]))
         predictions.append({"pair_id": f"pair_{i}", "sequences_predicted": 1, "sequences_total": 1})
     regions = [{"id": "region_1", "similarity": 1.0}]
 
@@ -306,25 +281,39 @@ def test_max_final_pairs_none_means_unlimited(tmp_path):
     assert report["pair_count_before_cap"] == 1
 
 
-def test_rankings_sorted_descending_by_final_score(tmp_path):
-    # Build two pairs by writing a combined input set manually.
+def test_rankings_sorted_ascending_by_final_penalty(tmp_path):
+    # Two pairs with equal primer3_pair_penalty -- "bad" has mismatches on
+    # both primers, so its own CressoPrime penalty terms should push it
+    # below (numerically above) "good" once sorted ascending.
     fwd_seq = "ACGTACGTACGTACGTAC"
     rev_seq = "GCATGCATGCATGCATGC"
     pairs = [
-        {"id": "pair_good", "forward_id": "fwd1", "reverse_id": "rev1", "product_length": 150},
-        {"id": "pair_bad", "forward_id": "fwd2", "reverse_id": "rev2", "product_length": 150},
+        {
+            "id": "pair_good",
+            "forward_id": "fwd1",
+            "reverse_id": "rev1",
+            "product_length": 150,
+            "primer3_pair_penalty": 0.1,
+        },
+        {
+            "id": "pair_bad",
+            "forward_id": "fwd2",
+            "reverse_id": "rev2",
+            "product_length": 150,
+            "primer3_pair_penalty": 0.1,
+        },
     ]
     candidates = [
         make_candidate("fwd1", fwd_seq, "forward"),
         make_candidate("rev1", rev_seq, "reverse"),
-        make_candidate("fwd2", fwd_seq, "forward", degeneracy=4),
-        make_candidate("rev2", rev_seq, "reverse", degeneracy=4),
+        make_candidate("fwd2", fwd_seq, "forward"),
+        make_candidate("rev2", rev_seq, "reverse"),
     ]
     evaluations = [
-        make_eval("fwd1", "forward", fwd_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"]),
-        make_eval("rev1", "reverse", rev_seq, 1, 0, False, False, PERFECT_TM, PERFECT_GC, ["s1"]),
-        make_eval("fwd2", "forward", fwd_seq, 4, 3, True, True, PERFECT_TM, PERFECT_GC, ["s1"]),
-        make_eval("rev2", "reverse", rev_seq, 4, 3, True, True, PERFECT_TM, PERFECT_GC, ["s1"]),
+        make_eval("fwd1", "forward", fwd_seq, 0, ["s1"]),
+        make_eval("rev1", "reverse", rev_seq, 0, ["s1"]),
+        make_eval("fwd2", "forward", fwd_seq, 3, ["s1"]),
+        make_eval("rev2", "reverse", rev_seq, 3, ["s1"]),
     ]
     predictions = [
         {"pair_id": "pair_good", "sequences_predicted": 1, "sequences_total": 1},
@@ -350,7 +339,7 @@ def test_rankings_sorted_descending_by_final_score(tmp_path):
     result = RankingStage().run(context, inputs)
     report = json.loads(result.outputs["rankings"].read_text())
     assert [r["pair_id"] for r in report["rankings"]] == ["pair_good", "pair_bad"]
-    assert report["rankings"][0]["final_score"] > report["rankings"][1]["final_score"]
+    assert report["rankings"][0]["final_penalty"] < report["rankings"][1]["final_penalty"]
 
 
 def test_missing_input_artifacts_fails_cleanly(tmp_path):
@@ -381,8 +370,19 @@ def test_no_pairs_completes_with_warning(tmp_path):
 
 @requires_mafft
 def test_end_to_end_pipeline_through_ranking(tmp_path):
+    # Balanced-GC, non-repetitive filler -- primer3 hard-rejects any window
+    # outside primer.gc_constraints or with high self-complementarity (a
+    # short repeat like all-G or "ACGT"*N is a near-perfect palindrome and
+    # gets rejected as a hairpin risk), unlike the old candidate generator,
+    # which proposed every window regardless and let scoring penalize it.
+    base_filler = (
+        "AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCC"
+        "GTTGCCTAAACCTATTTGAAGGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACCAGACCAAACAAGACGTCCTC"
+        "TTCAATGTTTAAATGACCCTCTCGTCATA"
+    )
+
     def make_sequence(motif_position, total_length=300, motif=MOTIF):
-        filler = "G" * total_length
+        filler = (base_filler * ((total_length // len(base_filler)) + 1))[:total_length]
         return filler[:motif_position] + motif + filler[motif_position + len(motif) :]
 
     fasta_path = tmp_path / "input.fasta"
@@ -398,7 +398,7 @@ def test_end_to_end_pipeline_through_ranking(tmp_path):
         AlignmentStage(),
         CoordinateMappingStage(),
         ConservationStage(),
-        CandidateGenerationStage(),
+        Primer3DesignStage(),
         CandidateEvaluationStage(),
         PairingStage(),
         ProductPredictionStage(),
@@ -411,5 +411,5 @@ def test_end_to_end_pipeline_through_ranking(tmp_path):
     report_path = run_dir / record.output_paths["rankings"]
     report = json.loads(report_path.read_text())
     if report["pair_count"] > 1:
-        scores = [r["final_score"] for r in report["rankings"]]
-        assert scores == sorted(scores, reverse=True)
+        penalties = [r["final_penalty"] for r in report["rankings"]]
+        assert penalties == sorted(penalties)

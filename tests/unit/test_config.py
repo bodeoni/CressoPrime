@@ -4,12 +4,12 @@ from cress_primer.config import (
     DEFAULT_NONANUCLEOTIDE,
     AnalysisConfig,
     AnchorConfig,
+    Primer3Config,
     PrimerConfig,
     RepeatTrimConfig,
     RotationConfig,
     RotationMode,
     RotationQCConfig,
-    SelectionConfig,
 )
 from cress_primer.models.sequence import Topology
 
@@ -27,12 +27,11 @@ def test_defaults_match_architecture_spec():
     assert config.primer.min_length == 18
     assert config.primer.max_length == 22
     assert config.primer.fixed_length is None
-    assert config.primer.allow_degenerate is False
     assert config.primer.max_degenerate_positions == 3
-    assert config.selection.max_forward_candidates == 50
-    assert config.selection.max_reverse_candidates == 50
+    assert config.primer.gc_clamp == 0
+    assert config.primer3.num_return_per_region_pair == 5
     assert config.ranking.max_final_pairs == 15
-    assert config.ranking.three_prime_penalty_weight == 0.15
+    assert config.ranking.three_prime_penalty_weight == 1.0
 
 
 def test_rotation_qc_validation():
@@ -108,8 +107,8 @@ def test_custom_nonanucleotide():
         dict(min_length=0, max_length=22),
         dict(min_length=25, max_length=22),
         dict(fixed_length=0),
-        dict(max_degeneracy=0),
         dict(max_degenerate_positions=0),
+        dict(gc_clamp=-1),
     ],
 )
 def test_invalid_primer_config_rejected(kwargs):
@@ -117,17 +116,11 @@ def test_invalid_primer_config_rejected(kwargs):
         PrimerConfig(**kwargs)
 
 
-def test_selection_config_defaults_and_validation():
-    selection = SelectionConfig()
-    assert selection.max_forward_candidates == 50
-    assert selection.max_reverse_candidates == 50
-    assert selection.thermo_weight == 0.4
+def test_primer3_config_defaults_and_validation():
+    primer3_cfg = Primer3Config()
+    assert primer3_cfg.num_return_per_region_pair == 5
     with pytest.raises(ValueError):
-        SelectionConfig(max_forward_candidates=0)
-    with pytest.raises(ValueError):
-        SelectionConfig(max_reverse_candidates=0)
-    with pytest.raises(ValueError):
-        SelectionConfig(thermo_weight=-0.1)
+        Primer3Config(num_return_per_region_pair=0)
 
 
 def test_conservation_threshold_must_be_in_range():
@@ -160,7 +153,7 @@ def test_to_dict_and_from_dict_round_trip():
         rotation=RotationConfig(
             mode=RotationMode.REPEAT_TRIM, repeat_trim=RepeatTrimConfig(repeat_length=45)
         ),
-        primer=PrimerConfig(fixed_length=20, allow_degenerate=True, max_degeneracy=4),
+        primer=PrimerConfig(fixed_length=20, gc_clamp=1),
     )
     data = config.to_dict()
     assert data["rotation"]["mode"] == "repeat-trim"
@@ -186,10 +179,10 @@ def test_ranking_config_defaults_and_validation():
     from cress_primer.config import RankingConfig
 
     weights = RankingConfig()
-    assert weights.coverage_weight == 0.25
+    assert weights.coverage_penalty_weight == 1.0
     assert weights.max_final_pairs == 15
     with pytest.raises(ValueError):
-        RankingConfig(coverage_weight=-0.1)
+        RankingConfig(coverage_penalty_weight=-0.1)
     with pytest.raises(ValueError):
         RankingConfig(three_prime_penalty_weight=-0.1)
     with pytest.raises(ValueError):
@@ -205,12 +198,12 @@ def test_ranking_config_max_final_pairs_none_is_valid():
 def test_ranking_config_round_trips_through_yaml():
     from cress_primer.config import RankingConfig
 
-    config = AnalysisConfig(ranking=RankingConfig(coverage_weight=0.5, max_final_pairs=None))
+    config = AnalysisConfig(ranking=RankingConfig(coverage_penalty_weight=0.5, max_final_pairs=None))
     restored = AnalysisConfig.from_yaml(config.to_yaml())
     assert restored == config
 
 
-def test_selection_config_round_trips_through_yaml():
-    config = AnalysisConfig(selection=SelectionConfig(max_forward_candidates=30))
+def test_primer3_config_round_trips_through_yaml():
+    config = AnalysisConfig(primer3=Primer3Config(num_return_per_region_pair=10))
     restored = AnalysisConfig.from_yaml(config.to_yaml())
     assert restored == config

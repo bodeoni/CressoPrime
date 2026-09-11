@@ -154,4 +154,5 @@ class ValidateStage(Stage):
             status=StageStatus.COMPLETED,
             outputs={"normalized_fasta": fasta_path, "validation_report": report_path},
             warnings=stage_warnings,
+            summary=f"validated {len(retained)} of {len(raw_records)} input sequence(s)",
         )
