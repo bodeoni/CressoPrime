@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CressPrimer -- run {{ run_id }}</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="wordmark">CressPrimer</div>
+    </div>
+    <nav>
+      <a href="/">Design</a>
+      <a href="/#methodology">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p style="font-size:12px;color:var(--faint);margin:0 0 8px"><a href="/">&larr; new run</a></p>
+  <h1 style="font-size:22px;font-weight:600;margin:0 0 4px">Run <span class="mono">{{ run_id }}</span></h1>
+  <p style="font-size:12px;color:var(--faint);margin:0 0 24px">Bookmark this page, your results will be here when the run finishes.</p>
+
+  <div class="banner {{ state }}">
+    {% if state == "starting" %}
+      <strong>Starting...</strong>
+    {% elif state == "running" %}
+      <strong>Running.</strong> This page updates automatically.
+    {% elif state == "awaiting_review" %}
+      <strong>Paused for review.</strong> A handful of sequences don't quite agree with the rest, see the summary below and decide whether to continue.
+    {% elif state == "done" %}
+      <strong>Done.</strong> Ranked pairs and downloads below.
+    {% elif state == "failed" %}
+      <strong>Run failed.</strong> {{ error_text }}
+    {% endif %}
+  </div>
+
+  {% if exclusions_view %}
+  <div class="card" style="margin-bottom:24px">
+    <h2 style="margin-bottom:12px">Excluded sequences ({{ exclusions_view|length }})</h2>
+    <p class="hint-line" style="margin-bottom:12px">These sequences couldn't be confidently anchored/rotated and were dropped before the rest of the pipeline ran -- excluded, not guessed at.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sequence</th><th>Stage</th><th>Reason</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for e in exclusions_view %}
+          <tr>
+            <td class="mono">{{ e.sequence_id }}</td>
+            <td class="mono">{{ e.stage }}</td>
+            <td>{{ e.reason }}</td>
+            <td>{{ e.detail }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if state == "awaiting_review" and qc_summary_text %}
+  <div class="card" style="margin-bottom:24px">
+    <h2 style="margin-bottom:12px">Rotation QC summary</h2>
+    <pre id="qc-summary" class="mono" style="background:var(--bg-soft);border-radius:6px;padding:16px;font-size:12px;white-space:pre-wrap">{{ qc_summary_text }}</pre>
+    <form action="/runs/{{ run_id }}/continue" method="post" style="margin-top:16px">
+      <button class="btn btn-dark" type="submit">Looks fine, continue</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if state == "done" %}
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-head"><h2>Run progress</h2><span class="mono" style="font-size:11px;color:var(--faint)">done</span></div>
+    <pre id="log">{{ log_text }}</pre>
+
+    {% if map_svg %}
+    <div class="map-wrap">
+      {{ map_svg | safe }}
+      <div class="legend">
+        <span><span class="dot" style="background:#0f766e;opacity:.55"></span>Conserved region</span>
+        <span><span class="dot" style="background:#0f766e"></span>Forward primer</span>
+        <span><span class="dot" style="background:#b45309"></span>Reverse primer</span>
+        <span><span class="dot" style="background:#94a3b8"></span>Predicted amplicon</span>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Ranked primer pairs</h2>
+      <div class="btn-row">
+        <a class="btn" href="/runs/{{ run_id }}/report" target="_blank">Full report</a>
+        <a class="btn btn-dark" href="/runs/{{ run_id }}/download">Download report.zip</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Forward (5'&rarr;3')</th>
+            <th>Reverse (5'&rarr;3')</th>
+            <th class="num">Product</th>
+            <th class="num">Tm</th>
+            <th class="num">Coverage</th>
+            <th class="num">Penalty</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pairs_view %}
+          <tr>
+            <td><span class="mono" style="font-weight:600">{{ p.pair_id }}</span>{% if p.wraps_origin %}<div class="sub">wraps origin</div>{% endif %}</td>
+            <td>
+              <span class="mono">{{ p.forward_sequence }}</span>
+              <div class="sub">pos {{ p.forward_start }}-{{ p.forward_end }}</div>
+              {% if p.forward_suggested_variant %}<div class="sub" style="color:#b45309">suggested variant available</div>{% endif %}
+            </td>
+            <td>
+              <span class="mono">{{ p.reverse_sequence }}</span>
+              <div class="sub">pos {{ p.reverse_start }}-{{ p.reverse_end }}</div>
+              {% if p.reverse_suggested_variant %}<div class="sub" style="color:#b45309">suggested variant available</div>{% endif %}
+            </td>
+            <td class="num mono">{{ p.product_length }} bp</td>
+            <td class="num mono">{{ p.forward_primer3_tm }} / {{ p.reverse_primer3_tm }}</td>
+            <td class="num mono">{{ p.sequences_predicted }}/{{ p.sequences_total }}</td>
+            <td class="num mono" style="font-weight:600">{{ p.final_penalty }}</td>
+            <td style="text-align:right">
+              <button class="link-btn" onclick="toggleThermo('{{ p.pair_id }}')" type="button" title="Thermodynamics detail">detail</button>
+            </td>
+          </tr>
+          <tr class="thermo-row" id="thermo-{{ p.pair_id }}">
+            <td colspan="8">
+              <div class="thermo-grid mono">
+                <div><b>Forward</b></div><div>Tm {{ p.forward_primer3_tm }}&deg;C</div><div>GC {{ p.forward_primer3_gc_percent }}%</div><div>Hairpin risk {{ p.forward_primer3_hairpin_th }}&deg;C</div>
+                <div><b>Reverse</b></div><div>Tm {{ p.reverse_primer3_tm }}&deg;C</div><div>GC {{ p.reverse_primer3_gc_percent }}%</div><div>Hairpin risk {{ p.reverse_primer3_hairpin_th }}&deg;C</div>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint-line">Penalty follows primer3's own convention: lower is better.
+      {% if pair_count_before_cap %}Showing top {{ pairs_view|length }} of {{ pair_count_before_cap }} pairs that passed pairing.{% endif %}
+    </p>
+  </div>
+  {% endif %}
+
+  {% if state in ("starting", "running") %}
+  <div class="card">
+    <h2 style="margin-bottom:12px">Run progress</h2>
+    <pre id="log">{{ log_text }}</pre>
+  </div>
+  {% endif %}
+
+  {% if state == "failed" %}
+  <div class="card">
+    <h2 style="margin-bottom:12px">Log</h2>
+    <pre id="log">{{ log_text }}</pre>
+  </div>
+  {% endif %}
+</main>
+
+<footer>CressPrimer</footer>
+
+{% if state in ("starting", "running") %}
+<script>
+  const logEl = document.getElementById("log");
+  const events = new EventSource("/runs/{{ run_id }}/events");
+  events.onmessage = (e) => {
+    logEl.textContent += e.data + "\n";
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+  events.addEventListener("done", () => {
+    events.close();
+    location.reload();
+  });
+</script>
+{% endif %}
+
+<script>
+function toggleThermo(pairId) {
+  document.getElementById("thermo-" + pairId).classList.toggle("open");
+}
+</script>
+</body>
+</html>

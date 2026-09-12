@@ -9,13 +9,16 @@ from cress_primer.config import (
     AnalysisConfig,
     AnchorConfig,
     ConservationConfig,
+    PairingConfig,
     Primer3Config,
     PrimerConfig,
     RankingConfig,
     RepeatTrimConfig,
     RotationConfig,
     RotationMode,
+    TmConstraints,
 )
+from cress_primer.fasta_sniff import sniff_fasta
 from cress_primer.manifest import RunManifest, StageStatus
 from cress_primer.models.sequence import Topology
 from cress_primer.pipeline import PipelineRunner, Stage, StageFailedError
@@ -58,7 +61,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--nonanucleotide", default=None)
     run_parser.add_argument("--repeat-length", type=int, default=None)
     run_parser.add_argument("--similarity-threshold", type=float, default=None)
-    run_parser.add_argument("--primer-length", type=int, default=None)
+    run_parser.add_argument("--primer-length", type=int, default=None, help="Fix primer length instead of scanning a range")
+    run_parser.add_argument("--min-length", type=int, default=None, help="Minimum primer length when scanning a range (default: 18)")
+    run_parser.add_argument("--max-length", type=int, default=None, help="Maximum primer length when scanning a range (default: 22)")
+    run_parser.add_argument("--target-tm", type=float, default=None, help="Optimal primer melting temperature in degC (default: 60.0)")
+    run_parser.add_argument("--min-tm", type=float, default=None, help="Minimum acceptable primer Tm in degC (default: 55.0)")
+    run_parser.add_argument("--max-tm", type=float, default=None, help="Maximum acceptable primer Tm in degC (default: 65.0)")
+    run_parser.add_argument("--product-size-min", type=int, default=None, help="Minimum amplicon size in bp (default: 100)")
+    run_parser.add_argument("--product-size-max", type=int, default=None, help="Maximum amplicon size in bp (default: 1000)")
+    run_parser.add_argument(
+        "--max-tm-difference",
+        type=float,
+        default=None,
+        help="Drop a pair if its primers' real per-isolate Tm differ by more than this (default: 5.0)",
+    )
     run_parser.add_argument(
         "--max-degenerate-positions",
         type=int,
@@ -134,9 +150,22 @@ def _build_config(args: argparse.Namespace) -> AnalysisConfig:
         conservation_kwargs["similarity_threshold"] = args.similarity_threshold
     conservation = ConservationConfig(**conservation_kwargs)
 
-    primer_kwargs: dict = {}
+    tm_kwargs: dict = {}
+    if args.target_tm is not None:
+        tm_kwargs["optimal_tm"] = args.target_tm
+    if args.min_tm is not None:
+        tm_kwargs["min_tm"] = args.min_tm
+    if args.max_tm is not None:
+        tm_kwargs["max_tm"] = args.max_tm
+    tm_constraints = TmConstraints(**tm_kwargs)
+
+    primer_kwargs: dict = {"tm_constraints": tm_constraints}
     if args.primer_length is not None:
         primer_kwargs["fixed_length"] = args.primer_length
+    if args.min_length is not None:
+        primer_kwargs["min_length"] = args.min_length
+    if args.max_length is not None:
+        primer_kwargs["max_length"] = args.max_length
     if args.max_degenerate_positions is not None:
         primer_kwargs["max_degenerate_positions"] = args.max_degenerate_positions
     if args.gc_clamp is not None:
@@ -147,6 +176,15 @@ def _build_config(args: argparse.Namespace) -> AnalysisConfig:
     if args.primer3_num_return is not None:
         primer3_kwargs["num_return_per_region_pair"] = args.primer3_num_return
     primer3 = Primer3Config(**primer3_kwargs)
+
+    pairing_kwargs: dict = {}
+    if args.product_size_min is not None:
+        pairing_kwargs["product_size_min"] = args.product_size_min
+    if args.product_size_max is not None:
+        pairing_kwargs["product_size_max"] = args.product_size_max
+    if args.max_tm_difference is not None:
+        pairing_kwargs["max_tm_difference"] = args.max_tm_difference
+    pairing = PairingConfig(**pairing_kwargs)
 
     ranking_kwargs: dict = {}
     if args.max_final_pairs is not None:
@@ -162,6 +200,7 @@ def _build_config(args: argparse.Namespace) -> AnalysisConfig:
         conservation=conservation,
         primer=primer,
         primer3=primer3,
+        pairing=pairing,
         ranking=ranking,
     )
 
@@ -198,6 +237,11 @@ def _awaiting_review_stages(outdir: Path) -> frozenset[str]:
 def cmd_run(args: argparse.Namespace) -> int:
     if not args.input.exists():
         print(f"error: input file not found: {args.input}", file=sys.stderr)
+        return 1
+
+    sniff = sniff_fasta(args.input)
+    if not sniff.ok:
+        print(f"error: {args.input} {sniff.reason}", file=sys.stderr)
         return 1
 
     manifest_path = args.outdir / "manifest.json"

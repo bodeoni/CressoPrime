@@ -10,4 +10,6 @@ build/
 dist/
 CLAUDE.md
 *.fasta
+!src/cress_primer/web/examples/*.fasta
 tests/golden/
+web_runs/

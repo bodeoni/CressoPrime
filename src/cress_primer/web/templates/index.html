@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CressPrimer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="wordmark">CressPrimer</div>
+    </div>
+    <nav>
+      <a class="active" href="/">Design</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Design PCR primers across a genome family</h1>
+    <p>Upload a multi-FASTA of related nucleotide sequences. CressPrimer resolves circular rotation, aligns
+    with MAFFT, finds conserved regions, designs primers with primer3, and ranks pairs across every individual
+    sequence, not just the consensus.</p>
+  </section>
+
+  {% if error %}
+  <div class="banner failed"><strong>Couldn't start that run.</strong> {{ error }}</div>
+  {% endif %}
+
+  <form action="/runs" method="post" enctype="multipart/form-data" id="run-form">
+  <section class="workspace">
+    <div class="col">
+
+      <!-- Input -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Input sequences</h2>
+          <span class="mono" id="seq-count" style="font-size:12px;color:var(--faint)"></span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="upload" type="button">Upload FASTA</button>
+          <button class="tab" data-mode="paste" type="button">Paste raw</button>
+        </div>
+
+        <div class="examples">
+          <span>Examples:</span>
+          <button data-example="eacmva" type="button">EACMVA (14 genomes)</button>
+          <button data-example="acmva" type="button">ACMVA (116 genomes)</button>
+        </div>
+
+        <div data-panel="upload">
+          <div class="dropzone" id="dropzone">
+            <p>Drop a multi-FASTA file (.fa, .fna, .fasta)</p>
+            <p class="hint">Max 5MB for now</p>
+            <input accept=".fa,.fna,.fasta" id="fasta-input" name="fasta" style="display:none" type="file">
+          </div>
+          <div class="file-chip" id="file-chip" style="display:none">
+            <span class="mono" id="file-name"></span>
+            <span class="mono" id="file-size" style="color:var(--faint)"></span>
+          </div>
+        </div>
+
+        <div data-panel="paste" style="display:none">
+          <textarea class="raw-input mono" id="raw-input" name="raw_fasta" placeholder=">seq1&#10;ACGTACGT..."></textarea>
+        </div>
+
+        <input id="example-input" name="example" type="hidden" value="">
+
+        <div class="stat-row" id="stats" style="display:none">
+          <div><div class="label">Sequences</div><div class="value mono" id="stat-count">-</div></div>
+          <div><div class="label">Avg GC%</div><div class="value mono" id="stat-gc">-</div></div>
+          <div><div class="label">Avg length</div><div class="value mono" id="stat-len">-</div></div>
+        </div>
+        <p class="hint-line" id="peek-status">Quick scan of the raw upload. Alignment and per-sequence conservation appear once the run starts.</p>
+      </div>
+
+      <!-- Config -->
+      <div class="card">
+        <h2 style="margin-bottom:16px">Topology &amp; parameters</h2>
+
+        <label class="field-label">Topology</label>
+        <div class="toggle-group" style="margin-bottom:20px">
+          <button class="active" data-topology="circular" type="button">Circular</button>
+          <button data-topology="linear" type="button">Linear</button>
+        </div>
+        <input id="topology-input" name="topology" type="hidden" value="circular">
+
+        <div id="circular-options" style="margin-bottom:20px">
+          <div style="margin-bottom:16px">
+            <label class="field-label">Rotation anchor motif (nonanucleotide)</label>
+            <div class="field"><input class="mono" id="nonanucleotide" name="nonanucleotide" style="text-transform:uppercase" type="text" value="{{ default_nonanucleotide }}"></div>
+            <p class="hint-line" style="margin-top:6px">Each genome is rotated so this motif starts at a fixed position before alignment. {{ default_nonanucleotide }} is the standard CRESS-DNA nonanucleotide; change it only if your sequences use a different conserved origin.</p>
+          </div>
+          <div style="border:1px solid var(--accent-amber);border-radius:6px;padding:12px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);font-weight:600;cursor:pointer">
+              <input id="rotated-input" name="rotated_input" type="checkbox">
+              Sequences are already rotated to a consistent start
+            </label>
+            <p class="hint-line" style="margin-top:6px">Skips rotation entirely and keeps every sequence as uploaded. The motif above is still searched for, informationally, but nothing is excluded or re-ordered because of it.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label class="field-label">Primer length min / max</label>
+            <div style="display:flex;gap:6px">
+              <div class="field" style="width:60px"><input id="min-length" name="min_length" type="number" value="18"></div>
+              <div class="field" style="width:60px"><input id="max-length" name="max_length" type="number" value="22"></div>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Target Tm (&deg;C)</label>
+            <div class="field"><input id="target-tm" name="target_tm" step="0.1" type="number" value="60.0"></div>
+          </div>
+          <div>
+            <label class="field-label">Product size min / max</label>
+            <div style="display:flex;gap:6px">
+              <div class="field" style="width:70px"><input id="product-min" name="product_size_min" type="number" value="100"></div>
+              <div class="field" style="width:70px"><input id="product-max" name="product_size_max" type="number" value="1000"></div>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">GC clamp (3' end)</label>
+            <div class="field"><input id="gc-clamp" name="gc_clamp" min="0" type="number" value="0"></div>
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Ranking &amp; output size</summary>
+          <div class="advanced-grid">
+            <div><label class="field-label">Candidates per region pair</label><div class="field"><input id="num-return" name="primer3_num_return" type="number" value="5"></div></div>
+            <div><label class="field-label">Max final pairs shown</label><div class="field"><input id="max-final" name="max_final_pairs" type="number" value="15"></div></div>
+            <div><label class="field-label">Suggested-variant cap</label><div class="field"><input id="max-degen-pos" name="max_degenerate_positions" type="number" value="3"></div></div>
+            <div><label class="field-label">Max Tm difference</label><div class="field"><input id="max-tm-diff" name="max_tm_difference" step="0.1" type="number" value="5.0"></div></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- CLI preview + run -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Command preview</h2>
+          <button class="link-btn" id="copy-cli-btn" type="button">Copy</button>
+        </div>
+        <pre class="cli mono" id="cli-preview"></pre>
+        <button class="btn btn-primary" id="run-btn" type="submit">Run design</button>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2 style="margin-bottom:8px">What you'll see next</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">
+          Submitting takes you to a run page you can bookmark. It shows live progress as each pipeline
+          stage completes, then the ranked primer pairs, a genome map, and download links once the run finishes.
+          If a handful of sequences don't quite agree with the rest, the run pauses there for you to confirm
+          before continuing.
+        </p>
+      </div>
+    </div>
+  </section>
+  </form>
+
+  <section id="methodology">
+    <h2 style="font-size:24px;font-weight:600;margin-bottom:4px">Pipeline overview</h2>
+    <p style="color:var(--muted);margin-bottom:32px">What happens when a design run executes.</p>
+    <div class="pipeline-grid">
+      <div>
+        <div class="step-no">01</div>
+        <h3>Anchor, rotate, align</h3>
+        <p>Resolves each circular genome's rotational offset against a conserved motif, excludes anything it cannot confidently orient, then aligns the retained sequences with MAFFT.</p>
+      </div>
+      <div>
+        <div class="step-no">02</div>
+        <h3>Find conserved regions</h3>
+        <p>Scans the alignment column by column for stretches that meet a conservation threshold for long enough to be worth designing a primer in.</p>
+      </div>
+      <div>
+        <div class="step-no">03</div>
+        <h3>Design with primer3</h3>
+        <p>Calls primer3 once per compatible pair of conserved regions, constrained so each primer sits inside its own region.</p>
+      </div>
+      <div>
+        <div class="step-no">04</div>
+        <h3>Evaluate and rank per isolate</h3>
+        <p>Every candidate is checked against every individual retained sequence, then pairs are ranked by primer3's own penalty plus coverage, conservation, and mismatch penalties.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:48px">
+    <h2 style="margin-bottom:6px">Command-line interface</h2>
+    <p style="font-size:13px;color:var(--muted)">Coming soon.</p>
+  </section>
+</main>
+
+<footer>CressPrimer</footer>
+
+<script>
+const state = { mode: "upload", topology: "circular" };
+
+// Tabs
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    state.mode = tab.dataset.mode;
+    document.querySelectorAll("[data-panel]").forEach(p => p.style.display = "none");
+    document.querySelector(`[data-panel="${state.mode}"]`).style.display = "";
+    document.getElementById("example-input").value = "";
+    schedulePeek();
+    updateCliPreview();
+  });
+});
+
+// Topology toggle
+document.querySelectorAll("[data-topology]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-topology]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.topology = btn.dataset.topology;
+    document.getElementById("topology-input").value = state.topology;
+    document.getElementById("circular-options").style.display = state.topology === "circular" ? "" : "none";
+    updateCliPreview();
+  });
+});
+
+// File input
+const dropzone = document.getElementById("dropzone");
+const fastaInput = document.getElementById("fasta-input");
+dropzone.addEventListener("click", () => fastaInput.click());
+["dragover", "dragleave", "drop"].forEach(evt => {
+  dropzone.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropzone.classList.toggle("drag", evt === "dragover");
+  });
+});
+dropzone.addEventListener("drop", (e) => {
+  if (e.dataTransfer.files.length) {
+    fastaInput.files = e.dataTransfer.files;
+    onFileChosen();
+  }
+});
+fastaInput.addEventListener("change", onFileChosen);
+
+function onFileChosen() {
+  const f = fastaInput.files[0];
+  if (!f) return;
+  document.getElementById("file-chip").style.display = "flex";
+  document.getElementById("file-name").textContent = f.name;
+  document.getElementById("file-size").textContent = (f.size / 1024).toFixed(1) + " KB";
+  document.getElementById("example-input").value = "";
+  schedulePeek();
+  updateCliPreview();
+}
+
+// Example presets
+document.querySelectorAll("[data-example]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("example-input").value = btn.dataset.example;
+    document.getElementById("file-chip").style.display = "none";
+    fastaInput.value = "";
+    document.getElementById("raw-input").value = "";
+    schedulePeek();
+    updateCliPreview();
+  });
+});
+
+document.getElementById("raw-input").addEventListener("input", () => { schedulePeek(); updateCliPreview(); });
+
+// Quick scan
+let peekTimer = null;
+function schedulePeek() {
+  clearTimeout(peekTimer);
+  peekTimer = setTimeout(runPeek, 400);
+}
+async function runPeek() {
+  const fd = new FormData();
+  if (document.getElementById("example-input").value) {
+    fd.set("example", document.getElementById("example-input").value);
+  } else if (state.mode === "paste" && document.getElementById("raw-input").value.trim()) {
+    fd.set("raw_fasta", document.getElementById("raw-input").value);
+  } else if (fastaInput.files[0]) {
+    fd.set("fasta", fastaInput.files[0]);
+  } else {
+    document.getElementById("stats").style.display = "none";
+    return;
+  }
+  const resp = await fetch("/peek", { method: "POST", body: fd });
+  const body = await resp.json();
+  const statusEl = document.getElementById("peek-status");
+  if (body.ok) {
+    document.getElementById("stats").style.display = "grid";
+    document.getElementById("stat-count").textContent = body.record_count;
+    document.getElementById("stat-gc").textContent = "~" + body.avg_gc_percent + "%";
+    document.getElementById("stat-len").textContent = body.avg_length + " bp";
+    document.getElementById("seq-count").textContent = body.record_count + " sequences";
+    statusEl.textContent = "Quick scan of the raw upload. Alignment and per-sequence conservation appear once the run starts.";
+  } else {
+    document.getElementById("stats").style.display = "none";
+    document.getElementById("seq-count").textContent = "";
+    statusEl.textContent = body.reason || "Couldn't read this input.";
+  }
+}
+
+// CLI preview
+function updateCliPreview() {
+  const inputLabel = document.getElementById("example-input").value
+    ? document.getElementById("example-input").value.toUpperCase() + ".fasta"
+    : (state.mode === "paste" ? "pasted.fasta" : (fastaInput.files[0]?.name || "<your-file>.fasta"));
+  const lines = [
+    "cress-primer run \\",
+    `  --input ${inputLabel} \\`,
+    `  --topology ${state.topology} \\`,
+    `  --min-length ${val("min-length")} --max-length ${val("max-length")} \\`,
+    `  --target-tm ${val("target-tm")} \\`,
+    `  --product-size-min ${val("product-min")} --product-size-max ${val("product-max")} \\`,
+    `  --gc-clamp ${val("gc-clamp")} \\`,
+  ];
+  if (state.topology === "circular") {
+    lines.push(`  --nonanucleotide ${val("nonanucleotide") || "{{ default_nonanucleotide }}"} \\`);
+    if (document.getElementById("rotated-input").checked) {
+      lines.push("  --rotated \\");
+    }
+  }
+  lines.push(`  --max-final-pairs ${val("max-final")}`);
+  document.getElementById("cli-preview").textContent = lines.join("\n");
+}
+function val(id) { return document.getElementById(id).value; }
+document.querySelectorAll("#run-form input[type=number], #run-form input[type=text]").forEach(el => el.addEventListener("input", updateCliPreview));
+document.getElementById("rotated-input").addEventListener("change", updateCliPreview);
+
+document.getElementById("copy-cli-btn").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("cli-preview").textContent);
+  const btn = document.getElementById("copy-cli-btn");
+  const original = btn.textContent;
+  btn.textContent = "Copied";
+  setTimeout(() => btn.textContent = original, 1500);
+});
+
+document.getElementById("run-form").addEventListener("submit", () => {
+  const btn = document.getElementById("run-btn");
+  btn.disabled = true;
+  btn.textContent = "Starting...";
+});
+
+updateCliPreview();
+</script>
+</body>
+</html>

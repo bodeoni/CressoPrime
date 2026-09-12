@@ -107,8 +107,8 @@ recorded so a run directory is a complete, reproducible record of exactly what h
    for long enough, to be worth designing a primer in.
 7. **Primer design**: calls [primer3](https://github.com/primer3-org/primer3) once per compatible
    pair of conserved regions, constraining it to place the forward primer in one region and the
-   reverse primer in the other, so primer3's own picker — real nearest-neighbor thermodynamics, not
-   an approximation — designs and pairs primers together in one step, including an optional GC clamp.
+   reverse primer in the other, so primer3's own picker (real nearest-neighbor thermodynamics, not
+   an approximation) designs and pairs primers together in one step, including an optional GC clamp.
 8. **Candidate evaluation**: checks every primer3-designed candidate against each individual input
    sequence's actual content (not just the consensus): does it bind, how many mismatches, is any
    mismatch in the 3' end (which matters much more than an internal one).
@@ -116,7 +116,7 @@ recorded so a run directory is a complete, reproducible record of exactly what h
    real per-isolate melting temperatures (not primer3's consensus-only estimate) differ too much.
 10. **Product prediction**: for every pair, predicts the actual product independently on every
     individual input sequence (not just the alignment/consensus estimate).
-11. **Ranking**: follows primer3's own convention — a sum of penalties, lower is better. primer3's
+11. **Ranking**: follows primer3's own convention, a sum of penalties where lower is better. primer3's
     own real-thermodynamics pair penalty is combined with this tool's own multi-isolate penalties
     (coverage, conservation, mismatches, with 3' mismatches weighted more heavily, since primer3
     never sees more than one consensus template). Every component is reported alongside the total,
@@ -140,8 +140,12 @@ Key options (run `cress-primer run --help` for the full list):
 | `--rotation-mode {anchor,repeat-trim}` | How circular sequences get rotated. |
 | `--nonanucleotide` | Override the anchor motif (IUPAC ambiguity codes allowed). |
 | `--primer-length N` | Fix primer length instead of scanning a range. |
+| `--min-length` / `--max-length` | Primer length range to scan when not fixed (default 18-22). |
+| `--target-tm` / `--min-tm` / `--max-tm` | Optimal and acceptable primer melting temperature in &deg;C (default 60.0 / 55.0 / 65.0). |
+| `--product-size-min` / `--product-size-max` | Amplicon size range in bp (default 100-1000). |
+| `--max-tm-difference` | Drop a pair if its primers' real per-isolate Tm differ by more than this (default 5.0). |
 | `--gc-clamp N` | Require N G/C bases at each primer's 3' end (default 0, off). |
-| `--max-degenerate-positions` | Cap on ambiguous positions in a *suggested* degenerate variant (default 3) — primer3 itself only designs concrete primers. |
+| `--max-degenerate-positions` | Cap on ambiguous positions in a *suggested* degenerate variant (default 3); primer3 itself only designs concrete primers. |
 | `--primer3-num-return` | Best pairs primer3 returns per conserved-region-pair call (default 5). |
 | `--max-final-pairs` | How many ranked pairs appear in the final report (default 15; `0` = unlimited). |
 | `--resume` | Continue an existing run directory instead of refusing to overwrite it. |
@@ -219,6 +223,43 @@ circular wraparound), and flags `off_target_risk` when a primer binds more than 
 one valid product is possible: a signal the pair may not give a single clean band on that
 sequence. Writes `specificity_report.json` (full per-site detail) and `specificity_summary.csv`
 (one row per pair/sequence) to `--outdir`, and prints per-pair progress as it runs.
+
+## Web interface
+
+A FastAPI/Uvicorn front end for using the tool through a browser instead of the CLI. It works by
+shelling out to the same `cress-primer run` the CLI uses, so nothing about primer design runs
+differently here; there is no database, each run lives in its own `web_runs/<run_id>/` directory
+on disk.
+
+```bash
+pip install -e ".[web]"
+uvicorn cress_primer.web.app:app --host 0.0.0.0 --port 8000
+```
+
+From the page you can upload a FASTA file, paste sequence text directly, or load one of the two
+bundled example datasets (EACMVA, ACMVA); a quick scan (sequence count, average length, average
+GC%) appears as soon as something is selected, before a run even starts. The topology, primer
+length, target Tm, product size range, GC clamp, and ranking/output-size options are all editable
+in the form, with a live preview of the equivalent CLI command underneath. For circular topology,
+the rotation anchor motif is also editable (prefilled with the default nonanucleotide,
+`TAATATTAC`), alongside a checkbox to assert the input is already consistently rotated -- the same
+thing `--rotated` does on the CLI: skip rotation, keep every sequence as uploaded.
+
+Submitting redirects to a bookmarkable run page. It shows the same stage-by-stage progress `run`
+prints in a terminal, live. Any sequences Stage 01 excluded (couldn't be confidently anchored or
+rotated) are listed with their reason as soon as that stage completes -- including during a
+rotation-QC pause, not only once the run finishes. A run that pauses for rotation-QC review shows
+the same `qc_summary.txt` a CLI user would inspect, with a "continue" button in place of `--resume
+--acknowledge-review`. A finished run shows the ranked pairs natively (including each primer's
+real primer3 thermodynamics, not just what's in `primers.csv`), the generated genome map inline,
+and a small results download: just Stage 10's output (`report.html`, `report.json`, `primers.csv`,
+`primers.fasta`, `isolate_matches.csv`, `map.svg`/`map.png`), not the whole run directory, which
+can be large.
+
+Two guardrails, both currently hard-coded (`web/runs.py`): a 5MB upload cap, and at most 2
+pipeline runs executing at once (a third upload is told to try again shortly rather than queued).
+These will need revisiting before any real multi-user deployment; they exist for now, not as
+permanent limits.
 
 ## Development
 
