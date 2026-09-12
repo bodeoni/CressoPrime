@@ -269,10 +269,19 @@ def cmd_run(args: argparse.Namespace) -> int:
     ]
     if awaiting:
         print(f"Run paused: {', '.join(awaiting)} awaiting review.")
-        print(
-            f"Inspect {args.outdir}/stages/02_rotation_qc/qc_summary.txt, then rerun with "
-            "--resume --acknowledge-review to continue."
-        )
+        for name in awaiting:
+            qc_rel_path = manifest.stages[name].output_paths.get("qc_summary")
+            if qc_rel_path is None:
+                print(f"Inspect {args.outdir}/stages/{name}/ for details.")
+                continue
+            # Printed here, not just saved to qc_summary.txt, so a web deployment
+            # (which only ever sees this process's stdout, not the filesystem) has
+            # the full review detail available too, not just a path to inspect.
+            print()
+            print(f"--- {name} review ---")
+            print((args.outdir / qc_rel_path).read_text().rstrip("\n"))
+        print()
+        print("Rerun with --resume --acknowledge-review to continue once reviewed.")
         return 0
 
     report_record = manifest.stages.get(ReportingStage.name)

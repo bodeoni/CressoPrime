@@ -200,12 +200,16 @@ def _corroborate_anchor_positions(rotation_report: dict[str, Any]) -> dict[str, 
     return positions
 
 
+_MAX_IDS_SHOWN = 20
+
+
 def _render_summary(report: dict[str, Any]) -> str:
     total_examined = report["sequence_count"] + report["excluded_count"]
+    prefix_length = report["prefix_length"]
     lines = [
         f"{total_examined} sequences examined "
         f"({report['excluded_count']} excluded in Stage 01, see exclusions report)",
-        f"N = {report['prefix_length']}",
+        f"N = {prefix_length} (sequences are grouped by their first {prefix_length} base(s) after rotation)",
         "",
         f"Unique start variants: {report['unique_variants']}",
         "",
@@ -215,6 +219,17 @@ def _render_summary(report: dict[str, Any]) -> str:
         distance = variant.get("hamming_distance_from_majority")
         distance_note = f", {distance} base(s) from majority" if distance is not None else ""
         lines.append(f"Variant {i}: {variant['count']} sequence{plural}{distance_note}")
+        lines.append(f"  prefix: {variant['sequence']}")
+        # The majority variant's own sequence IDs aren't worth listing (that's
+        # the "everything looks normal" baseline) -- reviewers need to know
+        # which sequences make up the minority variant(s), so they can go
+        # look at those specific records if the prefix diff alone isn't enough.
+        if i > 1:
+            ids = variant["sequence_ids"]
+            shown = ", ".join(ids[:_MAX_IDS_SHOWN])
+            if len(ids) > _MAX_IDS_SHOWN:
+                shown += f", ... and {len(ids) - _MAX_IDS_SHOWN} more"
+            lines.append(f"  sequence(s): {shown}")
     lines.append("")
     lines.append(
         f"Status: {'REVIEW' if report['recommend_review'] else 'OK'} ({report['status']})"
