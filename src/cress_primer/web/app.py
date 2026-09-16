@@ -21,6 +21,7 @@ from cress_primer.web.runs import MAX_UPLOAD_BYTES, RunRegistry, TooManyRunsErro
 
 WEB_RUNS_DIR = Path("web_runs").resolve()
 TEMPLATES_DIR = Path(__file__).parent / "templates"
+STATIC_DIR = Path(__file__).parent / "static"
 EXAMPLES_DIR = Path(__file__).parent / "examples"
 EXAMPLES = {"eacmva": EXAMPLES_DIR / "EACMVA.fasta", "acmva": EXAMPLES_DIR / "ACMVA.fasta"}
 REPORT_STAGE = "10_visualization_and_report"
@@ -29,10 +30,35 @@ DESIGN_STAGE = "primer3_design"
 ROTATION_QC_STAGE = "02_rotation_qc"
 ANCHOR_ROTATION_STAGE = "01_anchor_and_rotation"
 
+
+def _mtime_version(path: Path) -> str:
+    try:
+        return str(int(path.stat().st_mtime))
+    except FileNotFoundError:
+        return "0"
+
+
+# Cache-busting query param per static asset, so a browser (or an edge cache
+# like Cloudflare) that already cached an older style.css/logo/workflow
+# image is forced to refetch after a deploy, instead of rendering fresh HTML
+# against a stale stylesheet -- computed once at process start (a redeploy
+# always restarts the process), not per request.
+ASSET_VERSIONS = {
+    "style": _mtime_version(STATIC_DIR / "style.css"),
+    "logo": _mtime_version(STATIC_DIR / "images" / "logo.png"),
+    "workflow": _mtime_version(STATIC_DIR / "images" / "workflow.png"),
+}
+
 app = FastAPI(title="CRESS Primer")
-app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 registry = RunRegistry()
+
+
+def _render(request: Request, template_name: str, **context) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request, template_name, {"asset_versions": ASSET_VERSIONS, **context}
+    )
 
 
 class InputError(Exception):
@@ -170,9 +196,7 @@ def _describe_run(run_id: str) -> dict:
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse(
-        request, "index.html", {"default_nonanucleotide": DEFAULT_NONANUCLEOTIDE}
-    )
+    return _render(request, "index.html", default_nonanucleotide=DEFAULT_NONANUCLEOTIDE)
 
 
 @app.post("/peek")
@@ -229,7 +253,7 @@ async def create_run(
     except InputTooLargeError as exc:
         raise HTTPException(413, str(exc)) from exc
     except InputError as exc:
-        return templates.TemplateResponse(request, "index.html", {"default_nonanucleotide": DEFAULT_NONANUCLEOTIDE, "error": str(exc)})
+        return _render(request, "index.html", default_nonanucleotide=DEFAULT_NONANUCLEOTIDE, error=str(exc))
 
     run_id = uuid.uuid4().hex[:12]
     run_dir = WEB_RUNS_DIR / run_id
@@ -240,7 +264,7 @@ async def create_run(
 
     sniff = sniff_fasta(fasta_path)
     if not sniff.ok:
-        return templates.TemplateResponse(request, "index.html", {"default_nonanucleotide": DEFAULT_NONANUCLEOTIDE, "error": f"{source_name}: {sniff.reason}"})
+        return _render(request, "index.html", default_nonanucleotide=DEFAULT_NONANUCLEOTIDE, error=f"{source_name}: {sniff.reason}")
 
     pipeline_dir = run_dir / "run"
     cli_args = [
@@ -267,7 +291,7 @@ async def create_run(
     try:
         registry.start(run_id, cli_args, run_dir / "log.txt")
     except TooManyRunsError as exc:
-        return templates.TemplateResponse(request, "index.html", {"default_nonanucleotide": DEFAULT_NONANUCLEOTIDE, "error": str(exc)})
+        return _render(request, "index.html", default_nonanucleotide=DEFAULT_NONANUCLEOTIDE, error=str(exc))
 
     return RedirectResponse(f"/runs/{run_id}", status_code=303)
 
@@ -275,7 +299,7 @@ async def create_run(
 @app.get("/runs/{run_id}", response_class=HTMLResponse)
 async def run_status(request: Request, run_id: str):
     _run_dir(run_id)  # 404s early if the id is bogus
-    return templates.TemplateResponse(request, "run.html", _describe_run(run_id))
+    return _render(request, "run.html", **_describe_run(run_id))
 
 
 @app.post("/runs/{run_id}/continue")

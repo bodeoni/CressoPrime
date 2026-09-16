@@ -6,13 +6,13 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="/static/style.css" rel="stylesheet">
+<link href="/static/style.css?v={{ asset_versions.style }}" rel="stylesheet">
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img alt="CressoPrime logo" class="logo" src="/static/images/logo.png">
+      <img alt="CressoPrime logo" class="logo" src="/static/images/logo.png?v={{ asset_versions.logo }}">
       <span class="wordmark">CressoPrime</span>
     </div>
     <nav>
@@ -172,7 +172,7 @@
   <section id="methodology">
     <h2 style="font-size:24px;font-weight:600;margin-bottom:4px">Pipeline overview</h2>
     <p style="color:var(--muted);margin-bottom:32px">What happens when a design run executes.</p>
-    <img alt="CressoPrime pipeline: anchor and align, find conserved regions, design with primer3, rank per isolate" class="workflow-diagram" src="/static/images/workflow.png">
+    <img alt="CressoPrime pipeline: anchor and align, find conserved regions, design with primer3, rank per isolate" class="workflow-diagram" src="/static/images/workflow.png?v={{ asset_versions.workflow }}">
     <div class="pipeline-grid">
       <div>
         <div class="step-no">01</div>
