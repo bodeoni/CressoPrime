@@ -1,5 +1,7 @@
 # CRESS Primer
 
+![CressoPrime](src/cress_primer/web/static/images/logo.png)
+
 A command-line pipeline for designing PCR primers from a set of related nucleotide sequences,
 built for CRESS-DNA virus genomes (which are typically circular, single-stranded DNA) but equally
 usable for ordinary linear fragments, genes, or CDS sets.
@@ -87,6 +89,8 @@ cress-primer run --input genomes.fasta --outdir run1 --resume --acknowledge-revi
 
 Each step below is a stage in the pipeline; every stage's inputs, outputs, and parameters are
 recorded so a run directory is a complete, reproducible record of exactly what happened.
+
+![CressoPrime pipeline: anchor and align, find conserved regions, design with primer3, rank per isolate](src/cress_primer/web/static/images/workflow.png)
 
 1. **Validate**: parses the input FASTA, normalizes/de-duplicates sequence IDs, checks the IUPAC
    alphabet, computes GC%. Problems are reported as warnings, not silent rejections, unless nothing

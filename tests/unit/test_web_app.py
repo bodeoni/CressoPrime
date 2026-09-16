@@ -27,7 +27,7 @@ def upload(content: bytes, filename: str = "in.fasta"):
 def test_index_renders():
     resp = client.get("/")
     assert resp.status_code == 200
-    assert "CressPrimer" in resp.text
+    assert "CressoPrime" in resp.text
 
 
 def test_oversized_upload_is_rejected():

@@ -30,12 +30,13 @@ header {
 .header-inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 24px;
-  height: 64px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { height: 96px; width: auto; display: block; }
 .wordmark { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
 nav a { font-size: 14px; margin-left: 24px; text-decoration: none; color: var(--muted); }
 nav a.active { color: var(--ink); font-weight: 500; }
@@ -145,6 +146,8 @@ td .sub { font-size: 10px; color: var(--faint); margin-top: 2px; }
 .thermo-row.open { display: table-row; }
 .thermo-row td { background: var(--bg-soft); font-size: 11px; color: var(--muted); }
 .thermo-grid { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 24px; }
+
+.workflow-diagram { width: 100%; height: auto; margin-bottom: 32px; }
 
 .pipeline-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
 @media (min-width: 700px) { .pipeline-grid { grid-template-columns: repeat(2, 1fr); } }

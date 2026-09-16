@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CressPrimer -- run {{ run_id }}</title>
+<title>CressoPrime -- run {{ run_id }}</title>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,8 +11,9 @@
 <body>
 <header>
   <div class="header-inner">
-    <div>
-      <div class="wordmark">CressPrimer</div>
+    <div class="brand">
+      <img alt="CressoPrime logo" class="logo" src="/static/images/logo.png">
+      <span class="wordmark">CressoPrime</span>
     </div>
     <nav>
       <a href="/">Design</a>
@@ -168,7 +169,7 @@
   {% endif %}
 </main>
 
-<footer>CressPrimer</footer>
+<footer>CressoPrime</footer>
 
 {% if state in ("starting", "running") %}
 <script>

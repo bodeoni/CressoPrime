@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CressPrimer</title>
+<title>CressoPrime</title>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,8 +11,9 @@
 <body>
 <header>
   <div class="header-inner">
-    <div>
-      <div class="wordmark">CressPrimer</div>
+    <div class="brand">
+      <img alt="CressoPrime logo" class="logo" src="/static/images/logo.png">
+      <span class="wordmark">CressoPrime</span>
     </div>
     <nav>
       <a class="active" href="/">Design</a>
@@ -24,7 +25,7 @@
 <main>
   <section class="intro">
     <h1>Design PCR primers across a genome family</h1>
-    <p>Upload a multi-FASTA of related nucleotide sequences. CressPrimer resolves circular rotation, aligns
+    <p>Upload a multi-FASTA of related nucleotide sequences. CressoPrime resolves circular rotation, aligns
     with MAFFT, finds conserved regions, designs primers with primer3, and ranks pairs across every individual
     sequence, not just the consensus.</p>
   </section>
@@ -171,6 +172,7 @@
   <section id="methodology">
     <h2 style="font-size:24px;font-weight:600;margin-bottom:4px">Pipeline overview</h2>
     <p style="color:var(--muted);margin-bottom:32px">What happens when a design run executes.</p>
+    <img alt="CressoPrime pipeline: anchor and align, find conserved regions, design with primer3, rank per isolate" class="workflow-diagram" src="/static/images/workflow.png">
     <div class="pipeline-grid">
       <div>
         <div class="step-no">01</div>
@@ -201,7 +203,7 @@
   </section>
 </main>
 
-<footer>CressPrimer</footer>
+<footer>CressoPrime</footer>
 
 <script>
 const state = { mode: "upload", topology: "circular" };
